@@ -1,0 +1,98 @@
+﻿@model LearnAI.Agents.Models.AgentState
+
+@{
+    ViewData["Title"] = "Agent Workspace";
+}
+
+<div class="container-xl py-4">
+    <div class="modern-page-header">
+        <span class="modern-eyebrow">Autonomous Orchestration</span>
+        <h1 class="modern-title">Agent Workspace</h1>
+        <p class="modern-subtitle">Decompose complex objectives into multi-agent execution plans and inspect live reasoning traces.</p>
+    </div>
+
+    <div class="modern-card p-3 p-md-4 mb-4">
+        <form asp-action="Index" method="post" class="row g-3 align-items-center">
+            <div class="col-md-9 col-lg-10">
+                <input type="text" name="goal" class="form-control modern-input" placeholder="Enter a complex goal (e.g., Write a compliance report on solar data)..." value="@Model.UserGoal" />
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ContainsKey("goal"))
+                {
+                    <div class="text-danger small mt-1">@ViewData.ModelState["goal"]?.Errors.FirstOrDefault()?.ErrorMessage</div>
+                }
+            </div>
+            <div class="col-md-3 col-lg-2">
+                <button type="submit" class="btn btn-modern-primary w-100 py-2">Run Agent</button>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.ExecutionPlan?.Tasks != null && Model.ExecutionPlan.Tasks.Any())
+    {
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="modern-card h-100">
+                    <div class="modern-card-header">
+                        <span>Strategic Execution Roadmap</span>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">@Model.ExecutionPlan.Tasks.Count() Tasks</span>
+                    </div>
+                    <div class="p-3 d-flex flex-column gap-3">
+                        @foreach (var task in Model.ExecutionPlan.Tasks)
+                        {
+                            <div class="p-3 rounded-3 border @(task.IsCompleted ? "bg-success-subtle border-success-subtle" : "bg-light border-light-subtle")">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold text-dark small">@task.TargetAgent</span>
+                                    <span class="badge rounded-pill @(task.IsCompleted ? "bg-success" : "bg-secondary")">
+                                        @(task.IsCompleted ? "Done" : "Pending")
+                                    </span>
+                                </div>
+                                <div class="small text-secondary">@task.Description</div>
+                                @if (!string.IsNullOrEmpty(task.OutputSummary))
+                                {
+                                    <div class="mt-2 small text-dark p-2 bg-white border rounded-2 font-monospace">@task.OutputSummary</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="modern-card h-100">
+                    <div class="modern-card-header">
+                        <span>Execution Traces & Reasoning Monologue</span>
+                        <span class="ai-status-dot"></span>
+                    </div>
+                    <div class="p-3">
+                        <div class="modern-terminal" style="max-height: 500px; overflow-y: auto;">
+                            @foreach (var step in Model.Steps)
+                            {
+                                <div class="mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+                                    <div class="text-secondary small">[@step.Timestamp.ToString("HH:mm:ss")] Step ID: @step.Id</div>
+                                    <div class="text-info fw-bold mt-1">Thought:</div>
+                                    <div class="ps-3 mb-2 text-light opacity-75">@step.Thought</div>
+                                    <div class="text-warning fw-bold">Action:</div>
+                                    <div class="ps-3 mb-2 text-white">@step.Action</div>
+                                    <div class="text-success fw-bold">Observation:</div>
+                                    <div class="ps-3 text-success">@step.Observation</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.IsComplete)
+        {
+            <div class="modern-card border-success mt-4">
+                <div class="modern-card-header bg-success-subtle text-success rounded-top-4">
+                    <span>Final Answer Output Artifact</span>
+                    <span class="badge bg-success">Completed</span>
+                </div>
+                <div class="p-4 text-dark">
+                    <p class="mb-0" style="white-space: pre-line; line-height: 1.7;">@Model.FinalAnswer</p>
+                </div>
+            </div>
+        }
+    }
+</div>

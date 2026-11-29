@@ -1,0 +1,30 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "bootstrap@5.3.9",
+      "destination": "wwwroot/lib/bootstrap/"
+    },
+    {
+      "library": "jquery@4.1.0",
+      "destination": "wwwroot/lib/jquery/"
+    },
+    {
+      "library": "font-awesome@7.3.1",
+      "destination": "wwwroot/font-awesome/"
+    },
+    {
+      "library": "marked@15.0.0",
+      "destination": "wwwroot/lib/marked/"
+    },
+    {
+      "library": "dompurify@3.2.4",
+      "destination": "wwwroot/lib/dompurify/"
+    },
+    {
+      "library": "highlight.js@11.11.1",
+      "destination": "wwwroot/lib/highlight.js/"
+    }
+  ]
+}

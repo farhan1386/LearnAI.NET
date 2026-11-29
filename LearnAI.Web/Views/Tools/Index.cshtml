@@ -1,0 +1,91 @@
+﻿@model LearnAI.Web.Models.ToolsViewModel
+
+@{
+    ViewData["Title"] = "Function Calling Workspace";
+}
+
+<div class="container-xl py-4">
+    <div class="modern-page-header">
+        <span class="modern-eyebrow">Week 04 • Tool Orchestration</span>
+        <h1 class="modern-title">Function Calling Workspace</h1>
+        <p class="modern-subtitle">Test local reflection execution pipelines, validation middleware, and automated type mappings through your concrete services.</p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4" role="alert">
+            <strong>Execution Error:</strong> @Model.ErrorMessage
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="modern-card h-100">
+                <div class="modern-card-header">
+                    <span>Pipeline Request Parameters</span>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle">JSON Schema</span>
+                </div>
+                <div class="p-4">
+                    <form asp-controller="Tools" asp-action="Execute" method="post" class="d-flex flex-column gap-3">
+                        @Html.AntiForgeryToken()
+
+                        <div>
+                            <label asp-for="Prompt" class="form-label fw-bold small text-uppercase text-secondary">User Intent / Prompt</label>
+                            <textarea asp-for="Prompt" class="form-control modern-input" rows="4" placeholder="e.g., What is 42 multiplied by 10? or Check weather forecast in Tokyo for 5 days..."></textarea>
+                            <span asp-validation-for="Prompt" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div>
+                            <label asp-for="SelectionMode" class="form-label fw-bold small text-uppercase text-secondary">Tool Selection Routing Strategy</label>
+                            <select asp-for="SelectionMode" class="form-select modern-input">
+                                <option value="0">Auto (Let LLM select native engine method)</option>
+                                <option value="1">Required (Enforce mandatory execution boundary)</option>
+                                <option value="2">None (Lock out tool access pipelines completely)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label asp-for="TargetToolName" class="form-label fw-bold small text-uppercase text-secondary">Target Function Isolation (Optional)</label>
+                            <input asp-for="TargetToolName" class="form-control modern-input font-monospace" placeholder="e.g., MultiplyNumbers, GetForecast" />
+                            <small class="text-muted d-block mt-1">Specify an exact function name if using 'Required' selection mode.</small>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="btn btn-modern-primary w-100 py-2">
+                                Submit to Execution Pipeline
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="modern-card h-100 d-flex flex-column" style="min-height: 440px;">
+                <div class="modern-card-header">
+                    <span>Execution Diagnostics Console</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge rounded-pill bg-secondary-subtle text-secondary">UTF-8 Buffer</span>
+                        <span class="ai-status-dot"></span>
+                    </div>
+                </div>
+                <div class="p-3 flex-grow-1 d-flex flex-column">
+                    @if (!string.IsNullOrEmpty(Model.ExecutionResult))
+                    {
+                        <div class="modern-terminal flex-grow-1" style="white-space: pre-wrap; overflow-y: auto;">@Model.ExecutionResult</div>
+                    }
+                    else
+                    {
+                        <div class="modern-terminal flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                            <div class="mb-2 text-info fw-semibold">Pipeline Idle</div>
+                            <p class="small text-secondary mb-0" style="max-width: 380px;">
+                                Configure the parameters on the left and submit to trigger reflection pipelines and inspect middleware payloads.
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

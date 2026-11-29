@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "MCP Execution Panel";
+}
+
+<div class="container-xl py-4" style="max-width: 760px;">
+    <div class="modern-page-header">
+        <span class="modern-eyebrow">Model Context Protocol</span>
+        <h1 class="modern-title">MCP Tool Pipeline Runner</h1>
+        <p class="modern-subtitle">Synchronously route structured JSON payloads into active Model Context Protocol server loops.</p>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4 pb-1">
+            <div asp-validation-summary="All" class="text-danger small"></div>
+        </div>
+    }
+
+    <div class="modern-card p-4 p-md-5 mb-4">
+        <form asp-action="Execute" method="post" class="d-flex flex-column gap-3">
+            <div>
+                <label class="form-label fw-bold small text-uppercase text-secondary">Target Server Name</label>
+                <input type="text" name="serverName" class="form-control modern-input font-monospace" value="LocalMathServer" required />
+            </div>
+
+            <div>
+                <label class="form-label fw-bold small text-uppercase text-secondary">Tool Name (Method)</label>
+                <input type="text" name="toolName" class="form-control modern-input font-monospace" placeholder="e.g., calculate, get_weather" required />
+            </div>
+
+            <div>
+                <label class="form-label fw-bold small text-uppercase text-secondary">Arguments (JSON Payload)</label>
+                <textarea name="arguments" class="form-control modern-input font-monospace" rows="5">{"a": 10, "b": 5, "op": "multiply"}</textarea>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="btn btn-modern-primary w-100 py-2">
+                    Dispatch Invocation Request
+                </button>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="modern-card">
+            <div class="modern-card-header">
+                <span>Execution Pipeline Return Result</span>
+                <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">200 OK</span>
+            </div>
+            <div class="p-3">
+                <div class="modern-terminal">
+                    <pre class="m-0 text-success" style="font-size: 0.88rem; overflow-x: auto;">@ViewBag.Result</pre>
+                </div>
+            </div>
+        </div>
+    }
+</div>

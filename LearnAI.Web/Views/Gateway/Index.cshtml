@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "AI Gateway";
+}
+
+<div class="container-xl py-4">
+    <div class="modern-page-header">
+        <span class="modern-eyebrow">Multi-Model Routing</span>
+        <h1 class="modern-title">AI Gateway & Benchmarking</h1>
+        <p class="modern-subtitle">Evaluate cross-provider latency or test single inference endpoints directly.</p>
+    </div>
+
+    <div class="modern-card mb-4">
+        <div class="modern-card-header border-bottom-0 pb-0 pt-3 px-4">
+            <ul class="nav nav-pills gap-2" id="gatewayTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-semibold rounded-pill px-4" id="benchmark-tab" data-bs-toggle="tab" data-bs-target="#benchmarkPanel" type="button" role="tab">
+                        Cross-Provider Benchmarking
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold rounded-pill px-4" id="single-tab" data-bs-toggle="tab" data-bs-target="#singlePanel" type="button" role="tab">
+                        Single Provider Testing
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="p-4 tab-content">
+            <div class="tab-pane fade show active" id="benchmarkPanel" role="tabpanel">
+                <p class="text-muted small mb-3">Broadcast a single uniform test prompt simultaneously across configured providers to compare speed and quality.</p>
+                <form id="benchmarkForm" onsubmit="runBenchmark(event)">
+                    <div class="row g-3">
+                        <div class="col-md-9 col-lg-10">
+                            <input type="text" id="benchmarkPrompt" class="form-control modern-input" placeholder="Enter a structural benchmark prompt..." required autocomplete="off" />
+                        </div>
+                        <div class="col-md-3 col-lg-2">
+                            <button class="btn btn-modern-primary w-100 py-2" type="submit" id="runBtn">Execute Benchmark</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-pane fade" id="singlePanel" role="tabpanel">
+                <p class="text-muted small mb-3">Target a specific provider infrastructure directly to test conversational capabilities.</p>
+                <form id="singleProviderForm" onsubmit="runSingleExecution(event)">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="targetProvider" class="form-label small fw-bold text-uppercase text-muted">Provider</label>
+                            <select class="form-select modern-input" id="targetProvider" required>
+                                <option value="1" selected>Ollama (Local Engine)</option>
+                                <option value="2">OpenAI Cloud</option>
+                                <option value="3">Azure OpenAI Platform</option>
+                                <option value="4">Anthropic Claude Proxy</option>
+                                <option value="5">Google Gemini</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="customModelName" class="form-label small fw-bold text-uppercase text-muted">Model Override (Optional)</label>
+                            <input type="text" id="customModelName" class="form-control modern-input" placeholder="Leave blank for provider fallback default..." autocomplete="off" />
+                        </div>
+                        <div class="col-12">
+                            <label for="singlePrompt" class="form-label small fw-bold text-uppercase text-muted">Instruction Prompt</label>
+                            <div class="row g-3">
+                                <div class="col-md-9 col-lg-10">
+                                    <input type="text" id="singlePrompt" class="form-control modern-input" placeholder="Type your instruction or message for the selected engine..." required autocomplete="off" />
+                                </div>
+                                <div class="col-md-3 col-lg-2">
+                                    <button class="btn btn-modern-primary w-100 py-2" type="submit" id="singleRunBtn">Send Instruction</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row d-none" id="singleResponseLayout">
+        <div class="col-12">
+            <div class="modern-card">
+                <div class="modern-card-header">
+                    <span>Engine Execution Output</span>
+                    <span class="ai-status-dot"></span>
+                </div>
+                <div class="p-3">
+                    <div class="modern-terminal" style="max-height: 420px; overflow-y: auto; white-space: pre-wrap;" id="rawOutputArea"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

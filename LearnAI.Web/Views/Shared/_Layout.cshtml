@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LearnAI</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/font-awesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/highlight.js/styles/github-dark.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LearnAI.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="app-body">
+    <header class="app-header sticky-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-xl">
+                <a class="navbar-brand app-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-logo">AI</span>
+                    <span>LearnAI</span>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse justify-content-between">
+                    @{
+                        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                        var labControllers = new[] { "Chat", "Gateway", "Rag", "Tools", "Agents", "MCP" };
+                        bool isLabActive = labControllers.Contains(currentController);
+                    }
+
+                    <ul class="navbar-nav app-nav-list mx-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house me-1 opacity-75"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Course" ? "active" : "")" asp-controller="Course" asp-action="Index">
+                                <i class="fa-solid fa-graduation-cap me-1 opacity-75"></i> Curriculum
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(isLabActive ? "active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-flask me-1 opacity-75"></i> AI Labs
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-lg rounded-4 p-2 mt-2" style="min-width: 270px;">
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Chat" ? "active" : "")" asp-controller="Chat" asp-action="Index">
+                                        <i class="fa-solid fa-comments text-primary mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">AI Chat</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Streaming completions &amp; system prompts</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Gateway" ? "active" : "")" asp-controller="Gateway" asp-action="Index">
+                                        <i class="fa-solid fa-network-wired text-indigo mt-1" style="color: #6366f1;"></i>
+                                        <div>
+                                            <div class="fw-semibold small">AI Gateway</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Multi-provider routing &amp; benchmarks</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Rag" ? "active" : "")" asp-controller="Rag" asp-action="Index">
+                                        <i class="fa-solid fa-file-pdf text-success mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">RAG Assistant</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">PDF embeddings &amp; semantic search</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Tools" ? "active" : "")" asp-controller="Tools" asp-action="Index">
+                                        <i class="fa-solid fa-wrench text-info mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">AI Tools</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Function calling &amp; JSON schemas</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Agents" ? "active" : "")" asp-controller="Agents" asp-action="Index">
+                                        <i class="fa-solid fa-robot text-danger mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">AI Agents</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Autonomous planning &amp; traces</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider my-1 opacity-50"></li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "MCP" ? "active" : "")" asp-controller="MCP" asp-action="Index">
+                                        <i class="fa-solid fa-plug text-dark mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">MCP Runner</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Model Context Protocol server tools</div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="d-none d-lg-flex align-items-center gap-2">
+                        <a asp-controller="Gateway" asp-action="Index" class="env-badge text-decoration-none d-inline-flex align-items-center gap-2" title="Configure AI Providers">
+                            <span class="ai-status-dot"></span>
+                            <span>Local Engine</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="app-main container-xl py-3">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="container-xl d-flex flex-wrap justify-content-between align-items-center">
+            <span>&copy; 2026 LearnAI.Web</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/marked/marked.min.js"></script>
+    <script src="~/lib/dompurify/purify.min.js"></script>
+    <script src="~/lib/highlight.js/highlight.min.js"></script>
+    <script>
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal && !bootstrap.Modal.prototype._initializeBackDrop) {
+            bootstrap.Modal.Default = bootstrap.Modal.Default || {};
+        }
+    </script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
