@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using LearnAI.MCP.Models;
 
-namespace LearnAI.MCP.Prompts
+namespace LearnAI.MCP.Services
 {
     public class PromptRegistry
     {

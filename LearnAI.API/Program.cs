@@ -7,6 +7,7 @@ using LearnAI.MCP.Models;
 using LearnAI.Tools.Extensions;
 using LearnAI.Azure.Extensions;
 using System.Threading.Channels;
+using LearnAI.MCP.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,7 +58,7 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var client = scope.ServiceProvider.GetRequiredService<LearnAI.MCP.Interfaces.IMcpClient>() as LearnAI.MCP.Client.McpClient;
-    var server = scope.ServiceProvider.GetRequiredService<LearnAI.MCP.Interfaces.IMcpServer>() as LearnAI.MCP.Server.McpServer;
+    var server = (scope.ServiceProvider.GetRequiredService<LearnAI.MCP.Interfaces.IMcpServer>() as McpServer);
     var toolRegistry = scope.ServiceProvider.GetRequiredService<LearnAI.MCP.Interfaces.IToolRegistry>() as LearnAI.MCP.Tools.ToolRegistry;
 
     if (client != null && server != null && toolRegistry != null)

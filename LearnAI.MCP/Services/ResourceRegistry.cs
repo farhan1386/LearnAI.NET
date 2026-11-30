@@ -2,7 +2,7 @@
 using LearnAI.MCP.Models;
 using System.Collections.Concurrent;
 
-namespace LearnAI.MCP.Resources
+namespace LearnAI.MCP.Services
 {
     public class ResourceRegistry : IResourceRegistry
     {

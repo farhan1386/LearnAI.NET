@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
-using LearnAI.WebClients;
+﻿using LearnAI.WebClients;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 namespace LearnAI.Web.Controllers
 {
@@ -53,7 +49,7 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                string requestUri = $"api/mcp/tools/execute?serverName={Uri.EscapeDataString(serverName)}&toolName={Uri.EscapeDataString(toolName)}";
+                string requestUri = $"mcp/tools/execute?serverName={Uri.EscapeDataString(serverName)}&toolName={Uri.EscapeDataString(toolName)}";
 
                 string rawTextResult = await _dynamicClient.SendPostReturnStringAsync(requestUri, parsedArguments, cancellationToken);
 

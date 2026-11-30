@@ -1,11 +1,4 @@
 ﻿using LearnAI.MCP.Models;
-using LearnAI.MCP.Prompts;
-using LearnAI.MCP.Resources;
-using LearnAI.MCP.Tools;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace LearnAI.MCP.Interfaces
 {

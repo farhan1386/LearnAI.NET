@@ -1,8 +1,5 @@
 ﻿using LearnAI.MCP.Interfaces;
 using LearnAI.MCP.Models;
-using LearnAI.MCP.Prompts;
-using LearnAI.MCP.Resources;
-using LearnAI.MCP.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,12 +7,13 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace LearnAI.MCP.Server
+namespace LearnAI.MCP.Services
 {
     public class McpServer : IMcpServer
     {
         private readonly IToolRegistry _toolRegistry;
         private readonly IResourceRegistry _resourceRegistry;
+        private readonly PromptRegistry? _promptRegistry;
         private readonly McpTracingService _tracer;
         private CancellationTokenSource? _cts;
 
@@ -25,12 +23,14 @@ namespace LearnAI.MCP.Server
             McpServerInfo serverInfo,
             IToolRegistry toolRegistry,
             IResourceRegistry resourceRegistry,
-            McpTracingService tracer)
+            McpTracingService tracer,
+            PromptRegistry? promptRegistry = null)
         {
             ServerInfo = serverInfo ?? throw new ArgumentNullException(nameof(serverInfo));
             _toolRegistry = toolRegistry ?? throw new ArgumentNullException(nameof(toolRegistry));
             _resourceRegistry = resourceRegistry ?? throw new ArgumentNullException(nameof(resourceRegistry));
             _tracer = tracer ?? throw new ArgumentNullException(nameof(tracer));
+            _promptRegistry = promptRegistry;
         }
 
         public Task StartAsync(CancellationToken cancellationToken = default)
@@ -71,6 +71,8 @@ namespace LearnAI.MCP.Server
                         "tools/list" => await HandleListToolsResponseAsync(id, cancellationToken),
                         "tools/call" => await HandleCallToolResponseAsync(id, root, cancellationToken),
                         "resources/list" => await HandleListResourcesResponseAsync(id, cancellationToken),
+                        "resources/read" => await HandleReadResourceResponseAsync(id, root, cancellationToken),
+                        "prompts/list" => await HandleListPromptsResponseAsync(id, cancellationToken),
                         _ => CreateErrorResponse(id, -32601, "Method not found")
                     };
 
@@ -82,7 +84,6 @@ namespace LearnAI.MCP.Server
                 }
             }
         }
-
         public async Task<IEnumerable<McpTool>> HandleListToolsAsync(CancellationToken cancellationToken = default)
         {
             return await _toolRegistry.GetToolsAsync(cancellationToken);
@@ -103,9 +104,11 @@ namespace LearnAI.MCP.Server
             return await _resourceRegistry.ReadResourceAsync(uri, cancellationToken);
         }
 
-        public Task<IEnumerable<McpPrompt>> HandleListPromptsAsync(CancellationToken cancellationToken = default)
+        public async Task<IEnumerable<McpPrompt>> HandleListPromptsAsync(CancellationToken cancellationToken = default)
         {
-            return Task.FromResult<IEnumerable<McpPrompt>>(Array.Empty<McpPrompt>());
+            return _promptRegistry != null
+                ? await _promptRegistry.GetPromptsAsync(cancellationToken)
+                : Array.Empty<McpPrompt>();
         }
 
         public Task<McpPrompt> HandleGetPromptAsync(string name, Dictionary<string, string> arguments, CancellationToken cancellationToken = default)
@@ -129,8 +132,15 @@ namespace LearnAI.MCP.Server
             var toolName = nameProp.GetString() ?? string.Empty;
             var argsJson = paramsProp.TryGetProperty("arguments", out var argsProp) ? argsProp.GetRawText() : "{}";
 
-            var result = await HandleCallToolAsync(toolName, argsJson, cancellationToken);
-            return JsonSerializer.Serialize(new { jsonrpc = "2.0", result, id });
+            try
+            {
+                var result = await HandleCallToolAsync(toolName, argsJson, cancellationToken);
+                return JsonSerializer.Serialize(new { jsonrpc = "2.0", result, id });
+            }
+            catch (Exception ex)
+            {
+                return CreateErrorResponse(id, -32000, ex.Message);
+            }
         }
 
         private async Task<string> HandleListResourcesResponseAsync(JsonElement id, CancellationToken cancellationToken)
@@ -139,7 +149,32 @@ namespace LearnAI.MCP.Server
             return JsonSerializer.Serialize(new { jsonrpc = "2.0", result = new { resources }, id });
         }
 
-        private string CreateErrorResponse(JsonElement id, int code, string message)
+        private async Task<string> HandleReadResourceResponseAsync(JsonElement id, JsonElement root, CancellationToken cancellationToken)
+        {
+            if (!root.TryGetProperty("params", out var paramsProp) || !paramsProp.TryGetProperty("uri", out var uriProp))
+            {
+                return CreateErrorResponse(id, -32602, "Invalid parameters");
+            }
+
+            var uri = uriProp.GetString() ?? string.Empty;
+            try
+            {
+                var content = await HandleReadResourceAsync(uri, cancellationToken);
+                return JsonSerializer.Serialize(new { jsonrpc = "2.0", result = content, id });
+            }
+            catch (Exception ex)
+            {
+                return CreateErrorResponse(id, -32000, ex.Message);
+            }
+        }
+
+        private async Task<string> HandleListPromptsResponseAsync(JsonElement id, CancellationToken cancellationToken)
+        {
+            var prompts = await HandleListPromptsAsync(cancellationToken);
+            return JsonSerializer.Serialize(new { jsonrpc = "2.0", result = new { prompts }, id });
+        }
+
+        private static string CreateErrorResponse(JsonElement id, int code, string message)
         {
             return JsonSerializer.Serialize(new { jsonrpc = "2.0", error = new { code, message }, id });
         }
