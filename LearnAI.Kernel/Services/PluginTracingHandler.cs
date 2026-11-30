@@ -1,13 +1,13 @@
-﻿using System;
-using System.Diagnostics;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
+﻿using System.Diagnostics;
 
-namespace LearnAI.Kernel.Diagnostics
+namespace LearnAI.Kernel.Services
 {
     public class PluginTracingHandler : DelegatingHandler
     {
+        public PluginTracingHandler() : base(new HttpClientHandler())
+        {
+        }
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var stopwatch = Stopwatch.StartNew();

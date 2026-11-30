@@ -1,11 +1,9 @@
 ﻿using CommunityToolkit.VectorData.InMemory;
-using LearnAI.Kernel.Orchestration;
 using LearnAI.Kernel.Services;
-using LearnAI.Kernel.Workflows;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.VectorData;
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Embeddings;
 
 namespace LearnAI.Kernel.Extensions
 {
@@ -17,11 +15,11 @@ namespace LearnAI.Kernel.Extensions
 
             services.AddSingleton<VectorStore, InMemoryVectorStore>();
 
-            services.AddTransient<ITextEmbeddingGenerationService>(sp =>
+            services.AddTransient<IEmbeddingGenerator<string, Embedding<float>>>(sp =>
             {
                 var factory = sp.GetRequiredService<KernelFactory>();
                 var kernel = factory.CreateKernel();
-                return kernel.GetRequiredService<ITextEmbeddingGenerationService>();
+                return kernel.GetRequiredService<IEmbeddingGenerator<string, Embedding<float>>>();
             });
 
             services.AddScoped<KernelMemoryService>();

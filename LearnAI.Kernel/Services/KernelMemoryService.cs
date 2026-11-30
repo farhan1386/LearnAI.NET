@@ -1,5 +1,8 @@
-﻿using Microsoft.Extensions.VectorData;
-using Microsoft.SemanticKernel.Embeddings;
+﻿using Microsoft.Extensions.AI;
+using Microsoft.Extensions.VectorData;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace LearnAI.Kernel.Services
 {
@@ -21,9 +24,9 @@ namespace LearnAI.Kernel.Services
     public class KernelMemoryService
     {
         private readonly VectorStoreCollection<string, MemoryRecord> _collection;
-        private readonly ITextEmbeddingGenerationService _embeddingService;
+        private readonly IEmbeddingGenerator<string, Embedding<float>> _embeddingService;
 
-        public KernelMemoryService(VectorStore vectorStore, ITextEmbeddingGenerationService embeddingService)
+        public KernelMemoryService(VectorStore vectorStore, IEmbeddingGenerator<string, Embedding<float>> embeddingService)
         {
             _embeddingService = embeddingService;
             _collection = vectorStore.GetCollection<string, MemoryRecord>("semantic_memory");
@@ -31,7 +34,9 @@ namespace LearnAI.Kernel.Services
 
         public async Task SaveMemoryAsync(string content, string description)
         {
-            var embedding = await _embeddingService.GenerateEmbeddingAsync(content);
+            await _collection.EnsureCollectionExistsAsync();
+
+            var embedding = await _embeddingService.GenerateVectorAsync(content);
 
             var record = new MemoryRecord
             {
@@ -45,12 +50,12 @@ namespace LearnAI.Kernel.Services
 
         public async Task<List<MemoryRecord>> SearchMemoryAsync(string query, int maxResults = 3)
         {
+            await _collection.EnsureCollectionExistsAsync();
+
             var results = new List<MemoryRecord>();
-            var queryVector = await _embeddingService.GenerateEmbeddingAsync(query);
+            var queryVector = await _embeddingService.GenerateVectorAsync(query);
 
-            var searchOptions = new VectorSearchOptions<MemoryRecord>();
-
-            var searchResult = _collection.SearchAsync(queryVector, top: maxResults, searchOptions);
+            var searchResult = _collection.SearchAsync(queryVector, top: maxResults);
 
             await foreach (var item in searchResult)
             {

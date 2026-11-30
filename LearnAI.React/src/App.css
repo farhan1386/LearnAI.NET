@@ -2052,3 +2052,82 @@ body {
         opacity: 0.65;
         cursor: not-allowed;
     }
+.week-tab-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle, #e2e8f0);
+    background: #ffffff;
+    color: var(--text-secondary, #475569);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .week-tab-pill:hover {
+        border-color: #6366f1;
+        color: #4f46e5;
+    }
+
+    .week-tab-pill.is-active {
+        background: #eef2ff;
+        border-color: #6366f1;
+        color: #4f46e5;
+    }
+
+.week-pill-badge.day-num-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+}
+
+.done-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+/* --- Shared Tools & Kernel Workspace Layout --- */
+.tools-workspace-page {
+    padding: 12px 0 36px 0;
+}
+
+.tools-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.tools-form-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tools-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.tools-form-body .modern-input {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .tools-options-grid {
+        grid-template-columns: 1fr;
+    }
+}

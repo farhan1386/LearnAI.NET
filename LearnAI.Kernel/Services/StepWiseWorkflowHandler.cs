@@ -1,8 +1,10 @@
 ﻿using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
 using Microsoft.SemanticKernel.Connectors.OpenAI;
+using System;
+using System.Threading.Tasks;
 
-namespace LearnAI.Kernel.Workflows
+namespace LearnAI.Kernel.Services
 {
     public class StepWiseWorkflowHandler
     {
@@ -36,7 +38,6 @@ namespace LearnAI.Kernel.Workflows
                 chatHistory.AddUserMessage(input);
 
                 var response = await chatCompletionService.GetChatMessageContentAsync(chatHistory, executionSettings, _kernel);
-
                 string content = response.ToString();
 
                 if (content.Contains("workflow_complete", StringComparison.OrdinalIgnoreCase))
@@ -45,12 +46,17 @@ namespace LearnAI.Kernel.Workflows
                 }
                 else if (content.Contains("transition_to:", StringComparison.OrdinalIgnoreCase))
                 {
-                    var lines = content.Split('\n');
+                    var lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries);
                     foreach (var line in lines)
                     {
-                        if (line.StartsWith("transition_to:", StringComparison.OrdinalIgnoreCase))
+                        var trimmed = line.Trim();
+                        if (trimmed.StartsWith("transition_to:", StringComparison.OrdinalIgnoreCase))
                         {
-                            currentState = line.Split(':')[1].Trim();
+                            var nextState = trimmed["transition_to:".Length..].Trim();
+                            if (!string.IsNullOrWhiteSpace(nextState))
+                            {
+                                currentState = nextState;
+                            }
                             break;
                         }
                     }

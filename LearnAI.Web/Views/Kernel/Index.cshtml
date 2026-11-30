@@ -1,0 +1,296 @@
+﻿@{
+    ViewData["Title"] = "Semantic Kernel";
+}
+
+<div class="container py-4" style="max-width: 1080px;">
+    <div class="modern-page-header mb-4">
+        <span class="modern-eyebrow">Microsoft Semantic Kernel</span>
+        <h1 class="modern-title">Kernel Orchestration &amp; Memory</h1>
+        <p class="modern-subtitle">
+            Execute multi-step auto-function plans, conditional state workflows, and vector memory lookups.
+        </p>
+    </div>
+
+    <div class="d-flex flex-column gap-4">
+        <!-- Mode Switcher & Loaded Plugins Bar -->
+        <div class="modern-card p-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex gap-2 flex-wrap" id="kernelTabs">
+                    <button type="button" class="week-tab-pill is-active" data-tab="plan">Multi-Step Planner</button>
+                    <button type="button" class="week-tab-pill" data-tab="workflow">State Machine Workflow</button>
+                    <button type="button" class="week-tab-pill" data-tab="memory">Semantic Memory</button>
+                </div>
+
+                <div id="kernelPluginsBar" class="d-flex align-items-center gap-2 flex-wrap"></div>
+            </div>
+        </div>
+
+        <!-- Tab 1: Multi-Step Planner -->
+        <div id="panel-plan" class="modern-card">
+            <div class="modern-card-header">
+                <span>Auto Function Calling Planner</span>
+                <span class="week-pill-badge day-num-pill">POST /Kernel/ExecutePlan</span>
+            </div>
+            <form id="planForm" class="p-4 d-flex flex-column gap-3">
+                <div>
+                    <label class="progress-meta-label d-block mb-2">Goal or Math / Date Query</label>
+                    <div class="d-flex gap-2">
+                        <input type="text" id="planGoalInput" class="modern-input flex-grow-1"
+                               placeholder="e.g., What date will it be 45 days from today, and what is 128 + 372?" required />
+                        <button type="submit" id="planSubmitBtn" class="btn-modern-primary">Execute Plan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tab 2: Step-Wise Workflow -->
+        <div id="panel-workflow" class="modern-card d-none">
+            <div class="modern-card-header">
+                <span>Step-Wise State Workflow</span>
+                <span class="week-pill-badge day-num-pill">POST /Kernel/RunWorkflow</span>
+            </div>
+            <form id="workflowForm" class="p-4 d-flex flex-column gap-3">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="progress-meta-label d-block mb-2">Initial State</label>
+                        <input type="text" id="workflowStateInput" class="modern-input w-100" value="Start" />
+                    </div>
+                    <div class="col-md-8">
+                        <label class="progress-meta-label d-block mb-2">Workflow Task Input</label>
+                        <input type="text" id="workflowTaskInput" class="modern-input w-100"
+                               placeholder="Describe the task to route through state transitions..." required />
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button type="submit" id="workflowSubmitBtn" class="btn-modern-primary">Run Workflow</button>
+                </div>
+            </form>
+        </div>
+        <!-- Tab 3: Semantic Vector Memory -->
+        <div id="panel-memory" class="row g-3 d-none">
+            <div class="col-md-6">
+                <div class="modern-card h-100">
+                    <div class="modern-card-header">
+                        <span>Upsert Vector Memory</span>
+                        <span class="week-pill-badge day-num-pill">POST /Kernel/SaveMemory</span>
+                    </div>
+                    <form id="saveMemoryForm" class="p-4 d-flex flex-column gap-3">
+                        <div>
+                            <label class="progress-meta-label d-block mb-2">Fact / Content</label>
+                            <input type="text" id="memoryContentInput" class="modern-input w-100"
+                                   placeholder="e.g., LearnAI uses .NET 10 and Ollama phi3 locally." required />
+                        </div>
+                        <div>
+                            <label class="progress-meta-label d-block mb-2">Metadata Description</label>
+                            <input type="text" id="memoryDescInput" class="modern-input w-100"
+                                   placeholder="Architecture note" />
+                        </div>
+                        <button type="submit" id="saveMemoryBtn" class="btn-modern-primary">Save to Vector Store</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="modern-card h-100">
+                    <div class="modern-card-header">
+                        <span>Semantic Similarity Search</span>
+                        <span class="week-pill-badge day-num-pill">GET /Kernel/SearchMemory</span>
+                    </div>
+                    <form id="searchMemoryForm" class="p-4 d-flex flex-column gap-3">
+                        <div>
+                            <label class="progress-meta-label d-block mb-2">Search Query</label>
+                            <input type="text" id="searchQueryInput" class="modern-input w-100"
+                                   placeholder="e.g., Which local AI model does LearnAI use?" required />
+                        </div>
+                        <button type="submit" id="searchMemoryBtn" class="btn-modern-primary">Search Memory</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Alerts & Output -->
+        <div id="kernelErrorBox" class="alert alert-danger d-none mb-0" role="alert"></div>
+        <div id="kernelStatusBox" class="alert alert-success d-none mb-0" role="alert"></div>
+
+        <div id="kernelMemoryResultsCard" class="modern-card d-none">
+            <div class="modern-card-header">
+                <span>Top Semantic Matches</span>
+                <span id="kernelMemoryCountBadge" class="done-pill-badge">0 Found</span>
+            </div>
+            <div id="kernelMemoryResultsBody" class="p-3 d-flex flex-column gap-2"></div>
+        </div>
+
+        <div id="kernelOutputCard" class="modern-card d-none">
+            <div class="modern-card-header">
+                <span>Kernel Execution Result</span>
+                <span class="done-pill-badge">Completed</span>
+            </div>
+            <div class="p-3">
+                <div id="kernelOutputTerminal" class="modern-terminal" style="white-space: pre-wrap; max-height: 420px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const errorBox = document.getElementById('kernelErrorBox');
+    const statusBox = document.getElementById('kernelStatusBox');
+    const outputCard = document.getElementById('kernelOutputCard');
+    const outputTerminal = document.getElementById('kernelOutputTerminal');
+    const memCard = document.getElementById('kernelMemoryResultsCard');
+    const memBody = document.getElementById('kernelMemoryResultsBody');
+    const memCount = document.getElementById('kernelMemoryCountBadge');
+
+    const clearFeedback = () => {
+        errorBox.classList.add('d-none');
+        statusBox.classList.add('d-none');
+        outputCard.classList.add('d-none');
+        memCard.classList.add('d-none');
+    };
+
+    const showError = (msg) => {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('d-none');
+    };
+
+    // Tab switching
+    document.querySelectorAll('#kernelTabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#kernelTabs button').forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            const tab = btn.dataset.tab;
+            ['plan', 'workflow', 'memory'].forEach(p => {
+                document.getElementById(`panel-${p}`).classList.toggle('d-none', p !== tab);
+            });
+            clearFeedback();
+        });
+    });
+
+    // Load registered plugins
+    fetch('/Kernel/Plugins')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success && Array.isArray(data.plugins) && data.plugins.length) {
+                const bar = document.getElementById('kernelPluginsBar');
+                bar.innerHTML = '<span class="progress-meta-label me-1">Loaded Plugins:</span>' +
+                    data.plugins.map(p => `<span class="week-pill-badge day-num-pill">${p.pluginName || p.PluginName}</span>`).join('');
+            }
+        }).catch(() => {});
+
+    // Plan form
+    document.getElementById('planForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFeedback();
+        const btn = document.getElementById('planSubmitBtn');
+        btn.disabled = true; btn.textContent = 'Planning...';
+        try {
+            const res = await fetch('/Kernel/ExecutePlan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ goal: document.getElementById('planGoalInput').value.trim() })
+            });
+            const data = await res.json();
+            if (data.success) {
+                outputTerminal.textContent = data.output || 'Plan executed.';
+                outputCard.classList.remove('d-none');
+            } else {
+                showError(data.message || 'Plan execution failed.');
+            }
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Execute Plan';
+        }
+    });
+
+    // Workflow form
+    document.getElementById('workflowForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFeedback();
+        const btn = document.getElementById('workflowSubmitBtn');
+        btn.disabled = true; btn.textContent = 'Running...';
+        try {
+            const res = await fetch('/Kernel/RunWorkflow', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    initialState: document.getElementById('workflowStateInput').value.trim() || 'Start',
+                    input: document.getElementById('workflowTaskInput').value.trim()
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                outputTerminal.textContent = data.output || 'Workflow completed.';
+                outputCard.classList.remove('d-none');
+            } else {
+                showError(data.message || 'Workflow failed.');
+            }
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Run Workflow';
+        }
+    });
+
+    // Save Memory form
+    document.getElementById('saveMemoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFeedback();
+        const btn = document.getElementById('saveMemoryBtn');
+        btn.disabled = true; btn.textContent = 'Saving...';
+        try {
+            const res = await fetch('/Kernel/SaveMemory', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    content: document.getElementById('memoryContentInput').value.trim(),
+                    description: document.getElementById('memoryDescInput').value.trim()
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                statusBox.textContent = data.message || 'Memory saved.';
+                statusBox.classList.remove('d-none');
+                e.target.reset();
+            } else {
+                showError(data.message || 'Failed to save memory.');
+            }
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Save to Vector Store';
+        }
+    });
+
+    // Search Memory form
+    document.getElementById('searchMemoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFeedback();
+        const btn = document.getElementById('searchMemoryBtn');
+        btn.disabled = true; btn.textContent = 'Searching...';
+        try {
+            const q = encodeURIComponent(document.getElementById('searchQueryInput').value.trim());
+            const res = await fetch(`/Kernel/SearchMemory?query=${q}&maxResults=3`);
+            const data = await res.json();
+            if (data.success) {
+                const list = data.results || [];
+                memCount.textContent = `${list.length} Found`;
+                        memBody.innerHTML = list.length
+                            ? list.map(r => `<div class="p-3 border rounded bg-light"><strong>${r.content || r.Content}</strong><div class="small text-muted">${r.description || r.Description || ''}</div></div>`).join('')
+                            : '<div class="text-muted small">No matching semantic memories found.</div>';
+                        memCard.classList.remove('d-none');
+                    } else {
+                        showError(data.message || 'Search failed.');
+                    }
+                } catch (err) {
+                    showError(err.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Search Memory';
+                }
+            });
+        });
+    </script>
+}

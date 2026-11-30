@@ -1,7 +1,7 @@
 ﻿using Microsoft.SemanticKernel;
 using System.ComponentModel;
 
-namespace LearnAI.Kernel.Plugins
+namespace LearnAI.Kernel.Services
 {
     public class MathPlugin
     {

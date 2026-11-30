@@ -4,7 +4,7 @@ using Microsoft.SemanticKernel.Connectors.OpenAI;
 using System;
 using System.Threading.Tasks;
 
-namespace LearnAI.Kernel.Orchestration
+namespace LearnAI.Kernel.Services
 {
     public class MultiStepPlanner
     {

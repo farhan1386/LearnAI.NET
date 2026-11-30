@@ -80,9 +80,6 @@ LearnAI.NET
 ```
 
 </td>
-<td width="45%" align="center">
-  <img src="./LearnAI.Web/wwwroot/images/solution-explorer.png" alt="LearnAI Solution Explorer" width="280" />
-</td>
 </tr>
 </table>
 

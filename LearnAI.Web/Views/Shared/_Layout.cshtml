@@ -31,7 +31,7 @@
                 <div class="navbar-collapse collapse justify-content-between">
                     @{
                         var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-                        var labControllers = new[] { "Chat", "Gateway", "Rag", "Tools", "Agents", "MCP" };
+                        var labControllers = new[] { "Chat", "Gateway", "Rag", "Tools", "Kernel", "Agents", "MCP" };
                         bool isLabActive = labControllers.Contains(currentController);
                     }
 
@@ -85,6 +85,15 @@
                                         <div>
                                             <div class="fw-semibold small">AI Tools</div>
                                             <div class="text-muted" style="font-size: 0.75rem;">Function calling &amp; JSON schemas</div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item rounded-3 py-2 d-flex align-items-start gap-3 @(currentController == "Kernel" ? "active" : "")" asp-controller="Kernel" asp-action="Index">
+                                        <i class="fa-solid fa-microchip text-warning mt-1"></i>
+                                        <div>
+                                            <div class="fw-semibold small">Semantic Kernel</div>
+                                            <div class="text-muted" style="font-size: 0.75rem;">Multi-step planners &amp; vector memory</div>
                                         </div>
                                     </a>
                                 </li>

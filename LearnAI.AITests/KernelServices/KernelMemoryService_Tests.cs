@@ -4,8 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 using Moq;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.VectorData;
-using Microsoft.SemanticKernel.Embeddings;
 using LearnAI.Kernel.Services;
 using CommunityToolkit.VectorData.InMemory;
 
@@ -14,13 +14,13 @@ namespace LearnAI.AITests.KernelServices
     public class KernelMemoryService_Tests
     {
         private readonly VectorStore _vectorStore;
-        private readonly Mock<ITextEmbeddingGenerationService> _mockEmbeddingService;
+        private readonly Mock<IEmbeddingGenerator<string, Embedding<float>>> _mockEmbeddingService;
         private readonly KernelMemoryService _memoryService;
 
         public KernelMemoryService_Tests()
         {
             _vectorStore = new InMemoryVectorStore();
-            _mockEmbeddingService = new Mock<ITextEmbeddingGenerationService>();
+            _mockEmbeddingService = new Mock<IEmbeddingGenerator<string, Embedding<float>>>();
             _memoryService = new KernelMemoryService(_vectorStore, _mockEmbeddingService.Object);
         }
 
@@ -33,8 +33,12 @@ namespace LearnAI.AITests.KernelServices
             var expectedEmbedding = new ReadOnlyMemory<float>(mockVector);
 
             _mockEmbeddingService
-                .Setup(s => s.GenerateEmbeddingsAsync(It.IsAny<IList<string>>(), It.IsAny<Microsoft.SemanticKernel.Kernel>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new List<ReadOnlyMemory<float>> { expectedEmbedding });
+                .Setup(s => s.GenerateAsync(
+                    It.IsAny<IEnumerable<string>>(),
+                    It.IsAny<EmbeddingGenerationOptions?>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new GeneratedEmbeddings<Embedding<float>>(
+                    new List<Embedding<float>> { new Embedding<float>(expectedEmbedding) }));
 
             var collection = _vectorStore.GetCollection<string, MemoryRecord>("semantic_memory");
             await collection.EnsureCollectionExistsAsync();
@@ -65,8 +69,12 @@ namespace LearnAI.AITests.KernelServices
             var expectedEmbedding = new ReadOnlyMemory<float>(mockVector);
 
             _mockEmbeddingService
-                .Setup(s => s.GenerateEmbeddingsAsync(It.IsAny<IList<string>>(), It.IsAny<Microsoft.SemanticKernel.Kernel>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new List<ReadOnlyMemory<float>> { expectedEmbedding });
+                .Setup(s => s.GenerateAsync(
+                    It.IsAny<IEnumerable<string>>(),
+                    It.IsAny<EmbeddingGenerationOptions?>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new GeneratedEmbeddings<Embedding<float>>(
+                    new List<Embedding<float>> { new Embedding<float>(expectedEmbedding) }));
 
             var collection = _vectorStore.GetCollection<string, MemoryRecord>("semantic_memory");
             await collection.EnsureCollectionExistsAsync();

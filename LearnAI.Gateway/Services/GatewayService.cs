@@ -13,7 +13,7 @@ namespace LearnAI.Gateway.Services
         private readonly AIProviderFactory _factory;
         private readonly GatewaySettings _settings;
 
-        public GatewayService(AIProviderFactory factory, IOptions<GatewaySettings> settings)
+        public GatewayService(AIProviderFactory factory, IOptions<GatewaySettings>? settings = null)
         {
             _factory = factory;
             _settings = settings?.Value ?? new GatewaySettings();
