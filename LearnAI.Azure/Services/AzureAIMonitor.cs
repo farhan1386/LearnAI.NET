@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 
-namespace LearnAI.Azure.Monitoring
+namespace LearnAI.Azure.Services
 {
     public class AzureAIMonitor : DelegatingChatClient
     {

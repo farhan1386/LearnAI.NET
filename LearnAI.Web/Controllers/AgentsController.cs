@@ -27,8 +27,16 @@ namespace LearnAI.Web.Controllers
                 return View(new AgentState());
             }
 
-            var state = await _dynamicClient.SendPostAsync<string, AgentState>("api/agents/execute", goal, cancellationToken);
-            return View(state);
+            try
+            {
+                var state = await _dynamicClient.SendPostAsync<string, AgentState>("agents/execute", goal, cancellationToken);
+                return View(state);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, $"Agent execution failed: {ex.Message}");
+                return View(new AgentState { UserGoal = goal });
+            }
         }
     }
 }

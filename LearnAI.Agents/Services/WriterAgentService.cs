@@ -1,4 +1,4 @@
-﻿namespace LearnAI.Agents.WriterAgent
+﻿namespace LearnAI.Agents.Services
 {
     public class WriterAgentService
     {

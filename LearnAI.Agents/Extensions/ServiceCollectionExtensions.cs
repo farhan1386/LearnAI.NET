@@ -1,9 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using LearnAI.Agents.Interfaces;
 using LearnAI.Agents.Services;
-using LearnAI.Agents.ResearchAgent;
-using LearnAI.Agents.WriterAgent;
-using LearnAI.Agents.ReviewAgent;
 
 namespace LearnAI.Agents.Extensions
 {

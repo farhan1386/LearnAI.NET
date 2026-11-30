@@ -2,7 +2,7 @@
 using Azure.Search.Documents;
 using Azure.Search.Documents.Models;
 
-namespace LearnAI.Azure.AISearch
+namespace LearnAI.Azure.Services
 {
     public class VectorSearch
     {

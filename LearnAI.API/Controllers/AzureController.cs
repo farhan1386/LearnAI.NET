@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.AI;
+using System.Runtime.CompilerServices;
 
 namespace LearnAI.API.Controllers
 {
@@ -15,26 +16,24 @@ namespace LearnAI.API.Controllers
         }
 
         [HttpPost("chat")]
-        public async Task<IActionResult> ProcessChat([FromBody] AzureChatRequestDto request)
+        public async Task<IActionResult> ProcessChat(
+            [FromBody] AzureChatRequestDto? request,
+            CancellationToken cancellationToken)
         {
-            if (string.IsNullOrWhiteSpace(request.Prompt))
+            if (request == null || string.IsNullOrWhiteSpace(request.Prompt))
             {
                 return BadRequest("Prompt parameter is required.");
             }
 
             try
             {
-                var messages = new List<ChatMessage>();
-
-                if (!string.IsNullOrWhiteSpace(request.SystemMessage))
-                {
-                    messages.Add(new ChatMessage(ChatRole.System, request.SystemMessage));
-                }
-
-                messages.Add(new ChatMessage(ChatRole.User, request.Prompt));
-
-                ChatResponse response = await _chatClient.GetResponseAsync(messages);
+                var messages = BuildMessages(request);
+                ChatResponse response = await _chatClient.GetResponseAsync(messages, cancellationToken: cancellationToken);
                 return Ok(new { text = response.Text });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return StatusCode(499);
             }
             catch (OperationCanceledException ex)
             {
@@ -47,13 +46,28 @@ namespace LearnAI.API.Controllers
         }
 
         [HttpPost("stream")]
-        public async IAsyncEnumerable<string> ProcessStream([FromBody] AzureChatRequestDto request)
+        public async IAsyncEnumerable<string> ProcessStream(
+            [FromBody] AzureChatRequestDto? request,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
-            if (string.IsNullOrWhiteSpace(request.Prompt))
+            if (request == null || string.IsNullOrWhiteSpace(request.Prompt))
             {
                 yield break;
             }
 
+            var messages = BuildMessages(request);
+
+            await foreach (var update in _chatClient.GetStreamingResponseAsync(messages, cancellationToken: cancellationToken))
+            {
+                if (!string.IsNullOrEmpty(update.Text))
+                {
+                    yield return update.Text;
+                }
+            }
+        }
+
+        private static List<ChatMessage> BuildMessages(AzureChatRequestDto request)
+        {
             var messages = new List<ChatMessage>();
 
             if (!string.IsNullOrWhiteSpace(request.SystemMessage))
@@ -62,25 +76,7 @@ namespace LearnAI.API.Controllers
             }
 
             messages.Add(new ChatMessage(ChatRole.User, request.Prompt));
-
-            IAsyncEnumerable<ChatResponseUpdate> streamUpdates;
-
-            try
-            {
-                streamUpdates = _chatClient.GetStreamingResponseAsync(messages);
-            }
-            catch (Exception)
-            {
-                yield break;
-            }
-
-            await foreach (var update in streamUpdates)
-            {
-                if (!string.IsNullOrEmpty(update.Text))
-                {
-                    yield return update.Text;
-                }
-            }
+            return messages;
         }
     }
 

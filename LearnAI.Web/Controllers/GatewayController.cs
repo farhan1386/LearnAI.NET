@@ -1,9 +1,7 @@
-﻿using LearnAI.WebClients;
+﻿using LearnAI.Gateway.Models;
+using LearnAI.WebClients;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Net.Http;
-using System.Threading.Tasks;
-using LearnAI.Gateway.Models;
+using System.Text.Json;
 
 namespace LearnAI.Web.Controllers
 {
@@ -31,7 +29,7 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                string url = $"api/gateway/compare?prompt={Uri.EscapeDataString(prompt)}";
+                string url = $"gateway/compare?prompt={Uri.EscapeDataString(prompt)}";
 
                 if (!string.IsNullOrWhiteSpace(modelName))
                 {
@@ -62,14 +60,14 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                string rawJson = await _dynamicClient.SendPostReturnStringAsync("api/gateway/switch", request);
+                string rawJson = await _dynamicClient.SendPostReturnStringAsync("gateway/switch", request);
 
-                var options = new System.Text.Json.JsonSerializerOptions
+                var options = new JsonSerializerOptions
                 {
                     PropertyNameCaseInsensitive = true
                 };
 
-                var parsedResult = System.Text.Json.JsonSerializer.Deserialize<GatewayResponseDto>(rawJson, options);
+                var parsedResult = JsonSerializer.Deserialize<GatewayResponseDto>(rawJson, options);
 
                 return Json(new { success = true, data = parsedResult?.Response ?? string.Empty });
             }

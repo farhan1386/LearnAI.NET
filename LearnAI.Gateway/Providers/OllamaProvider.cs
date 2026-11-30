@@ -20,8 +20,15 @@ namespace LearnAI.Gateway.Providers
 
         public IChatClient CreateClient(string? modelName = null)
         {
-            string targetModel = string.IsNullOrWhiteSpace(modelName) ? _settings.Ollama.DefaultModel : modelName;
-            return new OllamaChatClient(new Uri(_settings.Ollama.Endpoint), targetModel);
+            string endpoint = _settings.Ollama?.Endpoint
+                ?? throw new InvalidOperationException("Ollama Endpoint is not configured.");
+
+            string targetModel = !string.IsNullOrWhiteSpace(modelName)
+                ? modelName
+                : _settings.Ollama?.DefaultModel
+                    ?? throw new InvalidOperationException("Ollama DefaultModel is not configured.");
+
+            return new OllamaChatClient(new Uri(endpoint), targetModel);
         }
     }
 }

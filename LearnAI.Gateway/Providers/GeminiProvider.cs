@@ -4,6 +4,7 @@ using LearnAI.Gateway.Models;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Mscc.GenerativeAI.Microsoft;
+using System;
 
 namespace LearnAI.Gateway.Providers
 {
@@ -20,9 +21,19 @@ namespace LearnAI.Gateway.Providers
 
         public IChatClient CreateClient(string? modelName = null)
         {
-            string targetModel = string.IsNullOrWhiteSpace(modelName) ? _settings.Gemini.DefaultModel : modelName;
+            string? apiKey = _settings.Gemini?.ApiKey;
+            if (string.IsNullOrWhiteSpace(apiKey) ||
+                apiKey.StartsWith("YOUR_", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException("Gemini API key is not configured.");
+            }
 
-            return new GeminiChatClient(apiKey: _settings.Gemini.ApiKey, model: targetModel);
+            string targetModel = !string.IsNullOrWhiteSpace(modelName)
+                ? modelName
+                : _settings.Gemini?.DefaultModel
+                    ?? throw new InvalidOperationException("Gemini DefaultModel is not configured.");
+
+            return new GeminiChatClient(apiKey: apiKey, model: targetModel);
         }
     }
 }

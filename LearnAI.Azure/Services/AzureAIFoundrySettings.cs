@@ -4,7 +4,7 @@ using Azure.Identity;
 using Azure.AI.Projects;
 using Microsoft.Extensions.Logging;
 
-namespace LearnAI.Azure.Foundry
+namespace LearnAI.Azure.Services
 {
     public class AzureAIFoundrySettings
     {

@@ -1,15 +1,14 @@
-﻿using System;
+﻿using Azure;
 using Azure.AI.OpenAI;
 using Azure.Identity;
+using LearnAI.Azure.Services;
+using LearnAI.Gateway.Models;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using LearnAI.Azure.OpenAI;
-using LearnAI.Azure.Services;
-using LearnAI.Azure.Monitoring;
-using LearnAI.Gateway.Models;
+using System;
 
 namespace LearnAI.Azure.Extensions
 {
@@ -33,16 +32,18 @@ namespace LearnAI.Azure.Extensions
                 var routeLogger = loggerFactory.CreateLogger<FailoverService>();
 
                 var settingsOptions = sp.GetRequiredService<IOptions<GatewaySettings>>();
-                var defaultModel = settingsOptions.Value.AzureOpenAI.DefaultDeployment;
+                var defaultModel = settingsOptions.Value.AzureOpenAI?.DefaultDeployment ?? "gpt-4o";
 
                 IChatClient primaryClient;
                 IChatClient fallbackClient;
 
-                // Secret-aware validation: Check if configurations or secrets are missing/empty
-                if (string.IsNullOrWhiteSpace(endpoint) || endpoint.Contains("azure.com"))
+                bool isPlaceholderEndpoint = string.IsNullOrWhiteSpace(endpoint) ||
+                                             endpoint.Equals("https://azure.com", StringComparison.OrdinalIgnoreCase);
+
+                if (isPlaceholderEndpoint)
                 {
                     var ollamaEndpoint = gatewaySection["Ollama:Endpoint"] ?? "http://localhost:11434";
-                    var ollamaModel = gatewaySection["Ollama:DefaultModel"] ?? "phi4";
+                    var ollamaModel = gatewaySection["Ollama:DefaultModel"] ?? "phi3";
 
                     primaryClient = new OllamaChatClient(new Uri(ollamaEndpoint), ollamaModel);
                     fallbackClient = new OllamaChatClient(new Uri(ollamaEndpoint), ollamaModel);
@@ -52,17 +53,24 @@ namespace LearnAI.Azure.Extensions
                     var baseProvider = new AzureOpenAIProvider(settingsOptions);
                     primaryClient = baseProvider.CreateClient();
 
-                    // Managed Identity / Key Vault credentials provider
-                    var credential = new DefaultAzureCredential();
-                    var fallbackTargetUri = new Uri(fallbackEndpoint ?? endpoint);
-                    var fallbackAzureClient = new AzureOpenAIClient(fallbackTargetUri, credential);
+                    var fallbackTargetUri = new Uri(
+                        !string.IsNullOrWhiteSpace(fallbackEndpoint) &&
+                        !fallbackEndpoint.Equals("https://azure-fallback.com", StringComparison.OrdinalIgnoreCase)
+                            ? fallbackEndpoint
+                            : endpoint!);
+
+                    string? apiKey = settingsOptions.Value.AzureOpenAI?.ApiKey;
+                    AzureOpenAIClient fallbackAzureClient = !string.IsNullOrWhiteSpace(apiKey)
+                        ? new AzureOpenAIClient(fallbackTargetUri, new AzureKeyCredential(apiKey))
+                        : new AzureOpenAIClient(fallbackTargetUri, new DefaultAzureCredential());
 
                     fallbackClient = fallbackAzureClient.GetChatClient(defaultModel).AsIChatClient();
                 }
 
-                var activeSafetyUri = string.IsNullOrWhiteSpace(safetyEndpoint) || safetyEndpoint.Contains("azure.com")
-                    ? "https://localhost"
-                    : safetyEndpoint;
+                bool isPlaceholderSafety = string.IsNullOrWhiteSpace(safetyEndpoint) ||
+                                           safetyEndpoint.Equals("https://azure.com", StringComparison.OrdinalIgnoreCase);
+
+                var activeSafetyUri = isPlaceholderSafety ? "https://localhost" : safetyEndpoint!;
 
                 return primaryClient
                     .AsBuilder()

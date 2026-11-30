@@ -1,4 +1,4 @@
-﻿namespace LearnAI.Agents.ReviewAgent
+﻿namespace LearnAI.Agents.Services
 {
     public class ReviewAgentService
     {

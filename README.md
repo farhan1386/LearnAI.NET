@@ -42,36 +42,49 @@ Build a complete AI platform that teaches and demonstrates:
 
 ---
 
+# 📸 Application Screenshots
+
+| AI Chat Workspace (Local Ollama) | Interactive Engineering Hub |
+| :---: | :---: |
+| <img src="./LearnAI.Web/wwwroot/images/01-chat-interface.png" alt="AI Chat Workspace" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/02-home-hub.png" alt="Interactive Engineering Hub" width="420" /> |
+
+| 8-Week Curriculum Breakdown | Module Progress & Daily Checklist |
+| :---: | :---: |
+| <img src="./LearnAI.Web/wwwroot/images/03-curriculum-roadmap.png" alt="8-Week Curriculum Breakdown" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/04-week1-checklist.png" alt="Module Progress Checklist" width="220" /> |
+
+---
+
+# 🏗️ Solution Architecture
+
+<table>
+<tr>
+<td width="55%">
+
 # 🏗️ Solution Architecture
 
 ```text
 LearnAI.NET
-
-├── Learning Modules
-│
-│   ├── LearnAI.Chat
-│   ├── LearnAI.Gateway
-│   ├── LearnAI.RAG
-│   ├── LearnAI.Tools
-│   ├── LearnAI.Kernel
-│   ├── LearnAI.Agents
-│   ├── LearnAI.MCP
-│   └── LearnAI.Azure
-│
-├── Presentation Layer
-│
-│   ├── LearnAI.Web
-│   ├── LearnAI.API
-│   └── LearnAI.React
-│
-├── Shared Infrastructure
-│
-│   └── LearnAI.WebClients
-│
-└── Testing
-    │
-    └── LearnAI.AITests
+├── LearnAI.Agents
+├── LearnAI.AITests
+├── LearnAI.API
+├── LearnAI.Azure
+├── LearnAI.Chat
+├── LearnAI.Gateway
+├── LearnAI.Kernel
+├── LearnAI.MCP
+├── LearnAI.RAG
+├── LearnAI.React
+├── LearnAI.Tools
+├── LearnAI.Web
+└── LearnAI.WebClients
 ```
+
+</td>
+<td width="45%" align="center">
+  <img src="./LearnAI.Web/wwwroot/images/solution-explorer.png" alt="LearnAI Solution Explorer" width="280" />
+</td>
+</tr>
+</table>
 
 ---
 
@@ -237,7 +250,6 @@ Enable AI models to perform actions.
 ✅ Logging
 
 ✅ Sandboxing
-
 ---
 
 # ✅ Week 5 – LearnAI.Kernel
@@ -480,7 +492,7 @@ Evaluate and measure AI system quality.
 ## Clone Repository
 
 ```bash
-git clone https://github.com/farhan1386/LearnAI-MVC.git
+git clone https://github.com
 ```
 
 ## Navigate

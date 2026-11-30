@@ -1,4 +1,5 @@
-﻿using Azure.AI.OpenAI;
+﻿using Azure;
+using Azure.AI.OpenAI;
 using Azure.Identity;
 using LearnAI.Gateway.Enums;
 using LearnAI.Gateway.Interfaces;
@@ -22,8 +23,23 @@ namespace LearnAI.Gateway.Providers
 
         public IChatClient CreateClient(string? modelName = null)
         {
-            string deploymentName = string.IsNullOrWhiteSpace(modelName) ? _settings.AzureOpenAI.DefaultDeployment : modelName;
-            var azureClient = new AzureOpenAIClient(new Uri(_settings.AzureOpenAI.Endpoint), new DefaultAzureCredential());
+            string? endpoint = _settings.AzureOpenAI?.Endpoint;
+            if (string.IsNullOrWhiteSpace(endpoint) ||
+                endpoint.Equals("https://azure.com", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException("Azure OpenAI endpoint is not configured.");
+            }
+
+            string deploymentName = !string.IsNullOrWhiteSpace(modelName)
+                ? modelName
+                : _settings.AzureOpenAI?.DefaultDeployment
+                    ?? throw new InvalidOperationException("Azure OpenAI DefaultDeployment is not configured.");
+
+            string? apiKey = _settings.AzureOpenAI?.ApiKey;
+            AzureOpenAIClient azureClient = !string.IsNullOrWhiteSpace(apiKey)
+                ? new AzureOpenAIClient(new Uri(endpoint), new AzureKeyCredential(apiKey))
+                : new AzureOpenAIClient(new Uri(endpoint), new DefaultAzureCredential());
+
             return azureClient.GetChatClient(deploymentName).AsIChatClient();
         }
     }

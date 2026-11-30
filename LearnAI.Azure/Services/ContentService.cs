@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using Azure;
+﻿using Azure;
 using Azure.AI.ContentSafety;
 using Azure.Identity;
 using Microsoft.Extensions.AI;
@@ -20,7 +15,8 @@ namespace LearnAI.Azure.Services
             if (string.IsNullOrWhiteSpace(endpoint))
                 throw new ArgumentNullException(nameof(endpoint));
 
-            if (!endpoint.Contains("azure.com") && !endpoint.Contains("localhost"))
+            if (!endpoint.Equals("https://azure.com", StringComparison.OrdinalIgnoreCase) &&
+                !endpoint.Contains("localhost", StringComparison.OrdinalIgnoreCase))
             {
                 _safetyClient = new ContentSafetyClient(new Uri(endpoint), new DefaultAzureCredential());
             }
