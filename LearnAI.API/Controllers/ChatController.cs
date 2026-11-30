@@ -10,10 +10,17 @@ namespace LearnAI.API.Controllers
     public class ChatController : ControllerBase
     {
         private readonly ChatService _chatService;
+        private readonly ConversationMemoryService _memoryService;
+        private readonly TokenService _tokenService;
 
-        public ChatController(ChatService chatService)
+        public ChatController(
+            ChatService chatService,
+            ConversationMemoryService memoryService,
+            TokenService tokenService)
         {
             _chatService = chatService;
+            _memoryService = memoryService;
+            _tokenService = tokenService;
         }
 
         [HttpGet]
@@ -94,6 +101,30 @@ namespace LearnAI.API.Controllers
             catch (OperationCanceledException)
             {
             }
+            catch (Exception ex)
+            {
+                var errorChunk = JsonSerializer.Serialize($"\n\n[Stream Error]: {ex.Message}");
+                await Response.WriteAsync($"data: {errorChunk}\n\n", cancellationToken);
+                await Response.Body.FlushAsync(cancellationToken);
+            }
+        }
+
+        [HttpDelete("session/{sessionId}")]
+        public IActionResult ClearSession(string sessionId)
+        {
+            if (string.IsNullOrWhiteSpace(sessionId))
+            {
+                return BadRequest("Session ID is required.");
+            }
+
+            bool removed = _memoryService.ClearSession(sessionId);
+            return Ok(new { Cleared = removed, SessionId = sessionId });
+        }
+
+        [HttpPost("analyze")]
+        public IActionResult AnalyzeTokens([FromBody] string text)
+        {
+            return Ok(_tokenService.Analyze(text));
         }
     }
 }

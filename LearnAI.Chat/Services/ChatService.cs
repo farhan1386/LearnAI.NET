@@ -41,13 +41,21 @@ namespace LearnAI.Chat.Services
         {
             lock (session.SyncLock)
             {
+                string targetSystemPrompt = string.IsNullOrWhiteSpace(request.SystemPrompt)
+                    ? "You are a helpful assistant."
+                    : request.SystemPrompt;
+
                 if (!session.Messages.Any())
                 {
-                    session.Messages.Add(new ChatMessage(ChatRole.System, request.SystemPrompt ?? "You are a helpful assistant."));
+                    session.Messages.Add(new ChatMessage(ChatRole.System, targetSystemPrompt));
+                }
+                else if (session.Messages[0].Role == ChatRole.System && !string.IsNullOrWhiteSpace(request.SystemPrompt))
+                {
+                    session.Messages[0] = new ChatMessage(ChatRole.System, targetSystemPrompt);
                 }
 
                 session.Messages.Add(new ChatMessage(ChatRole.User, request.Message!));
-                ManageContextWindow(session, request.AIModel ?? "phi4");
+                ManageContextWindow(session, request.AIModel ?? "phi3");
 
                 return new List<ChatMessage>(session.Messages);
             }
@@ -66,14 +74,16 @@ namespace LearnAI.Chat.Services
 
         private void ManageContextWindow(ConversationSession session, string modelName)
         {
-            int contextCeiling = modelName.ToLower() switch
+            string normalizedModel = modelName.Split(':')[0].Trim().ToLowerInvariant();
+            int contextCeiling = normalizedModel switch
             {
-                "phi3" => 4000,
+                "phi3" => 4096,
+                "phi4" => 16384,
                 "llama3.2" => 128000,
-                _ => 163840
+                _ => 8192
             };
 
-            int maxAllowedInputTokens = contextCeiling - 2000;
+            int maxAllowedInputTokens = contextCeiling - 1024;
 
             while (session.Messages.Count > 2)
             {

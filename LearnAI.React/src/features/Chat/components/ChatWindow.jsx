@@ -74,12 +74,19 @@ const ChatWindow = ({ model, temperature }) => {
             eventSourceRef.current = eventSource;
 
             eventSource.onmessage = (event) => {
+                let chunk = event.data;
+                try {
+                    chunk = JSON.parse(event.data);
+                } catch {
+                    // Fallback if plain text is ever sent
+                }
+
                 setMessages((prev) => {
                     const updated = [...prev];
                     const lastIndex = updated.length - 1;
                     updated[lastIndex] = {
                         ...updated[lastIndex],
-                        content: updated[lastIndex].content + event.data
+                        content: updated[lastIndex].content + chunk
                     };
                     return updated;
                 });

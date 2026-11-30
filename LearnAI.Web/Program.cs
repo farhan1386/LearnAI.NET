@@ -7,9 +7,15 @@ builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
     ?? throw new InvalidOperationException("ApiSettings:BaseUrl is missing in appsettings.json.");
 
+if (!apiBaseUrl.EndsWith('/'))
+{
+    apiBaseUrl += "/";
+}
+
 builder.Services.AddHttpClient<DynamicClient>(client =>
 {
     client.BaseAddress = new Uri(apiBaseUrl);
+    client.Timeout = TimeSpan.FromMinutes(5);
 });
 
 var app = builder.Build();

@@ -1,16 +1,17 @@
 ﻿using LearnAI.Chat.Models;
 using LearnAI.WebClients;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 namespace LearnAI.Web.Controllers
 {
     public class ChatController : Controller
     {
-        private readonly DynamicClient _apiClient;
+        private readonly DynamicClient _dynamicClient;
 
-        public ChatController(DynamicClient apiClient)
+        public ChatController(DynamicClient dynamicClient)
         {
-            _apiClient = apiClient;
+            _dynamicClient = dynamicClient;
         }
 
         public IActionResult Index()
@@ -36,7 +37,7 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                using var response = await _apiClient.SendGetStreamAsync(url, cancellationToken);
+                using var response = await _dynamicClient.SendGetStreamAsync(url, cancellationToken);
                 response.EnsureSuccessStatusCode();
 
                 using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
@@ -57,18 +58,21 @@ namespace LearnAI.Web.Controllers
             catch (OperationCanceledException)
             {
             }
+            catch (Exception ex)
+            {
+                var errorPayload = JsonSerializer.Serialize($"\n\n[Connection Error]: {ex.Message}");
+                await Response.WriteAsync($"data: {errorPayload}\n\n", cancellationToken);
+                await Response.Body.FlushAsync(cancellationToken);
+            }
         }
 
         [HttpPost]
+        [ActionName("Send")]
         public async Task<IActionResult> SendMessage(
-            string userMessage,
-            string selectedModel,
-            string? systemPrompt,
-            string sessionId,
-            float temperature = 0.7f,
-            int maxTokens = 1000,
+            [FromBody] WebChatSendDto? dto,
             CancellationToken cancellationToken = default)
         {
+            string userMessage = dto?.UserMessage ?? dto?.Message ?? string.Empty;
             if (string.IsNullOrWhiteSpace(userMessage))
             {
                 return Json(new
@@ -80,10 +84,16 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                string model = string.IsNullOrWhiteSpace(selectedModel) ? "phi4" : selectedModel;
-                string url = $"chat?question={Uri.EscapeDataString(userMessage)}&model={Uri.EscapeDataString(model)}&sessionId={Uri.EscapeDataString(sessionId ?? string.Empty)}&systemPrompt={Uri.EscapeDataString(systemPrompt ?? string.Empty)}&temperature={temperature}&maxTokens={maxTokens}";
+                string rawModel = dto?.SelectedModel ?? dto?.Model ?? "phi4";
+                string model = string.IsNullOrWhiteSpace(rawModel) ? "phi4" : rawModel;
+                string sessionId = dto?.SessionId ?? string.Empty;
+                string systemPrompt = dto?.SystemPrompt ?? string.Empty;
+                float temperature = dto?.Temperature ?? 0.7f;
+                int maxTokens = dto?.MaxTokens ?? 1000;
 
-                var apiResult = await _apiClient.SendGetAsync<ChatResponse>(url);
+                string url = $"chat?question={Uri.EscapeDataString(userMessage)}&model={Uri.EscapeDataString(model)}&sessionId={Uri.EscapeDataString(sessionId)}&systemPrompt={Uri.EscapeDataString(systemPrompt)}&temperature={temperature}&maxTokens={maxTokens}";
+
+                var apiResult = await _dynamicClient.SendGetAsync<ChatResponse>(url, cancellationToken);
 
                 return Json(new
                 {

@@ -14,5 +14,10 @@ namespace LearnAI.Chat.Services
                 SessionId = id
             });
         }
+        public bool ClearSession(string sessionId)
+        {
+            return _sessions.TryRemove(sessionId, out _);
+        }
+
     }
 }
