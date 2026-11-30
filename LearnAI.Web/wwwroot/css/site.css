@@ -744,3 +744,24 @@ body.app-body {
     color: var(--text-muted) !important;
     opacity: 0.75;
 }
+
+/* --- Restore Visible Checkboxes on Curriculum Checklist --- */
+.custom-checklist-row .chk-box.form-check-input {
+    display: inline-block !important;
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px;
+    margin-left: 0 !important;
+    float: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    accent-color: var(--accent-primary);
+    cursor: pointer;
+}
+
+.custom-checklist-row .chk-box:disabled {
+    opacity: 0.55 !important;
+    cursor: default;
+}

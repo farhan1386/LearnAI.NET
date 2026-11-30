@@ -1,18 +1,17 @@
-import React from 'react';
 import GatewayWindow from '../components/GatewayWindow';
 
 const GatewayPage = () => {
     return (
-        <div class="page-container">
-            <header class="page-header">
-                <div>
-                    <h1 class="page-title">AI Gateway Matrix</h1>
-                    <p class="page-subtitle">Proxy, route, and benchmark multi-provider LLM infrastructure</p>
-                </div>
-            </header>
-            <main class="main-content">
-                <GatewayWindow />
-            </main>
+        <div className="gateway-workspace-page">
+            <div className="modern-page-header">
+                <span className="modern-eyebrow">Multi-Model Routing</span>
+                <h1 className="modern-title">AI Gateway &amp; Benchmarking</h1>
+                <p className="modern-subtitle">
+                    Evaluate cross-provider latency or test single inference endpoints directly.
+                </p>
+            </div>
+
+            <GatewayWindow />
         </div>
     );
 };

@@ -1,7 +1,10 @@
-function routes() {
-  return (
-    <p>Hello world!</p>
-  );
-}
+import RagPage from "./pages/RagPage";
 
-export default routes;
+const ragRoutes = [
+    {
+        path: "/rag",
+        element: <RagPage />
+    },
+];
+
+export default ragRoutes;

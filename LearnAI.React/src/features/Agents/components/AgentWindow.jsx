@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import agentService from '../Services/agentService';
+
+const STARTER_GOALS = [
+    { tag: 'Compliance', text: 'Write a compliance report on solar energy telemetry data' },
+    { tag: 'Architecture', text: 'Design a multi-tenant caching strategy for ASP.NET Core' }
+];
 
 const AgentWindow = ({ engine }) => {
     const [goalInput, setGoalInput] = useState('');
@@ -7,101 +12,119 @@ const AgentWindow = ({ engine }) => {
     const [logs, setLogs] = useState([]);
     const [currentState, setCurrentState] = useState(null);
 
-    const [mockNodes] = useState([
-        { name: 'Research Node', capabilities: 'Web Extraction, Analysis', active: true },
-        { name: 'Refactoring Node', capabilities: 'AST Optimization, Compiles', active: false },
-        { name: 'Validation Node', capabilities: 'Unit Verification, Mocking', active: false }
-    ]);
+    const handleRunGoal = async (e, overrideGoal = null) => {
+        if (e) e.preventDefault();
+        const rawGoal = overrideGoal ?? goalInput;
+        if (!rawGoal.trim() || loading) return;
 
-    const handleRunGoal = async (e) => {
-        e.preventDefault();
-        if (!goalInput.trim() || loading) return;
-
-        const currentGoal = goalInput.trim();
+        const currentGoal = rawGoal.trim();
         setGoalInput('');
         setLoading(true);
-        setCurrentState({ status: 'Active', stepsCompleted: 0, activeAgentNode: 'Research Node' });
-        setLogs((prev) => [...prev, `[System]: Dispatched goal directive via ${engine} -> "${currentGoal}"`]);
+        setCurrentState(null);
+        setLogs([`[System]: Dispatched goal directive via ${engine} -> "${currentGoal}"`]);
 
         try {
             const data = await agentService.executeGoal(currentGoal);
 
             const normalizedData = {
+                ...data,
                 status: data?.status ?? data?.Status ?? 'Completed',
-                stepsCompleted: data?.stepsCompleted ?? data?.StepsCompleted ?? 0,
-                activeAgentNode: data?.activeAgentNode ?? data?.ActiveAgentNode ?? 'None',
-                result: data?.result ?? data?.Result ?? data?.output ?? data?.Output ?? 'Execution loop finished successfully.'
+                executionPlan: data?.executionPlan ?? data?.ExecutionPlan ?? null,
+                steps: data?.steps ?? data?.Steps ?? [],
+                isComplete: data?.isComplete ?? data?.IsComplete ?? true,
+                finalAnswer:
+                    data?.finalAnswer ??
+                    data?.FinalAnswer ??
+                    data?.result ??
+                    data?.Result ??
+                    data?.output ??
+                    data?.Output ??
+                    ''
             };
 
             setCurrentState(normalizedData);
-            setLogs((prev) => [...prev, `[Orchestrator]: Pipeline complete. Status: ${normalizedData.status}\nOutput: ${normalizedData.result}`]);
+            setLogs((prev) => [
+                ...prev,
+                `[Orchestrator]: Pipeline complete. Status: ${normalizedData.status}`
+            ]);
         } catch (error) {
-            const errMessage = error.message || (error.originalError?.response?.data) || 'Server communication breakdown';
+            const errMessage =
+                error.message ||
+                error.originalError?.response?.data ||
+                'Server communication breakdown';
             setLogs((prev) => [...prev, `[Error]: Process iteration failed -> ${errMessage}`]);
-            setCurrentState({ status: 'Failed', stepsCompleted: 0, activeAgentNode: 'None' });
+            setCurrentState({ status: 'Failed', steps: [] });
         } finally {
             setLoading(false);
         }
     };
 
-    const tasks = currentState?.executionPlan?.tasks ?? currentState?.ExecutionPlan?.Tasks ?? [];
+    const tasks =
+        currentState?.executionPlan?.tasks ??
+        currentState?.ExecutionPlan?.Tasks ??
+        [];
     const steps = currentState?.steps ?? currentState?.Steps ?? [];
     const isComplete = currentState?.isComplete ?? currentState?.IsComplete ?? false;
     const finalAnswer = currentState?.finalAnswer ?? currentState?.FinalAnswer ?? '';
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', flex: 1, minHeight: 0 }}>
-            {/* Search Input Bar */}
-            <div class="output-section-card">
-                <form onSubmit={handleRunGoal} style={{ display: 'flex', gap: '12px' }}>
+        <div className="agent-window-stack">
+            <div className="modern-card agent-command-card">
+                <form onSubmit={handleRunGoal} className="agent-command-form">
                     <input
                         type="text"
                         value={goalInput}
                         onChange={(e) => setGoalInput(e.target.value)}
                         placeholder="Enter a complex goal (e.g., Write a compliance report on solar data)..."
                         disabled={loading}
-                        class="form-input-text"
+                        className="modern-input agent-goal-input"
                     />
-                    <button type="submit" disabled={loading} class="btn-action-primary">
+                    <button type="submit" disabled={loading} className="btn-modern-primary agent-run-btn">
                         {loading ? 'Running Agent...' : 'Run Agent'}
                     </button>
                 </form>
             </div>
 
-            {/* Real-time Loader Logs */}
             {loading && (
-                <div class="terminal-console-area" style={{ color: 'var(--success-color)' }}>
-                    {logs.map((log, i) => <div key={i}>{log}</div>)}
-                    <div style={{ color: 'var(--text-muted)', animation: 'pulse 1.5s infinite' }}>Processing orchestration loops...</div>
+                <div className="modern-terminal agent-live-logs">
+                    {logs.map((log, i) => (
+                        <div key={i} className="agent-log-line">{log}</div>
+                    ))}
+                    <div className="agent-log-pulse">
+                        <span className="typing-dots"><span></span><span></span><span></span></span>
+                        <span>Processing orchestration loops...</span>
+                    </div>
                 </div>
             )}
 
-            {/* Grid Content Panel Panels */}
-            {tasks.length > 0 && (
-                <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '24px', flex: 1, minHeight: 0 }}>
-                    {/* Left Column: Strategic Execution Roadmap */}
-                    <div class="window-container">
-                        <div class="page-header" style={{ padding: '14px 20px' }}>
-                            <h5 class="page-title" style={{ fontSize: '0.95rem' }}>Strategic Execution Roadmap</h5>
+            {(tasks.length > 0 || steps.length > 0) && (
+                <div className="agent-results-grid">
+                    <div className="modern-card agent-panel-card">
+                        <div className="modern-card-header">
+                            <span>Strategic Execution Roadmap</span>
+                            <span className="week-pill-badge day-num-pill">{tasks.length} Tasks</span>
                         </div>
-                        <div class="window-scroller" style={{ padding: '20px' }}>
+                        <div className="agent-panel-body">
                             {tasks.map((task, index) => {
                                 const isTaskDone = task.isCompleted ?? task.IsCompleted ?? false;
-                                const targetAgent = task.targetAgent ?? task.TargetAgent ?? '';
+                                const targetAgent = task.targetAgent ?? task.TargetAgent ?? 'Worker Agent';
                                 const description = task.description ?? task.Description ?? '';
                                 const summary = task.outputSummary ?? task.OutputSummary ?? '';
 
                                 return (
-                                    <div key={index} class="metric-node-row" style={{ backgroundColor: isTaskDone ? 'rgba(16, 185, 129, 0.05)' : 'var(--bg-input)', borderColor: isTaskDone ? 'var(--success-color)' : 'var(--border-color)' }}>
-                                        <div class="metric-node-header">
-                                            <span class="metric-node-title" style={{ fontSize: '0.9rem' }}>{targetAgent}</span>
-                                            <span class={`status-badge ${isTaskDone ? 'success' : 'failed'}`} style={{ color: isTaskDone ? 'var(--success-color)' : 'var(--text-muted)' }}>
+                                    <div
+                                        key={index}
+                                        className={`agent-task-item ${isTaskDone ? 'is-done' : ''}`}
+                                    >
+                                        <div className="agent-task-header">
+                                            <span className="agent-task-title">{targetAgent}</span>
+                                            <span className={`agent-task-badge ${isTaskDone ? 'done' : 'pending'}`}>
                                                 {isTaskDone ? 'Done' : 'Pending'}
                                             </span>
                                         </div>
-                                        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>{description}</div>
+                                        <p className="agent-task-desc">{description}</p>
                                         {summary && (
-                                            <div class="terminal-console-area" style={{ marginTop: '8px', padding: '8px', fontSize: '0.75rem', maxHeight: '150px' }}>{summary}</div>
+                                            <div className="agent-task-summary">{summary}</div>
                                         )}
                                     </div>
                                 );
@@ -109,51 +132,73 @@ const AgentWindow = ({ engine }) => {
                         </div>
                     </div>
 
-                    {/* Right Column: Execution Traces & Reasoning Monologue */}
-                    <div class="window-container">
-                        <div class="page-header" style={{ padding: '14px 20px', backgroundColor: 'var(--bg-user-msg)' }}>
-                            <h5 class="page-title" style={{ fontSize: '0.95rem' }}>Execution Traces & Reasoning Monologue</h5>
+                    <div className="modern-card agent-panel-card">
+                        <div className="modern-card-header">
+                            <span>Execution Traces &amp; Reasoning Monologue</span>
+                            <span className="ai-status-dot"></span>
                         </div>
-                        <div class="window-scroller" style={{ padding: '20px', backgroundColor: 'var(--bg-input)' }}>
-                            {steps.map((step, index) => {
-                                const timestamp = step.timestamp ?? step.Timestamp ?? '';
-                                const stepId = step.id ?? step.Id ?? '';
-                                const thought = step.thought ?? step.Thought ?? '';
-                                const action = step.action ?? step.Action ?? '';
-                                const observation = step.observation ?? step.Observation ?? '';
+                        <div className="agent-panel-body">
+                            <div className="modern-terminal agent-traces-terminal">
+                                {steps.map((step, index) => {
+                                    const timestamp = step.timestamp ?? step.Timestamp ?? '';
+                                    const stepId = step.id ?? step.Id ?? index + 1;
+                                    const thought = step.thought ?? step.Thought ?? '';
+                                    const action = step.action ?? step.Action ?? '';
+                                    const observation = step.observation ?? step.Observation ?? '';
 
-                                return (
-                                    <div key={index} style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '12px' }}>
-                                        <div style={{ color: 'var(--text-dark)', fontSize: '0.75rem' }}>[{timestamp}] Step ID: {stepId}</div>
-                                        <div style={{ color: 'var(--accent-color)', fontWeight: '700', marginTop: '6px' }}>🤔 Thought:</div>
-                                        <div style={{ color: 'var(--text-muted)', paddingLeft: '12px', margin: '2px 0 6px 0', fontFamily: 'monospace' }}>{thought}</div>
-                                        <div style={{ color: 'var(--error-color)', fontWeight: '700' }}>🚀 Action:</div>
-                                        <div style={{ color: 'var(--text-main)', paddingLeft: '12px', margin: '2px 0 6px 0', fontFamily: 'monospace' }}><strong>{action}</strong></div>
-                                        <div style={{ color: 'var(--success-color)', fontWeight: '700' }}>👁️ Observation:</div>
-                                        <div style={{ color: 'var(--success-color)', paddingLeft: '12px', marginTop: '2px', fontFamily: 'monospace' }}>{observation}</div>
-                                    </div>
-                                );
-                            })}
+                                    return (
+                                        <div key={index} className="agent-trace-block">
+                                            <div className="trace-meta">
+                                                [{timestamp}] Step ID: {stepId}
+                                            </div>
+                                            <div className="trace-label trace-thought">Thought:</div>
+                                            <div className="trace-content">{thought}</div>
+
+                                            <div className="trace-label trace-action">Action:</div>
+                                            <div className="trace-content trace-action-val">{action}</div>
+
+                                            <div className="trace-label trace-obs">Observation:</div>
+                                            <div className="trace-content trace-obs-val">{observation}</div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Fallback Empty Placeholder Box */}
-            {!loading && tasks.length === 0 && (
-                <div class="window-container" style={{ minHeight: '300px' }}>
-                    <div class="empty-state">
-                        <span class="empty-icon">⚡</span>
-                        <p class="empty-text">Enter an autonomous execution goal target directive to deploy worker node clusters.</p>
+            {!loading && tasks.length === 0 && steps.length === 0 && !finalAnswer && (
+                <div className="modern-card agent-empty-card">
+                    <div className="ai-empty-badge">MULTI-AGENT ORCHESTRATOR</div>
+                    <h2 className="ai-empty-heading">Deploy Autonomous Worker Nodes</h2>
+                    <p className="ai-empty-subtext">
+                        Enter a goal above or pick a sample directive to watch agents plan, execute tools, and synthesize results.
+                    </p>
+
+                    <div className="ai-prompt-cards" style={{ maxWidth: '680px', margin: '0 auto' }}>
+                        {STARTER_GOALS.map((item, idx) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                className="ai-prompt-card"
+                                onClick={() => handleRunGoal(null, item.text)}
+                            >
+                                <span className="ai-card-tag">{item.tag}</span>
+                                <span className="ai-card-text">{item.text}</span>
+                            </button>
+                        ))}
                     </div>
                 </div>
             )}
 
-            {/* Bottom Block: Final Answer Output Artifact */}
             {isComplete && finalAnswer && (
-                <div class="output-section-card bordered-left" style={{ borderLeftColor: 'var(--success-color)' }}>
-                    <h5 class="section-title" style={{ color: 'var(--success-color)' }}>🏁 Final Answer Output Artifact</h5>
-                    <div style={{ color: 'var(--text-main)', fontSize: '1rem', lineHeight: '1.6', whiteSpace: 'pre-line' }}>{finalAnswer}</div>
+                <div className="modern-card agent-final-card">
+                    <div className="agent-final-header">
+                        <span>Final Answer Output Artifact</span>
+                        <span className="done-pill-badge">Completed</span>
+                    </div>
+                    <div className="agent-final-body">{finalAnswer}</div>
                 </div>
             )}
         </div>

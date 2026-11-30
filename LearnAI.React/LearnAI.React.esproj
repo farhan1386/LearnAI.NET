@@ -18,11 +18,11 @@
     <Folder Include="src\features\Gateway\components\" />
     <Folder Include="src\features\Gateway\pages\" />
     <Folder Include="src\features\Gateway\Services\" />
+    <Folder Include="src\features\Home\components\" />
+    <Folder Include="src\features\Home\services\" />
     <Folder Include="src\features\Kernel\components\" />
     <Folder Include="src\features\Kernel\pages\" />
     <Folder Include="src\features\Kernel\Services\" />
-    <Folder Include="src\features\MCP\components\" />
-    <Folder Include="src\features\MCP\pages\" />
     <Folder Include="src\features\MCP\Services\" />
     <Folder Include="src\features\RAG\components\" />
     <Folder Include="src\features\RAG\pages\" />

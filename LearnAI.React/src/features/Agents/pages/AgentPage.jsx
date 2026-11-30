@@ -1,29 +1,36 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import AgentWindow from '../components/AgentWindow';
 
 const AgentPage = () => {
     const [selectedEngine, setSelectedEngine] = useState('SemanticKernel');
 
     return (
-        <div class="page-container">
-            <header class="page-header">
+        <div className="agent-workspace-page">
+            <div className="agent-page-top">
                 <div>
-                    <h1 class="page-title">Agent Multi-Mesh Core</h1>
-                    <p class="page-subtitle">Orchestrate autonomous agent executors</p>
+                    <span className="modern-eyebrow">Autonomous Orchestration</span>
+                    <h1 className="modern-title">Agent Workspace</h1>
+                    <p className="modern-subtitle">
+                        Decompose complex objectives into multi-agent execution plans and inspect live reasoning traces.
+                    </p>
                 </div>
-                <div class="header-controls">
-                    <div class="control-group">
-                        <label class="control-label">Orchestration Infrastructure</label>
-                        <select value={selectedEngine} onChange={(e) => setSelectedEngine(e.target.value)} class="control-select">
-                            <option value="SemanticKernel">Semantic Kernel</option>
-                            <option value="McpMesh">MCP Infrastructure</option>
-                        </select>
-                    </div>
+
+                <div className="ai-model-pill" style={{ padding: '6px 16px' }}>
+                    <span className="ai-status-dot"></span>
+                    <span className="agent-engine-label">Engine:</span>
+                    <select
+                        value={selectedEngine}
+                        onChange={(e) => setSelectedEngine(e.target.value)}
+                        className="ai-model-select"
+                        aria-label="Orchestration Infrastructure"
+                    >
+                        <option value="SemanticKernel">Semantic Kernel</option>
+                        <option value="McpMesh">MCP Infrastructure</option>
+                    </select>
                 </div>
-            </header>
-            <main class="main-content">
-                <AgentWindow engine={selectedEngine} />
-            </main>
+            </div>
+
+            <AgentWindow engine={selectedEngine} />
         </div>
     );
 };

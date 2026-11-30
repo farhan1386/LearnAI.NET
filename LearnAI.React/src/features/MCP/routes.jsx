@@ -1,7 +1,9 @@
+import McpPage from './pages/McpPage';
+
 const mcpRoutes = [
     {
-        path: "/mcp",
-        element: <div style={{ padding: "24px" }}><h1>Model Context Protocol Workspace</h1></div>
+        path: '/mcp',
+        element: <McpPage />
     }
 ];
 

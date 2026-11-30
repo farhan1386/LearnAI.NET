@@ -1,24 +1,21 @@
 <Solution>
-  <Folder Name="/Learning Modules/">
-    <Project Path="LearnAI.Agents/LearnAI.Agents.csproj" />
-    <Project Path="LearnAI.Azure/LearnAI.Azure.csproj" />
-    <Project Path="LearnAI.Chat/LearnAI.Chat.csproj" />
-    <Project Path="LearnAI.Gateway/LearnAI.Gateway.csproj" />
-    <Project Path="LearnAI.Kernel/LearnAI.Kernel.csproj" />
-    <Project Path="LearnAI.MCP/LearnAI.MCP.csproj" />
-    <Project Path="LearnAI.RAG/LearnAI.RAG.csproj" />
-    <Project Path="LearnAI.Tools/LearnAI.Tools.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
   </Folder>
-  <Folder Name="/Presentation Layer/">
-    <Project Path="LearnAI.API/LearnAI.API.csproj" />
-    <Project Path="LearnAI.React/LearnAI.React.esproj">
-      <Build />
-      <Deploy />
-    </Project>
-    <Project Path="LearnAI.Web/LearnAI.Web.csproj" />
-  </Folder>
-  <Folder Name="/Testing/">
-    <Project Path="LearnAI.AITests/LearnAI.AITests.csproj" />
-  </Folder>
+  <Project Path="LearnAI.Agents/LearnAI.Agents.csproj" />
+  <Project Path="LearnAI.AITests/LearnAI.AITests.csproj" />
+  <Project Path="LearnAI.API/LearnAI.API.csproj" />
+  <Project Path="LearnAI.Azure/LearnAI.Azure.csproj" />
+  <Project Path="LearnAI.Chat/LearnAI.Chat.csproj" />
+  <Project Path="LearnAI.Gateway/LearnAI.Gateway.csproj" />
+  <Project Path="LearnAI.Kernel/LearnAI.Kernel.csproj" />
+  <Project Path="LearnAI.MCP/LearnAI.MCP.csproj" />
+  <Project Path="LearnAI.RAG/LearnAI.RAG.csproj" />
+  <Project Path="LearnAI.React/LearnAI.React.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="LearnAI.Tools/LearnAI.Tools.csproj" />
+  <Project Path="LearnAI.Web/LearnAI.Web.csproj" />
   <Project Path="LearnAI.WebClients/LearnAI.WebClients.csproj" />
 </Solution>

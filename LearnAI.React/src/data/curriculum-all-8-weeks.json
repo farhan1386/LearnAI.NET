@@ -1,0 +1,1209 @@
+{
+  "week1": {
+    "title": "Week 1: LearnAI.Chat",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "AI Fundamentals & Setup",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is AI?",
+                "answer": "Artificial intelligence (AI) is the broad field of making computers perform tasks that usually require human-like abilities, such as understanding language, recognizing images, making predictions, or solving problems.<br><br><strong>For example:</strong><br>• A spam filter learns to identify unwanted email.<br>• A map app predicts traffic and suggests a route.<br>• A chatbot interprets a question and generates a reply.<br><br>AI doesn’t necessarily think or understand like a person. It processes information using rules or patterns learned from data.<br><br><strong>In short:</strong> AI is the broad idea of computers performing tasks associated with intelligence."
+              },
+              {
+                "label": "What is Generative AI?",
+                "answer": "Generative AI is a type of AI that creates new content from a prompt. It can generate text, code, images, audio, and other material.<br><br><strong>For example, you could ask it:</strong><br><em>“Write a C# method that adds two numbers.”</em><br><br>It generates a possible method based on patterns it learned from training data. It isn’t simply looking up a finished answer; it produces a response based on your request and its learned patterns.<br><br>Generative AI can be useful for drafting, explaining, summarizing, and brainstorming. Its answers can also be incorrect, so important information should be checked.<br><br><strong>In short:</strong> AI is the broad field; Generative AI is AI that creates content."
+              },
+              {
+                "label": "What is an LLM?",
+                "answer": "LLM stands for Large Language Model. It is a type of AI model trained on large amounts of text so it can work with language.<br><br>An LLM processes your prompt and generates text piece by piece. It can answer questions, explain ideas, summarize documents, or help write code.<br><br><strong>For example:</strong> When you ask, “What is a C# class?”, the model uses patterns learned during training to generate an explanation. It doesn’t search its training data for one exact answer, and it can sometimes produce incorrect information.<br><br><strong>In short:</strong> An LLM is an AI model designed to understand and generate language."
+              },
+              {
+                "label": "What is a Token?",
+                "answer": "A token is a small piece of text that a language model processes. A token might be a whole word, part of a word, punctuation, or even a space combined with text.<br><br><strong>For example, a tokenizer might split:</strong><br><code>Chatting is fun!</code><br>into pieces like:<br><code>Chat · ting · is · fun · !</code><br><br>The exact pieces depend on the model’s tokenizer. That’s why a token is not always the same as a word.<br><br>Tokens matter because models process prompts and responses as tokens, and model limits and usage are often measured in tokens.<br><br><strong>In short:</strong> Tokens are the chunks of text an LLM reads and generates."
+              },
+              {
+                "label": "What is a Context Window?",
+                "answer": "A context window is the amount of text a model can take into account during one interaction. It is measured in tokens.<br><br>It can include:<br>• Your current prompt<br>• Earlier messages in the conversation<br>• Instructions given to the model<br>• The response the model is generating<br><br><strong>Analogy:</strong> Imagine a desk with limited space: only the papers on the desk can be considered at once. If a conversation becomes longer than the model’s context window, some earlier information may need to be left out or summarized.<br><br>A larger context window lets the model work more text at once. It doesn’t guarantee the model will remember or use every detail accurately.<br><br><strong>In short:</strong> The context window is the model’s limited working space for the current conversation."
+              },
+              {
+                "label": "Prompt vs Completion",
+                "answer": "A prompt is the input you give a language model. It can be a question, instruction, or a longer set of directions.<br>A completion is the text the model generates in response.<br><br><strong>Example:</strong><br>• <strong>Prompt:</strong> <em>“Explain what a context window is in one sentence.”</em><br>• <strong>Completion:</strong> <em>“A context window is the amount of text a model can process during one interaction.”</em><br><br>In a chat app, the prompt may include more than the latest message: it can also contain system instructions and earlier conversation messages. The completion is the assistant’s generated reply.<br><br><strong>In short:</strong> The prompt is what goes in; the completion is what the model generates."
+              }
+            ]
+          },
+          {
+            "title": "Setup",
+            "icon": "🛠️",
+            "textColor": "text-warning",
+            "items": [
+              {
+                "label": "Install .NET 10"
+              },
+              {
+                "label": "Install Visual Studio 2026"
+              },
+              {
+                "label": "Install Ollama"
+              },
+              {
+                "label": "Download Phi-3"
+              },
+              {
+                "label": "Download Phi-4"
+              },
+              {
+                "label": "Create LearnAI Solution"
+              },
+              {
+                "label": "Create LearnAI.Web"
+              },
+              {
+                "label": "Create LearnAI.API"
+              },
+              {
+                "label": "Create LearnAI.Chat"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "MVC → API → Ollama works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Chat Completions",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "IChatClient",
+                "answer": "IChatClient is a .NET interface for sending messages to a chat model and receiving its response. It gives your application a common way to work with different AI providers or models.<br><br><strong>In short:</strong> IChatClient is a .NET abstraction your app can use to send chat messages to an AI model and receive replies."
+              },
+              {
+                "label": "Chat Completion",
+                "answer": "A chat completion is the assistant’s generated reply to a chat request.<br><br><strong>In short:</strong> A chat request contains the input messages; the chat completion contains the model’s reply and possibly related metadata."
+              },
+              {
+                "label": "Request → Response Lifecycle",
+                "answer": "The request → response lifecycle is the sequence of steps between a user sending a message in MVC, forwarding through LearnAI.API and IChatClient, and displaying the model's reply on screen."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "ChatRequest DTO"
+              },
+              {
+                "label": "ChatResponse DTO"
+              },
+              {
+                "label": "ChatService"
+              },
+              {
+                "label": "ChatController (API)"
+              },
+              {
+                "label": "MVC Chat Screen"
+              },
+              {
+                "label": "User Input"
+              },
+              {
+                "label": "AI Response Display"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "User can ask questions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Streaming Responses",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Streaming?",
+                "answer": "With streaming, the model sends the reply in small pieces as it generates them so the UI can render tokens progressively."
+              },
+              {
+                "label": "GetStreamingResponseAsync()",
+                "answer": "GetStreamingResponseAsync() requests a response as an asynchronous stream of chunks rather than waiting for a single completed block."
+              },
+              {
+                "label": "IAsyncEnumerable",
+                "answer": "IAsyncEnumerable&lt;T&gt; represents an asynchronous sequence consumed via <code>await foreach</code> as tokens arrive."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Streaming API Endpoint"
+              },
+              {
+                "label": "Streaming UI"
+              },
+              {
+                "label": "Token-by-Token Rendering"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "ChatGPT-like streaming"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "System Prompts",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "System Prompt",
+                "answer": "A system prompt defines the assistant’s role, tone, and behavioral rules for the conversation."
+              },
+              {
+                "label": "User Prompt",
+                "answer": "A user prompt is the question or instruction sent by the end user."
+              },
+              {
+                "label": "Assistant Message",
+                "answer": "An assistant message is the reply generated by the AI model."
+              },
+              {
+                "label": "Personas",
+                "answer": "A persona shapes the style and expertise framing of the assistant via the system prompt."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add UI Element: System Prompt textbox"
+              },
+              {
+                "label": "Example Configuration: .NET Architect"
+              },
+              {
+                "label": "Example Configuration: Azure Expert"
+              },
+              {
+                "label": "Example Configuration: Code Reviewer"
+              },
+              {
+                "label": "Update ChatService: Build ChatMessage collection"
+              },
+              {
+                "label": "Update ChatService: Include ChatRole.System"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "AI personality control"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Chat History",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is context retention?",
+                "answer": "Context retention is keeping relevant earlier conversation turns available when sending new requests to the model."
+              },
+              {
+                "label": "What is conversation memory?",
+                "answer": "Conversation memory is the stored message history or summarized context supplied by the app on subsequent turns."
+              },
+              {
+                "label": "What is message history?",
+                "answer": "Message history is the ordered list of role-labeled messages (system, user, assistant) exchanged in a session."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add History list to ChatRequest DTO"
+              },
+              {
+                "label": "Store conversation turns in Session / LocalStorage"
+              },
+              {
+                "label": "Pass prior User & Assistant messages to ChatService"
+              },
+              {
+                "label": "Add New Chat reset button"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Multi-turn contextual conversations"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Model Parameters",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is temperature?",
+                "answer": "Temperature controls randomness: lower values produce focused, deterministic answers while higher values increase creative variety."
+              },
+              {
+                "label": "What is Top P?",
+                "answer": "Top P (nucleus sampling) restricts token selection to the smallest probability mass reaching P."
+              },
+              {
+                "label": "What are maximum tokens?",
+                "answer": "Maximum tokens sets the upper limit on how many tokens the model can generate in a single reply."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add Temperature & MaxTokens to ChatRequest"
+              },
+              {
+                "label": "Configure ChatOptions in ChatService"
+              },
+              {
+                "label": "Add parameter sliders in Settings Drawer UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Dynamic creativity & response length control"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Tokenization",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is tokenization?",
+                "answer": "Tokenization splits raw text into sub-word units (tokens) that the language model processes."
+              },
+              {
+                "label": "What is token counting?",
+                "answer": "Token counting measures prompt and completion token usage using a model-specific tokenizer."
+              },
+              {
+                "label": "What are context window limits?",
+                "answer": "Context window limits cap the combined token count of system instructions, history, user prompt, and generated output."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Integrate Microsoft.ML.Tokenizers"
+              },
+              {
+                "label": "Count prompt & completion tokens"
+              },
+              {
+                "label": "Trim oldest history messages when nearing context limit"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Token-aware chat pipeline with safe context management"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week2": {
+    "title": "Week 2: LearnAI.Gateway",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Multi-Provider Abstraction & Reverse Proxy Basics",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Why an AI Gateway?",
+                "answer": "An AI Gateway centralizes authentication, provider routing, telemetry, and fallback policies behind a single unified endpoint so applications are not tightly coupled to one vendor."
+              },
+              {
+                "label": "Provider Abstraction with IChatClient",
+                "answer": "Using <code>IChatClient</code> allows swapping between Ollama, OpenAI, Azure OpenAI, Anthropic, and Gemini without rewriting business logic."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Create LearnAI.Gateway class library"
+              },
+              {
+                "label": "Define AIProvider enum & GatewayRequest DTO"
+              },
+              {
+                "label": "Implement ChatClientFactory for multi-provider resolution"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Unified gateway resolves multiple LLM providers dynamically"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Routing Rules & Cross-Provider Benchmarking",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Model Routing Strategies",
+                "answer": "Routing directs lightweight prompts to fast local or mini models while sending complex reasoning tasks to frontier cloud models."
+              },
+              {
+                "label": "Latency & Throughput Benchmarking",
+                "answer": "Measuring Time-to-First-Token (TTFT), total duration, and token counts helps compare cost vs. speed across providers."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Build parallel benchmark runner using Task.WhenAll"
+              },
+              {
+                "label": "Capture Stopwatch elapsed latency & token metadata"
+              },
+              {
+                "label": "Create GatewayController & MVC Benchmarking UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Side-by-side provider latency & output comparison works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Rate Limiting, Resilience & Fallbacks",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Rate Limiting & Quotas",
+                "answer": "ASP.NET Core rate limiting protects downstream LLM APIs from burst traffic and runaway token costs."
+              },
+              {
+                "label": "Retry & Fallback Policies",
+                "answer": "If a primary cloud provider returns HTTP 429 or 503, a fallback policy automatically reroutes the request to a backup model or local Ollama instance."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Configure ASP.NET Core FixedWindow / TokenBucket rate limiter"
+              },
+              {
+                "label": "Implement DelegatingChatClient middleware for retries & fallback"
+              },
+              {
+                "label": "Log provider errors and fallback transitions"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Resilient AI Gateway handles throttling and automatic failover"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week3": {
+    "title": "Week 3: LearnAI.RAG",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Vector Embeddings & Semantic Similarity",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What are Vector Embeddings?",
+                "answer": "Embeddings convert text into dense numerical arrays (vectors) where semantically similar concepts sit close together in vector space."
+              },
+              {
+                "label": "Cosine Similarity",
+                "answer": "Cosine similarity measures the angle between two vectors (from -1 to 1) to rank which document chunks best match a user's question."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Create LearnAI.RAG project"
+              },
+              {
+                "label": "Configure IEmbeddingGenerator with Ollama (nomic-embed-text)"
+              },
+              {
+                "label": "Generate embeddings for sample sentences and compute similarity"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Local embedding generation and similarity scoring work"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "PDF Extraction & Chunking Strategies",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Why Chunking Matters",
+                "answer": "Splitting large documents into smaller overlapping chunks ensures retrieved context stays focused and fits within the LLM's context window."
+              },
+              {
+                "label": "Fixed-Size vs. Paragraph Chunking",
+                "answer": "Combining sentence/paragraph boundaries with a 10–15% token overlap prevents cutting critical context in half."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Extract text from uploaded PDFs using PdfPig"
+              },
+              {
+                "label": "Implement TextChunker with configurable chunk size & overlap"
+              },
+              {
+                "label": "Attach page number and document metadata to each chunk"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Uploaded PDFs cleanly split into indexed text chunks"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Vector Storage & Grounded Q&A Pipeline",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Retrieval-Augmented Generation (RAG)",
+                "answer": "RAG retrieves the top-K most relevant document chunks for a query and injects them into the prompt so the LLM answers strictly from your data."
+              },
+              {
+                "label": "Preventing Hallucinations",
+                "answer": "Instructing the model to cite sources and say 'I don't know' when context is missing keeps answers grounded and trustworthy."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Implement InMemoryVectorStore / Qdrant collection"
+              },
+              {
+                "label": "Build RagService for Top-K retrieval + prompt augmentation"
+              },
+              {
+                "label": "Wire PDF upload & Q&A endpoints in RagController"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "End-to-end PDF Knowledge Base assistant answers document questions"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week4": {
+    "title": "Week 4: LearnAI.Tools",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Function Calling Fundamentals",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "How Tool / Function Calling Works",
+                "answer": "LLMs cannot directly execute code or query databases; instead, they emit structured JSON requesting a specific function call with arguments, which your app executes and returns."
+              },
+              {
+                "label": "JSON Schema & Parameter Descriptions",
+                "answer": "Clear method and parameter descriptions help the model choose the right tool and supply valid typed arguments."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Create LearnAI.Tools project"
+              },
+              {
+                "label": "Define C# tool methods with [Description] attributes"
+              },
+              {
+                "label": "Register AIFunctionFactory.Create tools in ChatOptions"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Model invokes C# helper functions automatically"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Tool Selection Modes & Middleware",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Auto, Required & None Tool Modes",
+                "answer": "<code>Auto</code> lets the model decide when to call tools, <code>Required</code> forces tool invocation, and <code>None</code> disables tool calling."
+              },
+              {
+                "label": "Validation & Safety Guardrails",
+                "answer": "Wrapping tool invocations in middleware lets you validate inputs, enforce permissions, and log execution traces."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Enable UseFunctionInvocation() in IChatClient pipeline"
+              },
+              {
+                "label": "Support ChatToolMode selection & target function isolation"
+              },
+              {
+                "label": "Build ToolsController & Execution Diagnostics UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Controlled tool orchestration pipeline with diagnostics output"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week5": {
+    "title": "Week 5: LearnAI.Kernel",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Semantic Kernel Architecture & Plugins",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Semantic Kernel?",
+                "answer": "Semantic Kernel is Microsoft's SDK for orchestrating AI models, plugins, memory, and prompt templates in enterprise .NET applications."
+              },
+              {
+                "label": "Kernel vs. IChatClient",
+                "answer": "Semantic Kernel builds on top of .NET AI abstractions to provide structured plugin collections, prompt filters, and execution planners."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Install Microsoft.SemanticKernel packages"
+              },
+              {
+                "label": "Configure KernelBuilder with Ollama / OpenAI connectors"
+              },
+              {
+                "label": "Create reusable Handlebars / YAML prompt templates"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Semantic Kernel executes parameterized prompt functions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Native Plugins & Invocation Filters",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "[KernelFunction] Plugins",
+                "answer": "Any C# class with <code>[KernelFunction]</code> methods can be imported into the Kernel as a domain plugin."
+              },
+              {
+                "label": "Function & Prompt Filters",
+                "answer": "Filters intercept prompt rendering and function calls for telemetry, PII redaction, and exception handling."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Build TimePlugin, FilePlugin & MathPlugin classes"
+              },
+              {
+                "label": "Implement IFunctionInvocationFilter for audit logging"
+              },
+              {
+                "label": "Enable FunctionChoiceBehavior.Auto() in PromptExecutionSettings"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Modular plugin ecosystem with full invocation telemetry"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week6": {
+    "title": "Week 6: LearnAI.Agents",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Agentic Loops & ReAct Reasoning",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Chatbots vs. Autonomous Agents",
+                "answer": "While a chatbot responds once per turn, an agent iteratively plans, calls tools, observes outputs, and loops until a goal is satisfied."
+              },
+              {
+                "label": "The ReAct Pattern (Thought → Action → Observation)",
+                "answer": "ReAct structures agent execution into explicit reasoning steps, tool actions, and environment observations."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Create LearnAI.Agents project & AgentState model"
+              },
+              {
+                "label": "Implement ReAct execution loop with max-step guardrails"
+              },
+              {
+                "label": "Record Thought, Action & Observation traces per step"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Single autonomous agent solves multi-step goals with visible traces"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Multi-Agent Orchestration & Planning",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Planner & Specialist Agents",
+                "answer": "A Planner agent breaks a high-level goal into sub-tasks and delegates each task to specialized agents (Researcher, Coder, Reviewer)."
+              },
+              {
+                "label": "Human-in-the-Loop & Termination Criteria",
+                "answer": "Clear completion checks and step budgets prevent infinite agent loops."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Implement PlannerAgent to generate ExecutionPlan tasks"
+              },
+              {
+                "label": "Coordinate specialist agents sequentially and aggregate outputs"
+              },
+              {
+                "label": "Render Strategic Roadmap & Final Artifact in Agent Workspace UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Multi-agent team collaborates to produce a final report artifact"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week7": {
+    "title": "Week 7: LearnAI.MCP",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Model Context Protocol (MCP) Standards",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Model Context Protocol (MCP)?",
+                "answer": "MCP is an open standard that standardizes how AI applications connect to external tools, data sources, and prompts over JSON-RPC."
+              },
+              {
+                "label": "Hosts, Clients, Servers & Transports",
+                "answer": "An MCP Host (your app) uses MCP Clients to talk to MCP Servers via Stdio (local processes) or HTTP/SSE (remote servers)."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Install ModelContextProtocol .NET SDK"
+              },
+              {
+                "label": "Inspect MCP tool discovery (tools/list) and invocation (tools/call)"
+              },
+              {
+                "label": "Connect LearnAI client to a local MCP server"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Client discovers and invokes external MCP tools over JSON-RPC"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Building Custom MCP Servers",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Exposing Tools, Resources & Prompts",
+                "answer": "Custom MCP servers package internal APIs, database queries, or local utilities so any MCP-compatible AI client can use them."
+              },
+              {
+                "label": "Security & Payload Validation",
+                "answer": "Validating JSON arguments and restricting filesystem/network scopes protects the host environment."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Build LocalMathServer & custom C# [McpServerTool] methods"
+              },
+              {
+                "label": "Wire MCPController to dispatch JSON payloads dynamically"
+              },
+              {
+                "label": "Test tool execution in the MCP Execution Panel UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Custom .NET MCP server executes tool requests end-to-end"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week8": {
+    "title": "Week 8: LearnAI.Azure",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Azure OpenAI & Production Configuration",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Azure OpenAI vs. Local Models",
+                "answer": "Azure OpenAI provides enterprise SLA, regional data residency, content filtering, and high-throughput managed deployments."
+              },
+              {
+                "label": "Managed Identity & Key Vault Security",
+                "answer": "Using <code>DefaultAzureCredential</code> eliminates hardcoded API keys in <code>appsettings.json</code>."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Provision Azure OpenAI resource & deploy chat/embedding models"
+              },
+              {
+                "label": "Configure AzureOpenAIClient with DefaultAzureCredential"
+              },
+              {
+                "label": "Externalize endpoints and model names to environment variables"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "LearnAI seamlessly switches to cloud Azure OpenAI inference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "App Service Hosting, Observability & CI/CD",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Streaming & Timeout Configuration in Azure",
+                "answer": "Enabling response buffering off and proper HTTP timeouts ensures token streaming works smoothly behind Azure App Service."
+              },
+              {
+                "label": "OpenTelemetry & Application Insights",
+                "answer": "Tracking token usage, latency histograms, and failure rates provides full production observability."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add OpenTelemetry tracing & metrics for IChatClient calls"
+              },
+              {
+                "label": "Configure GitHub Actions CI/CD workflow for LearnAI.Web & API"
+              },
+              {
+                "label": "Deploy to Azure App Service and verify live endpoints"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Production-ready LearnAI platform live on Azure with full telemetry"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

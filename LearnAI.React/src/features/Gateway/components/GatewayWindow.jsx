@@ -1,5 +1,13 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import gatewayService from '../Services/gatewayService';
+
+const PROVIDER_NAMES = {
+    1: 'Ollama (Local)',
+    2: 'OpenAI Cloud',
+    3: 'Azure OpenAI',
+    4: 'Anthropic Claude',
+    5: 'Google Gemini'
+};
 
 const GatewayWindow = () => {
     const [activeTab, setActiveTab] = useState('benchmark');
@@ -21,7 +29,10 @@ const GatewayWindow = () => {
 
         setBenchmarkLoading(true);
         try {
-            const data = await gatewayService.compareBackends(benchmarkPrompt.trim(), modelNameOverride.trim() || null);
+            const data = await gatewayService.compareBackends(
+                benchmarkPrompt.trim(),
+                modelNameOverride.trim() || null
+            );
             setComparisonReport(data);
         } catch (error) {
             console.error(error);
@@ -39,7 +50,9 @@ const GatewayWindow = () => {
         try {
             const data = await gatewayService.switchAndExecute(providerId, modelOverride, singlePrompt);
             const cleanResult = data?.Response ?? data?.response ?? data;
-            setSingleResponse(typeof cleanResult === 'object' ? JSON.stringify(cleanResult, null, 2) : cleanResult);
+            setSingleResponse(
+                typeof cleanResult === 'object' ? JSON.stringify(cleanResult, null, 2) : cleanResult
+            );
         } catch (error) {
             console.error(error);
             const originalErrResponse = error.originalError?.response?.data;
@@ -50,45 +63,123 @@ const GatewayWindow = () => {
         }
     };
 
-    const providers = comparisonReport ?? [];
+    const providers = Array.isArray(comparisonReport) ? comparisonReport : [];
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', flex: 1 }}>
-            <div class="window-container">
-                <div class="tabs-navigation">
-                    <button onClick={() => setActiveTab('benchmark')} class={`tab-btn ${activeTab === 'benchmark' ? 'active' : ''}`}>Cross-Provider Benchmarking</button>
-                    <button onClick={() => setActiveTab('single')} class={`tab-btn ${activeTab === 'single' ? 'active' : ''}`}>Single Provider Testing</button>
+        <div className="gateway-stack">
+            <div className="modern-card">
+                <div className="gateway-tabs-bar">
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('benchmark')}
+                        className={`week-tab-pill ${activeTab === 'benchmark' ? 'active' : ''}`}
+                    >
+                        Cross-Provider Benchmarking
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('single')}
+                        className={`week-tab-pill ${activeTab === 'single' ? 'active' : ''}`}
+                    >
+                        Single Provider Testing
+                    </button>
                 </div>
 
-                <div>
+                <div className="gateway-tab-body">
                     {activeTab === 'benchmark' ? (
-                        <div class="gateway-form-panel">
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>Broadcast a single uniform test prompt simultaneously across configurations to evaluate core performance metrics.</p>
-                            <form onSubmit={handleBenchmarkSubmit} style={{ display: 'flex', gap: '14px' }}>
-                                <input type="text" value={benchmarkPrompt} onChange={(e) => setBenchmarkPrompt(e.target.value)} placeholder="Enter a structural benchmark prompt..." disabled={benchmarkLoading} class="form-input-text" />
-                                <input type="text" value={modelNameOverride} onChange={(e) => setModelNameOverride(e.target.value)} placeholder="Global model override..." disabled={benchmarkLoading} class="form-input-text" style={{ width: '240px' }} />
-                                <button type="submit" disabled={benchmarkLoading} class="btn-action-primary">
-                                    {benchmarkLoading ? 'Evaluating...' : 'Execute'}
+                        <div>
+                            <p className="gateway-helper-desc">
+                                Broadcast a single uniform test prompt simultaneously across configured providers to compare speed and quality.
+                            </p>
+                            <form onSubmit={handleBenchmarkSubmit} className="gateway-benchmark-form">
+                                <input
+                                    type="text"
+                                    value={benchmarkPrompt}
+                                    onChange={(e) => setBenchmarkPrompt(e.target.value)}
+                                    placeholder="Enter a structural benchmark prompt..."
+                                    disabled={benchmarkLoading}
+                                    className="modern-input gateway-prompt-input"
+                                    required
+                                />
+                                <input
+                                    type="text"
+                                    value={modelNameOverride}
+                                    onChange={(e) => setModelNameOverride(e.target.value)}
+                                    placeholder="Global model override..."
+                                    disabled={benchmarkLoading}
+                                    className="modern-input gateway-override-input"
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={benchmarkLoading}
+                                    className="btn-modern-primary gateway-submit-btn"
+                                >
+                                    {benchmarkLoading ? 'Evaluating...' : 'Execute Benchmark'}
                                 </button>
                             </form>
                         </div>
                     ) : (
-                        <div class="gateway-form-panel">
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>Target a specific provider infrastructure directly to test conversational capabilities.</p>
-                            <form onSubmit={handleSingleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                <div class="gateway-grid-row">
-                                    <select value={providerId} onChange={(e) => setProviderId(e.target.value)} class="form-input-text" style={{ cursor: 'pointer' }}>
-                                        <option value="1">Ollama (Local Engine)</option>
-                                        <option value="2">OpenAI Cloud</option>
-                                        <option value="3">Azure OpenAI Platform</option>
-                                        <option value="4">Anthropic Claude Proxy</option>
-                                        <option value="5">Google Gemini</option>
-                                    </select>
-                                    <input type="text" value={modelOverride} onChange={(e) => setModelOverride(e.target.value)} placeholder="Override model (Optional fallback)..." class="form-input-text" />
+                        <div>
+                            <p className="gateway-helper-desc">
+                                Target a specific provider infrastructure directly to test conversational capabilities.
+                            </p>
+                            <form onSubmit={handleSingleSubmit} className="gateway-single-form">
+                                <div className="gateway-two-col">
+                                    <div>
+                                        <label className="progress-meta-label gateway-field-label">
+                                            Provider
+                                        </label>
+                                        <select
+                                            value={providerId}
+                                            onChange={(e) => setProviderId(e.target.value)}
+                                            className="modern-input"
+                                            style={{ width: '100%', cursor: 'pointer' }}
+                                        >
+                                            <option value="1">Ollama (Local Engine)</option>
+                                            <option value="2">OpenAI Cloud</option>
+                                            <option value="3">Azure OpenAI Platform</option>
+                                            <option value="4">Anthropic Claude Proxy</option>
+                                            <option value="5">Google Gemini</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label className="progress-meta-label gateway-field-label">
+                                            Model Override (Optional)
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={modelOverride}
+                                            onChange={(e) => setModelOverride(e.target.value)}
+                                            placeholder="Leave blank for provider fallback default..."
+                                            className="modern-input"
+                                            style={{ width: '100%' }}
+                                        />
+                                    </div>
                                 </div>
-                                <div style={{ display: 'flex', gap: '14px' }}>
-                                    <input type="text" value={singlePrompt} onChange={(e) => setSinglePrompt(e.target.value)} placeholder="Type your instruction or message for the selected engine..." disabled={singleLoading} class="form-input-text" />
-                                    <button type="submit" disabled={singleLoading} class="btn-action-secondary">Send</button>
+
+                                <div>
+                                    <label className="progress-meta-label gateway-field-label">
+                                        Instruction Prompt
+                                    </label>
+                                    <div className="gateway-benchmark-form">
+                                        <input
+                                            type="text"
+                                            value={singlePrompt}
+                                            onChange={(e) => setSinglePrompt(e.target.value)}
+                                            placeholder="Type your instruction or message for the selected engine..."
+                                            disabled={singleLoading}
+                                            className="modern-input gateway-prompt-input"
+                                            required
+                                        />
+                                        <button
+                                            type="submit"
+                                            disabled={singleLoading}
+                                            className="btn-modern-primary gateway-submit-btn"
+                                        >
+                                            {singleLoading ? 'Running...' : 'Send Instruction'}
+                                        </button>
+                                    </div>
                                 </div>
                             </form>
                         </div>
@@ -97,29 +188,39 @@ const GatewayWindow = () => {
             </div>
 
             {activeTab === 'benchmark' && providers.length > 0 && (
-                <div class="output-section-card">
-                    <h3 class="section-title">Cross-Evaluation Matrix</h3>
-                    <div class="metrics-stack">
+                <div className="modern-card">
+                    <div className="modern-card-header">
+                        <span>Cross-Evaluation Matrix</span>
+                        <span className="week-pill-badge day-num-pill">{providers.length} Providers</span>
+                    </div>
+                    <div className="gateway-metrics-body">
                         {providers.map((p, idx) => {
                             const providerNum = p.provider ?? p.Provider ?? 0;
                             const modelUsed = p.modelUsed ?? p.ModelUsed ?? 'Default';
                             const success = p.isSuccess ?? p.IsSuccess ?? false;
                             const errorMessage = p.errorMessage ?? p.ErrorMessage ?? '';
                             const latency = p.latency ?? p.Latency ?? '00:00:00';
-
-                            const providerNames = { 1: 'Ollama', 2: 'OpenAI', 3: 'AzureOpenAI', 4: 'Claude', 5: 'Gemini' };
-                            const name = providerNames[providerNum] || `Provider #${providerNum}`;
+                            const name = PROVIDER_NAMES[providerNum] || `Provider #${providerNum}`;
 
                             return (
-                                <div key={idx} class="metric-node-row">
-                                    <div class="metric-node-header">
-                                        <span class="metric-node-title">{name} <span class="metric-node-meta">({modelUsed})</span></span>
-                                        <span class={`status-badge ${success ? 'success' : 'failed'}`}>
-                                            {success ? `Success (${latency})` : 'Failed'}
+                                <div
+                                    key={idx}
+                                    className={`gateway-metric-row ${success ? 'is-success' : 'is-failed'}`}
+                                >
+                                    <div className="gateway-metric-top">
+                                        <div>
+                                            <span className="gateway-provider-name">{name}</span>
+                                            <span className="gateway-model-tag">{modelUsed}</span>
+                                        </div>
+                                        <span className={`gateway-status-pill ${success ? 'success' : 'failed'}`}>
+                                            {success ? `Success • ${latency}` : 'Failed'}
                                         </span>
                                     </div>
+
                                     {!success && errorMessage && (
-                                        <div class="error-tracebox">Error trace: {errorMessage}</div>
+                                        <div className="gateway-error-trace">
+                                            Error trace: {errorMessage}
+                                        </div>
                                     )}
                                 </div>
                             );
@@ -129,9 +230,16 @@ const GatewayWindow = () => {
             )}
 
             {activeTab === 'single' && singleResponse && (
-                <div class="output-section-card bordered-left">
-                    <h5 class="section-title">Engine Execution Output</h5>
-                    <div class="terminal-console-area">{singleResponse}</div>
+                <div className="modern-card">
+                    <div className="modern-card-header">
+                        <span>Engine Execution Output</span>
+                        <span className="ai-status-dot"></span>
+                    </div>
+                    <div style={{ padding: '18px' }}>
+                        <div className="modern-terminal" style={{ maxHeight: '420px', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
+                            {singleResponse}
+                        </div>
+                    </div>
                 </div>
             )}
         </div>

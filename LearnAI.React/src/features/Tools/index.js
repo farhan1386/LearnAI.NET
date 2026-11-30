@@ -1,1 +1,1 @@
-console.log("Hello World!")
+export { default as toolRoutes } from "./routes";
