@@ -1,0 +1,1 @@
+export { default as mcpRoutes } from "./routes";

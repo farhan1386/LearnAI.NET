@@ -1,0 +1,2208 @@
+{
+  "week1": {
+    "title": "Week 1: LearnAI.Chat",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "AI Fundamentals & Setup",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is AI?",
+                "answer": "Artificial intelligence (AI) is the broad field of making computers perform tasks that usually require human-like abilities, such as understanding language, recognizing images, making predictions, or solving problems.<br><br><strong>For example:</strong><br>• A spam filter learns to identify unwanted email.<br>• A map app predicts traffic and suggests a route.<br>• A chatbot interprets a question and generates a reply.<br><br>AI doesn’t necessarily think or understand like a person. It processes information using rules or patterns learned from data.<br><br><strong>In short:</strong> AI is the broad idea of computers performing tasks associated with intelligence."
+              },
+              {
+                "label": "What is Generative AI?",
+                "answer": "Generative AI is a type of AI that creates new content from a prompt. It can generate text, code, images, audio, and other material.<br><br><strong>For example, you could ask it:</strong><br><em>“Write a C# method that adds two numbers.”</em><br><br>It generates a possible method based on patterns it learned from training data. It isn’t simply looking up a finished answer; it produces a response based on your request and its learned patterns.<br><br>Generative AI can be useful for drafting, explaining, summarizing, and brainstorming. Its answers can also be incorrect, so important information should be checked.<br><br><strong>In short:</strong> AI is the broad field; Generative AI is AI that creates content."
+              },
+              {
+                "label": "What is an LLM?",
+                "answer": "LLM stands for Large Language Model. It is a type of AI model trained on large amounts of text so it can work with language.<br><br>An LLM processes your prompt and generates text piece by piece. It can answer questions, explain ideas, summarize documents, or help write code.<br><br><strong>For example:</strong> When you ask, “What is a C# class?”, the model uses patterns learned during training to generate an explanation. It doesn’t search its training data for one exact answer, and it can sometimes produce incorrect information.<br><br><strong>In short:</strong> An LLM is an AI model designed to understand and generate language."
+              },
+              {
+                "label": "What is a Token?",
+                "answer": "A token is a small piece of text that a language model processes. A token might be a whole word, part of a word, punctuation, or even a space combined with text.<br><br><strong>For example, a tokenizer might split:</strong><br><code>Chatting is fun!</code><br>into pieces like:<br><code>Chat · ting · is · fun · !</code><br><br>The exact pieces depend on the model’s tokenizer. That’s why a token is not always the same as a word.<br><br>Tokens matter because models process prompts and responses as tokens, and model limits and usage are often measured in tokens.<br><br><strong>In short:</strong> Tokens are the chunks of text an LLM reads and generates."
+              },
+              {
+                "label": "What is a Context Window?",
+                "answer": "A context window is the amount of text a model can take into account during one interaction. It is measured in tokens.<br><br>It can include:<br>• Your current prompt<br>• Earlier messages in the conversation<br>• Instructions given to the model<br>• The response the model is generating<br><br><strong>Analogy:</strong> Imagine a desk with limited space: only the papers on the desk can be considered at once. If a conversation becomes longer than the model’s context window, some earlier information may need to be left out or summarized.<br><br>A larger context window lets the model work more text at once. It doesn’t guarantee the model will remember or use every detail accurately.<br><br><strong>In short:</strong> The context window is the model’s limited working space for the current conversation."
+              },
+              {
+                "label": "Prompt vs Completion",
+                "answer": "A prompt is the input you give a language model. It can be a question, instruction, or a longer set of directions.<br>A completion is the text the model generates in response.<br><br><strong>Example:</strong><br>• <strong>Prompt:</strong> <em>“Explain what a context window is in one sentence.”</em><br>• <strong>Completion:</strong> <em>“A context window is the amount of text a model can process during one interaction.”</em><br><br>In a chat app, the prompt may include more than the latest message: it can also contain system instructions and earlier conversation messages. The completion is the assistant’s generated reply.<br><br><strong>In short:</strong> The prompt is what goes in; the completion is what the model generates."
+              }
+            ]
+          },
+          {
+            "title": "Setup",
+            "icon": "🛠️",
+            "textColor": "text-warning",
+            "items": [
+              {
+                "label": "Install .NET 10"
+              },
+              {
+                "label": "Install Visual Studio 2026"
+              },
+              {
+                "label": "Install Ollama"
+              },
+              {
+                "label": "Download Phi-3"
+              },
+              {
+                "label": "Download Phi-4"
+              },
+              {
+                "label": "Create LearnAI Solution"
+              },
+              {
+                "label": "Create LearnAI.Web"
+              },
+              {
+                "label": "Create LearnAI.API"
+              },
+              {
+                "label": "Create LearnAI.Chat"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "MVC → API → Ollama works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Chat Completions",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "IChatClient",
+                "answer": "IChatClient is a .NET interface for sending messages to a chat model and receiving its response. It gives your application a common way to work with different AI providers or models.<br><br><strong>In short:</strong> IChatClient is a .NET abstraction your app can use to send chat messages to an AI model and receive replies."
+              },
+              {
+                "label": "Chat Completion",
+                "answer": "A chat completion is the assistant’s generated reply to a chat request.<br><br><strong>In short:</strong> A chat request contains the input messages; the chat completion contains the model’s reply and possibly related metadata."
+              },
+              {
+                "label": "Request → Response Lifecycle",
+                "answer": "The request → response lifecycle is the sequence of steps between a user sending a message in MVC, forwarding through LearnAI.API and IChatClient, and displaying the model's reply on screen."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "ChatRequest DTO"
+              },
+              {
+                "label": "ChatResponse DTO"
+              },
+              {
+                "label": "ChatService"
+              },
+              {
+                "label": "ChatController (API)"
+              },
+              {
+                "label": "MVC Chat Screen"
+              },
+              {
+                "label": "User Input"
+              },
+              {
+                "label": "AI Response Display"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "User can ask questions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Streaming Responses",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Streaming?",
+                "answer": "With streaming, the model sends the reply in small pieces as it generates them so the UI can render tokens progressively."
+              },
+              {
+                "label": "GetStreamingResponseAsync()",
+                "answer": "GetStreamingResponseAsync() requests a response as an asynchronous stream of chunks rather than waiting for a single completed block."
+              },
+              {
+                "label": "IAsyncEnumerable",
+                "answer": "IAsyncEnumerable&lt;T&gt; represents an asynchronous sequence consumed via <code>await foreach</code> as tokens arrive."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Streaming API Endpoint"
+              },
+              {
+                "label": "Streaming UI"
+              },
+              {
+                "label": "Token-by-Token Rendering"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "ChatGPT-like streaming"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "System Prompts",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "System Prompt",
+                "answer": "A system prompt defines the assistant’s role, tone, and behavioral rules for the conversation."
+              },
+              {
+                "label": "User Prompt",
+                "answer": "A user prompt is the question or instruction sent by the end user."
+              },
+              {
+                "label": "Assistant Message",
+                "answer": "An assistant message is the reply generated by the AI model."
+              },
+              {
+                "label": "Personas",
+                "answer": "A persona shapes the style and expertise framing of the assistant via the system prompt."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add UI Element: System Prompt textbox"
+              },
+              {
+                "label": "Example Configuration: .NET Architect"
+              },
+              {
+                "label": "Example Configuration: Azure Expert"
+              },
+              {
+                "label": "Example Configuration: Code Reviewer"
+              },
+              {
+                "label": "Update ChatService: Build ChatMessage collection"
+              },
+              {
+                "label": "Update ChatService: Include ChatRole.System"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "AI personality control"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Chat History",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is context retention?",
+                "answer": "Context retention is keeping relevant earlier conversation turns available when sending new requests to the model."
+              },
+              {
+                "label": "What is conversation memory?",
+                "answer": "Conversation memory is the stored message history or summarized context supplied by the app on subsequent turns."
+              },
+              {
+                "label": "What is message history?",
+                "answer": "Message history is the ordered list of role-labeled messages (system, user, assistant) exchanged in a session."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add History list to ChatRequest DTO"
+              },
+              {
+                "label": "Store conversation turns in Session / LocalStorage"
+              },
+              {
+                "label": "Pass prior User & Assistant messages to ChatService"
+              },
+              {
+                "label": "Add New Chat reset button"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Multi-turn contextual conversations"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Model Parameters",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is temperature?",
+                "answer": "Temperature controls randomness: lower values produce focused, deterministic answers while higher values increase creative variety."
+              },
+              {
+                "label": "What is Top P?",
+                "answer": "Top P (nucleus sampling) restricts token selection to the smallest probability mass reaching P."
+              },
+              {
+                "label": "What are maximum tokens?",
+                "answer": "Maximum tokens sets the upper limit on how many tokens the model can generate in a single reply."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Add Temperature & MaxTokens to ChatRequest"
+              },
+              {
+                "label": "Configure ChatOptions in ChatService"
+              },
+              {
+                "label": "Add parameter sliders in Settings Drawer UI"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Dynamic creativity & response length control"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Tokenization",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is tokenization?",
+                "answer": "Tokenization splits raw text into sub-word units (tokens) that the language model processes."
+              },
+              {
+                "label": "What is token counting?",
+                "answer": "Token counting measures prompt and completion token usage using a model-specific tokenizer."
+              },
+              {
+                "label": "What are context window limits?",
+                "answer": "Context window limits cap the combined token count of system instructions, history, user prompt, and generated output."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              {
+                "label": "Integrate Microsoft.ML.Tokenizers"
+              },
+              {
+                "label": "Count prompt & completion tokens"
+              },
+              {
+                "label": "Trim oldest history messages when nearing context limit"
+              }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              {
+                "label": "Token-aware chat pipeline with safe context management"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week2": {
+    "title": "Week 2: LearnAI.Gateway",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Provider Architecture",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Why an AI Gateway?",
+                "answer": "An AI Gateway centralizes authentication, provider routing, telemetry, and fallback policies behind a single unified endpoint so applications are not tightly coupled to one vendor."
+              },
+              {
+                "label": "Strategy Pattern for LLM Providers",
+                "answer": "Defining <code>IAIProvider</code> lets your application instantiate Ollama, OpenAI, Azure OpenAI, Claude, and Gemini through one uniform contract."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.Gateway class library" },
+              { "label": "Establish core execution contract IAIProvider.cs" },
+              { "label": "Define ProviderType enum & GatewaySettings models" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Vendor-neutral AI provider abstraction layer established" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "OpenAI Provider",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "OpenAI SDK Adapter Extensions",
+                "answer": "Using <code>AsIChatClient()</code> adapts official vendor SDK clients into Microsoft.Extensions.AI's standard <code>IChatClient</code> pipeline."
+              },
+              {
+                "label": "OpenAI-Compatible Endpoints",
+                "answer": "Configuring custom base URIs lets you reuse OpenAI client adapters across compatible providers."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement OpenAIProvider.cs with ApiKeyCredential" },
+              { "label": "Implement OllamaProvider.cs & GeminiProvider.cs" },
+              { "label": "Implement ClaudeProvider.cs using OpenAIClientOptions" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "External third-party LLM providers standardized under IChatClient" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Azure OpenAI Provider",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Enterprise Credential Bindings",
+                "answer": "Supporting both <code>AzureKeyCredential</code> and <code>DefaultAzureCredential</code> enables seamless local testing and passwordless production deployment."
+              },
+              {
+                "label": "Deployment Names vs. Model IDs",
+                "answer": "Azure OpenAI routes requests to named resource deployments rather than raw public model identifiers."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build AzureOpenAIProvider.cs using AzureOpenAIClient" },
+              { "label": "Configure DefaultAzureCredential & AzureKeyCredential fallback" },
+              { "label": "Bind AIGateway:AzureOpenAI settings via IOptions" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Enterprise Azure OpenAI provider ready with secure authentication" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Provider Registration & DI",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Polymorphic DI Collections",
+                "answer": "Registering multiple <code>IAIProvider</code> implementations in ASP.NET Core DI allows injecting <code>IEnumerable&lt;IAIProvider&gt;</code> for dynamic resolution."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Code collection mappings inside ServiceCollectionExtensions.cs" },
+              { "label": "Bind AIGateway configuration section to GatewaySettings" },
+              { "label": "Wire AddGatewayInfrastructure into LearnAI.API Program.cs" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "All AI providers resolve cleanly through the IoC container" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Factory Integration",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Factory Pattern for Provider Selection",
+                "answer": "Centralizing provider lookup in <code>AIProviderFactory</code> keeps controllers decoupled from concrete SDK construction details."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Finalize provider extraction inside AIProviderFactory.cs" },
+              { "label": "Validate unsupported ProviderType error handling" },
+              { "label": "Write unit tests verifying factory provider resolution" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "AIProviderFactory resolves any registered provider on demand" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Runtime Provider Switching",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Dynamic Request Routing",
+                "answer": "Passing provider and model override flags per request lets users or routing policies switch between local and cloud models without restarting the app."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement ExecutePromptAsync in GatewayService.cs" },
+              { "label": "Expose POST /api/gateway/switch in GatewayController" },
+              { "label": "Ensure proper IDisposable cleanup of transient IChatClient instances" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Runtime switching between Ollama, OpenAI, Azure, Claude & Gemini works" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Provider Dashboard & Comparison",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Parallel Benchmarking & Telemetry",
+                "answer": "Executing identical prompts concurrently across providers captures real-world latency, token usage, and availability metrics."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement parallel benchmarking loop in CompareProvidersAsync" },
+              { "label": "Capture Stopwatch latency & token counts in ProviderMetric" },
+              { "label": "Build Provider Dashboard UI in MVC & React" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Side-by-side provider latency & diagnostic dashboard live" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week3": {
+    "title": "Week 3: LearnAI.RAG",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Embeddings & Vector Spaces",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What are Vector Embeddings?",
+                "answer": "Embeddings convert text into dense numerical arrays (vectors) where semantically similar concepts sit close together in high-dimensional vector space."
+              },
+              {
+                "label": "Dimensionality Matrices & IEmbeddingGenerator",
+                "answer": "<code>IEmbeddingGenerator&lt;string, Embedding&lt;float&gt;&gt;</code> provides a unified .NET abstraction for generating text vectors locally or in the cloud."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.RAG class library" },
+              { "label": "Implement EmbeddingService.cs using IEmbeddingGenerator" },
+              { "label": "Verify vector generation with local Ollama embedding models" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "String-to-vector embedding generation works reliably" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Deterministic Text Chunking",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Sliding Context Windows & Overlap",
+                "answer": "Splitting large documents into overlapping chunks preserves mid-sentence context and prevents cutting key facts across chunk boundaries."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build TextChunker.cs with configurable chunk size and overlap" },
+              { "label": "Handle edge cases for short documents and whitespace normalization" },
+              { "label": "Write unit tests verifying deterministic chunk boundaries" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Documents split cleanly into overlapping semantic chunks" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Vector Math & Similarity Databases",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Cosine Similarity & Dot Product Math",
+                "answer": "Cosine similarity measures the angle between two embedding vectors (from -1 to 1) to rank which document chunks best match a user's query."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement InMemoryVectorDb.cs with cosine similarity scoring" },
+              { "label": "Store DocumentChunk records with vector embeddings & metadata" },
+              { "label": "Implement Top-K nearest neighbor retrieval" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Fast semantic similarity search returns ranked document chunks" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Document Extraction & Binary Streams",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Parsing Binary PDFs into Clean UTF-8 Text",
+                "answer": "Extracting text page-by-page from binary streams converts unstructured PDF files into clean text ready for chunking and embedding."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Integrate PdfExtractorService.cs using UglyToad.PdfPig" },
+              { "label": "Support .pdf and .txt stream-based file uploads" },
+              { "label": "Handle corrupt or empty PDF streams gracefully" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Uploaded PDF & text files extract cleanly into raw text" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "RAG Pipeline Orchestration",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Context Construction & Hallucination Mitigation",
+                "answer": "Injecting retrieved chunks into a grounded system prompt instructs the LLM to answer strictly from the provided document context."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Finalize RagOrchestrator.cs for ingestion and Q&A" },
+              { "label": "Frame dynamic system messages with retrieved source chunks" },
+              { "label": "Return source citations alongside generated answers" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "End-to-end RAG ingestion and grounded Q&A pipeline works" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Runtime Cross-Project Wiring",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Multipart Form Data & Cross-Project DI",
+                "answer": "Wiring <code>LearnAI.RAG</code> into <code>LearnAI.API</code> connects file upload streams directly to vector indexing and chat completion."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Register AddRagInfrastructure in LearnAI.API Program.cs" },
+              { "label": "Build RagController multipart/form-data upload endpoint" },
+              { "label": "Build RAG query endpoint returning answer & source chunks" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "API accepts PDF uploads and answers grounded document queries" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Interactive UI Dashboard & Document Chat",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Document Knowledge Base UX",
+                "answer": "Combining drag-and-drop file ingestion with citation badges lets users verify which document passages backed each AI response."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build drag-and-drop PDF upload sidebar in MVC & React" },
+              { "label": "Display indexed document status and chunk counts" },
+              { "label": "Render grounded answers with expandable source citations" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Interactive PDF Knowledge Base assistant live in MVC & React" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week4": {
+    "title": "Week 4: LearnAI.Tools",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Function Calling Basics",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "How Tool / Function Calling Works",
+                "answer": "LLMs cannot execute code directly; instead, they emit structured JSON requesting a function call with typed arguments, which your application runs and feeds back into the conversation."
+              },
+              {
+                "label": "JSON Schema Parameter Metadata",
+                "answer": "Generating clear JSON schemas and parameter descriptions enables the model to pick the right tool and pass valid arguments."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.Tools class library" },
+              { "label": "Implement JSON-schema parameter builders using reflection" },
+              { "label": "Define tool definition models and metadata contracts" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "C# methods generate valid JSON tool schemas automatically" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Defining Native .NET Tools",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Mapping C# Methods with AITool & AIFunctionFactory",
+                "answer": "<code>AIFunctionFactory.Create</code> wraps standard C# methods and <code>[Description]</code> attributes into executable <code>AITool</code> delegates."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build domain C# tool methods (Weather, Calculator, Time, etc.)" },
+              { "label": "Wrap methods into execution delegates using AITool abstractions" },
+              { "label": "Register tool collections in ChatOptions.Tools" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Model invokes native .NET C# functions during chat turns" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Structured JSON Outputs",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Enforcing Strict JSON Schemas",
+                "answer": "Setting <code>ChatOptions.ResponseFormat</code> constrains the model to output valid JSON matching a predefined schema rather than free-form prose."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Define strongly-typed C# response DTOs" },
+              { "label": "Configure ChatOptions.ResponseFormat for strict JSON serialization" },
+              { "label": "Verify schema adherence across local and cloud models" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "LLM responses conform reliably to strict JSON structures" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Output Deserialization",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Strongly-Typed Parsing & Self-Correction",
+                "answer": "Wrapping <code>JsonSerializer.Deserialize</code> in validation and retry loops lets the model fix malformed JSON automatically when parsing fails."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build generic result deserializers with System.Text.Json" },
+              { "label": "Strip markdown code fences before deserialization" },
+              { "label": "Add error self-correction retry logic on schema mismatch" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Resilient typed output parsing handles edge cases cleanly" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Dynamic Tool Selection",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Auto, Required & None Tool Modes",
+                "answer": "<code>ChatToolMode.Auto</code> lets the model decide when to call tools, <code>Required</code> forces a tool call, and <code>None</code> disables tool execution."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Support Auto, Required, and None modes in execution requests" },
+              { "label": "Filter allowed tool subsets per request" },
+              { "label": "Validate tool selection constraints before inference" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Dynamic tool routing modes control model behavior per request" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Execution Middleware",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Intercepting Tool Invocations",
+                "answer": "Tool execution middleware intercepts arguments and return values to enforce authorization, audit logging, and safe sandboxing."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Enable UseFunctionInvocation() in the IChatClient pipeline" },
+              { "label": "Create execution middleware hooks for logging & validation" },
+              { "label": "Capture tool call arguments, duration & results in execution traces" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Tool calls are audited, validated, and sandboxed cleanly" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Interactive API Integration",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "End-to-End Tool Execution Diagnostics",
+                "answer": "Exposing tool execution loops through REST APIs lets front-end dashboards inspect both the final answer and intermediate function invocations."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Wire AddToolsInfrastructure into LearnAI.API" },
+              { "label": "Build ToolsController endpoints for tool listing & execution" },
+              { "label": "Build AI Tools Workspace UI in MVC & React" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Interactive function-calling & structured output lab live" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week5": {
+    "title": "Week 5: LearnAI.Kernel",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Semantic Kernel Core Setup",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Semantic Kernel?",
+                "answer": "Semantic Kernel is Microsoft's open-source SDK for orchestrating LLMs, native C# plugins, semantic prompts, and vector memory in enterprise .NET applications."
+              },
+              {
+                "label": "Kernel Builder & Multi-Provider Connectors",
+                "answer": "<code>Kernel.CreateBuilder()</code> registers chat completion and embedding services alongside plugins into a unified execution container."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.Kernel class library" },
+              { "label": "Implement KernelFactory.cs with OpenAI & Ollama fallback" },
+              { "label": "Register AddSemanticKernelInfrastructure in DI" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Centralized Kernel factory builds configured instances cleanly" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Plugins & Functions",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Native Plugins vs. Semantic Functions",
+                "answer": "Native plugins wrap deterministic C# methods decorated with <code>[KernelFunction]</code>, whereas semantic functions wrap parameterized LLM prompt templates."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build TimePlugin & MathPlugin with [KernelFunction] methods" },
+              { "label": "Import native plugins into Kernel via AddFromType" },
+              { "label": "Expose GET /api/kernel/plugins to inspect registered functions" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Modular native plugins register and execute inside Semantic Kernel" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Prompt Templating",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Dynamic Variable Injection & config.json",
+                "answer": "Pairing <code>skprompt.txt</code> with <code>config.json</code> defines reusable prompt templates with typed input parameters and execution settings."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create EnterpriseCodeReview prompt template (config.json & skprompt.txt)" },
+              { "label": "Load prompt plugin directories via AddFromPromptDirectory" },
+              { "label": "Invoke semantic functions with KernelArguments" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Reusable parameterized prompt templates execute cleanly" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Kernel Memory Stores",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Vector Stores & Semantic Recall",
+                "answer": "<code>VectorStore</code> and <code>IEmbeddingGenerator</code> persist text facts as high-dimensional vectors for semantic similarity retrieval."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Configure InMemoryVectorStore in ServiceCollectionExtensions" },
+              { "label": "Implement KernelMemoryService.cs (SaveMemoryAsync & SearchMemoryAsync)" },
+              { "label": "Expose /api/kernel/memory & /api/kernel/memory/search endpoints" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Semantic vector memory stores and retrieves facts by meaning" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Multi-step Orchestration",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Auto Function Calling & Multi-Step Planning",
+                "answer": "Setting <code>FunctionChoiceBehavior.Auto()</code> lets Semantic Kernel automatically chain multiple plugin calls together to satisfy complex user goals."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement MultiStepPlanner.cs using OpenAIPromptExecutionSettings" },
+              { "label": "Enable FunctionChoiceBehavior.Auto() across registered plugins" },
+              { "label": "Expose POST /api/kernel/plan in KernelController" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Kernel automatically plans and chains multi-plugin tool calls" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Step-Wise Workflows",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Conditional State Machine Workflows",
+                "answer": "State machine handlers evaluate intermediate outputs to transition across workflow stages until completion criteria or step limits are reached."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement StepWiseWorkflowHandler.cs with state transitions" },
+              { "label": "Enforce max-step loop guardrails and transition parsing" },
+              { "label": "Expose POST /api/kernel/workflow in KernelController" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Conditional step-wise state workflows execute reliably" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Plugin Diagnostic Panels",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Pipeline Tracing & Observability",
+                "answer": "Custom <code>DelegatingHandler</code> middleware captures outgoing model request durations, status codes, and failures across kernel runs."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement PluginTracingHandler.cs for HTTP latency diagnostics" },
+              { "label": "Build Kernel Orchestration & Memory UI in MVC & React" },
+              { "label": "Verify planner, workflow, and vector memory tabs end-to-end" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Full Semantic Kernel workspace with diagnostics live in MVC & React" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week6": {
+    "title": "Week 6: LearnAI.Agents",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Agentic Loop Architectures",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Chatbots vs. Autonomous Agents",
+                "answer": "While a chatbot generates a single reply per user turn, an autonomous agent iterates through plan-act-observe cycles until a high-level goal is completed or a step budget is reached."
+              },
+              {
+                "label": "Execution State & Step Guardrails",
+                "answer": "Tracking <code>AgentState</code>, <code>MaxSteps</code>, and completion flags prevents runaway loops and preserves full execution history."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.Agents class library" },
+              { "label": "Define AgentState, AgentStep, AgentPlan & PlanTask models" },
+              { "label": "Configure bounded while-loop orchestration in AgentOrchestrator" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Stateful agentic execution loop with step guardrails established" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Autonomous Planners",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Goal Decomposition Strategies",
+                "answer": "An autonomous planner breaks complex, open-ended user objectives into ordered, actionable sub-tasks assigned to specialized worker roles."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Define IAgentPlanner interface contract" },
+              { "label": "Implement AgentPlanner.cs to decompose goals into PlanTask items" },
+              { "label": "Assign TargetAgent routing metadata per sub-task" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Complex user goals decompose cleanly into structured execution plans" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Reasoning Mechanics",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Chain-of-Thought & Intermediate Evaluation",
+                "answer": "Recording explicit inner reasoning steps before executing actions improves reliability and makes agent decisions transparent to users."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Capture structured Thought traces on each AgentStep" },
+              { "label": "Implement EvaluateIntermediateOutput validation checks" },
+              { "label": "Pass prior step observations into downstream task contexts" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Transparent reasoning steps and context propagation work" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "ReAct Implementation",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "The ReAct Pattern (Reason + Act)",
+                "answer": "ReAct interleaves analytical <strong>Thought</strong> generation with concrete <strong>Action</strong> execution and environment <strong>Observation</strong> capture."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement Thought → Action → Observation trace loop in AgentOrchestrator" },
+              { "label": "Log ActionInput dictionaries and Observation outputs per step" },
+              { "label": "Render live ReAct trace terminal in MVC & React UIs" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "End-to-end ReAct execution engine produces auditable step traces" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Agent Self-Reflection",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Output Verification & Quality Audits",
+                "answer": "Self-reflection audits evaluate whether a step's output satisfies formatting, completeness, and policy rules before marking a task complete."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement ExecuteSelfReflectionAudit verification rules" },
+              { "label": "Flag incomplete outputs for refinement retries" },
+              { "label": "Mark verified PlanTask items complete with OutputSummary" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Self-reflection quality gate validates outputs before completion" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Long-Term Agent Memory",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Episodic Memory Across Executions",
+                "answer": "Persisting episodic logs keyed by normalized user goals allows agents to recall prior execution traces on subsequent runs."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement thread-safe ConcurrentDictionary episodic memory store" },
+              { "label": "Build RecallLongTermMemory & PersistEpisodicLog helpers" },
+              { "label": "Inject recalled experience context into subsequent ReAct thoughts" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Agents retain and recall episodic history across requests" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Multi-Agent Systems",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Specialist Agent Roles & Channel Routing",
+                "answer": "Routing tasks across dedicated specialist services (Researcher, Writer, Reviewer) separates concerns and produces higher-quality final deliverables."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Build ResearchAgentService, WriterAgentService & ReviewAgentService" },
+              { "label": "Configure multi-agent channel routers in AgentOrchestrator" },
+              { "label": "Expose POST /api/agents/execute & build Agent Workspace UI" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Multi-agent team collaborates to produce verified final reports" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week7": {
+    "title": "Week 7: LearnAI.MCP",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "MCP Fundamentals",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "What is Model Context Protocol (MCP)?",
+                "answer": "MCP is an open standard defining a client-server architecture over JSON-RPC 2.0 so AI applications can discover and invoke external tools, resources, and prompts uniformly."
+              },
+              {
+                "label": "JSON-RPC 2.0 & Protocol Contracts",
+                "answer": "Standardizing request IDs, method names (<code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>), and structured payloads decouples hosts from tool servers."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.MCP class library" },
+              { "label": "Define IMcpClient, IMcpServer, IToolRegistry & IResourceRegistry" },
+              { "label": "Create McpServerInfo, McpTool, McpResource & McpPrompt records" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Core MCP JSON-RPC interfaces and protocol models established" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Building an MCP Server",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Stream-Based JSON-RPC Request Loops",
+                "answer": "An MCP server reads newline-delimited JSON-RPC packets from an input stream, dispatches them to registered handlers, and writes responses back to an output stream."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement McpServer.cs with StartAsync & StopAsync lifecycle" },
+              { "label": "Build ProcessRequestStreamAsync JSON-RPC message dispatcher" },
+              { "label": "Add McpTracingService for protocol packet logging" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "MCP server processes JSON-RPC streams cleanly with trace logs" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Protocol Resources",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "URI-Addressable Context Resources",
+                "answer": "MCP resources expose read-only documents, schemas, or system state via structured URIs (<code>resources/list</code> and <code>resources/read</code>)."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement ResourceRegistry.cs with URI resolver delegates" },
+              { "label": "Handle resources/list and resources/read in McpServer" },
+              { "label": "Support MIME type metadata on McpResource definitions" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Clients can enumerate and read URI-based resources over MCP" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Exposing Protocol Tools",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Tool Registries & JSON Input Schemas",
+                "answer": "Exposing local C# functions with JSON Schema parameter definitions lets MCP clients discover tool capabilities and validate arguments before execution."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement ToolRegistry.cs with thread-safe handler registration" },
+              { "label": "Build CalculatorTool (calculate) & WeatherTool (get_weather)" },
+              { "label": "Wire tools/list and tools/call handlers in McpServer" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Server exposes executable tools with JSON schemas over MCP" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Dynamic Prompt Templates",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Server-Hosted Prompt Templates",
+                "answer": "MCP prompt registries let servers publish reusable prompt workflows with required and optional argument validation."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement PromptRegistry.cs with required argument validation" },
+              { "label": "Support prompts/list in McpServer & McpClient" },
+              { "label": "Validate missing prompt argument error handling" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Dynamic prompt templates register and render with validation" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "Building an MCP Client",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Async Request-Response Correlation over Streams",
+                "answer": "Correlating outbound JSON-RPC request IDs with <code>TaskCompletionSource</code> enables concurrent non-blocking calls over duplex streams."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement McpClient.cs with multi-server transport pooling" },
+              { "label": "Wire in-memory duplex Pipe transport in ServiceCollectionExtensions" },
+              { "label": "Add semaphore write locking and cancellation cleanup" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "MCP client correlates concurrent JSON-RPC calls over duplex pipes" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Full Protocol Pipeline",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "End-to-End MCP Orchestration & UI Runner",
+                "answer": "Exposing MCP tool discovery and execution through REST endpoints allows web front-ends to invoke MCP tools interactively."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement McpService.cs orchestrator pipeline" },
+              { "label": "Wire MCPController endpoints in LearnAI.API & LearnAI.Web" },
+              { "label": "Build MCP Tool Runner UI in MVC & React" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Full MCP protocol pipeline executes tools end-to-end from the UI" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "week8": {
+    "title": "Week 8: LearnAI.Azure",
+    "days": [
+      {
+        "dayNum": "Day 1",
+        "dayTitle": "Azure OpenAI Gateway",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Azure OpenAI vs. Local Models",
+                "answer": "Azure OpenAI provides enterprise SLAs, regional data residency, and managed model deployments wrapped behind standard <code>IChatClient</code> interfaces."
+              },
+              {
+                "label": "Entra ID & Key Credential Bindings",
+                "answer": "Supporting <code>DefaultAzureCredential</code> alongside <code>AzureKeyCredential</code> enables passwordless identity in Azure and quick key testing locally."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Create LearnAI.Azure class library" },
+              { "label": "Implement AzureOpenAIProvider.cs with endpoint & credential checks" },
+              { "label": "Configure automatic local Ollama fallback when Azure is unconfigured" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Secure Azure OpenAI client initializes with seamless local fallback" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 2",
+        "dayTitle": "Azure AI Search (Hybrid)",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Hybrid Vector + Keyword Search & Semantic Rankers",
+                "answer": "Combining dense vector similarity with BM25 keyword matching and semantic reranking improves retrieval accuracy on domain-specific terminology."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Design Azure AI Search index schema with vector & text fields" },
+              { "label": "Implement hybrid search query provider in LearnAI.Azure" },
+              { "label": "Compare hybrid search relevance against in-memory cosine search" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Hybrid vector + keyword retrieval pipelines ready for enterprise scale" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 3",
+        "dayTitle": "Azure AI Foundry Studio",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Project Hubs, Endpoints & Model Catalogs",
+                "answer": "Azure AI Foundry centralizes model deployments, connection strings, evaluation runs, and safety policies under unified project endpoints."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Map AIGateway:AzureOpenAI & AzureContentSafety configuration sections" },
+              { "label": "Bind strongly-typed settings via IOptions<GatewaySettings>" },
+              { "label": "Validate placeholder endpoint detection at startup" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Configuration maps cleanly connect LearnAI to Azure AI Foundry endpoints" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 4",
+        "dayTitle": "Content Safety Filtering",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Severity Categorization & Guardrail Middleware",
+                "answer": "Wrapping <code>IChatClient</code> with a <code>DelegatingChatClient</code> inspects prompts against Azure AI Content Safety thresholds before inference runs."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement ContentService.cs using ContentSafetyClient" },
+              { "label": "Block prompts exceeding severity thresholds with OperationCanceledException" },
+              { "label": "Return HTTP 403 Security Block in AzureController on policy violations" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Real-time content safety guardrail filters unsafe prompts automatically" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 5",
+        "dayTitle": "Telemetry & Monitoring",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Observability Middleware for Token & Latency Tracking",
+                "answer": "Intercepting <code>GetResponseAsync</code> with monitoring middleware captures duration, token consumption, and failure traces across every AI call."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement AzureAIMonitor.cs as a DelegatingChatClient" },
+              { "label": "Log request latency, input/output token counts & exceptions via ILogger" },
+              { "label": "Chain monitoring middleware in ServiceCollectionExtensions" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Full request latency and token telemetry recorded across AI pipelines" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 6",
+        "dayTitle": "CI/CD Cloud Deployment",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Containerized Builds & App Service Streaming Settings",
+                "answer": "Packaging <code>LearnAI.API</code> and <code>LearnAI.Web</code> with environment-based secrets and disabled response buffering ensures reliable cloud streaming."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Externalize secrets via environment variables & user-secrets" },
+              { "label": "Configure multi-project build & test pipeline in CI/CD" },
+              { "label": "Verify health checks, CORS & streaming timeouts for cloud hosting" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Automated build, test, and cloud deployment specifications ready" }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNum": "Day 7",
+        "dayTitle": "Failover Routing Profiles",
+        "sections": [
+          {
+            "title": "Theory",
+            "icon": "📘",
+            "textColor": "text-primary",
+            "items": [
+              {
+                "label": "Regional Failover & High-Availability Middleware",
+                "answer": "A failover <code>DelegatingChatClient</code> catches primary endpoint failures and transparently reroutes requests to a secondary regional deployment."
+              }
+            ]
+          },
+          {
+            "title": "Coding",
+            "icon": "💻",
+            "textColor": "text-danger",
+            "items": [
+              { "label": "Implement FailoverService.cs wrapping primary and fallback IChatClients" },
+              { "label": "Compose ContentService → FailoverService → AzureAIMonitor pipeline" },
+              { "label": "Expose POST /api/azure/chat & /api/azure/stream in AzureController" }
+            ]
+          },
+          {
+            "title": "Result",
+            "icon": "🎯",
+            "textColor": "text-success",
+            "items": [
+              { "label": "Enterprise Azure middleware pipeline handles safety, failover & telemetry" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}  

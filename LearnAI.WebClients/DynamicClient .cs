@@ -1,8 +1,4 @@
-﻿using System.Net.Http;
-using System.Net.Http.Json;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
+﻿using System.Text.Json;
 
 namespace LearnAI.WebClients
 {
@@ -22,9 +18,19 @@ namespace LearnAI.WebClients
             return await PostReturnStringAsync(requestUri, requestData, cancellationToken);
         }
 
+        public async Task<string> SendPostMultipartReturnStringAsync(string requestUri, MultipartFormDataContent content, CancellationToken cancellationToken = default)
+        {
+            return await PostMultipartReturnStringAsync(requestUri, content, cancellationToken);
+        }
+
         public async Task<T> SendGetAsync<T>(string requestUri, CancellationToken cancellationToken = default) where T : new()
         {
             return await GetAsync<T>(requestUri, cancellationToken);
+        }
+
+        public async Task<string> SendGetReturnStringAsync(string requestUri, CancellationToken cancellationToken = default)
+        {
+            return await GetReturnStringAsync(requestUri, cancellationToken);
         }
 
         public async Task<HttpResponseMessage> SendGetStreamAsync(string requestUri, CancellationToken cancellationToken = default)
@@ -32,10 +38,10 @@ namespace LearnAI.WebClients
             return await HttpClient.GetAsync(requestUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
         }
 
-        public async Task<JsonElement> ExecuteMcpAsync(string method, object? arguments, CancellationToken cancellationToken = default)
+        public async Task<JsonElement> ExecuteMcpAsync(string serverName, string toolName, object? arguments, CancellationToken cancellationToken = default)
         {
-            var payload = new { Method = method, Arguments = arguments };
-            return await PostAsync<object, JsonElement>("api/MCP/execute", payload, cancellationToken);
+            string uri = $"mcp/tools/execute?serverName={Uri.EscapeDataString(serverName)}&toolName={Uri.EscapeDataString(toolName)}";
+            return await PostAsync<object, JsonElement>(uri, arguments ?? new { }, cancellationToken);
         }
     }
 }

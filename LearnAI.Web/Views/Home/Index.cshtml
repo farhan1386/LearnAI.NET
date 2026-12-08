@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+
+    var modules = new Dictionary<int, (string Title, string Subtitle, string AccentBg, string AccentText, string BarClass)>
+    {
+        { 1, ("Chat", "Completions, streaming & history", "bg-primary-subtle text-primary border-primary-subtle", "text-primary", "bg-primary") },
+        { 2, ("Gateway", "Multi-provider routing & rate limits", "bg-secondary-subtle text-secondary border-secondary-subtle", "text-secondary", "bg-secondary") },
+        { 3, ("RAG", "Embeddings, chunking & vector search", "bg-success-subtle text-success border-success-subtle", "text-success", "bg-success") },
+        { 4, ("Tools", "Function calling & JSON schemas", "bg-info-subtle text-info-emphasis border-info-subtle", "text-info-emphasis", "bg-info") },
+        { 5, ("Kernel", "Semantic Kernel & native plugins", "bg-warning-subtle text-warning-emphasis border-warning-subtle", "text-warning-emphasis", "bg-warning") },
+        { 6, ("Agents", "Autonomous planning & multi-agent teams", "bg-danger-subtle text-danger border-danger-subtle", "text-danger", "bg-danger") },
+        { 7, ("MCP", "Model Context Protocol servers", "bg-dark-subtle text-dark border-dark-subtle", "text-dark", "bg-dark") },
+        { 8, ("Azure", "Cloud deployment & production hosting", "bg-primary-subtle text-primary border-primary-subtle", "text-primary", "bg-primary") }
+    };
+}
+
+<div class="container-xl py-4">
+    <div class="text-center modern-page-header">
+        <span class="modern-eyebrow">Interactive Engineering Hub</span>
+        <h1 class="modern-title">Learn AI Curriculum</h1>
+        <p class="modern-subtitle">Master production-ready AI development week by week.</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="modern-card p-4 text-center">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-uppercase tracking-wider text-secondary">Overall Course Completion</span>
+                    <span class="small text-muted">8 Weeks</span>
+                </div>
+                <div class="progress rounded-pill mb-2" style="height: 12px; background-color: var(--bg-subtle);">
+                    <div id="totalCourseProgressBar" class="progress-bar bg-success rounded-pill fw-bold" role="progressbar" style="width: 0%; font-size: 0.7rem;">0%</div>
+                </div>
+                <p class="text-muted small mb-0">Tracked dynamically across all 8 specialized modules.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var kvp in modules)
+        {
+            int weekId = kvp.Key;
+            var mod = kvp.Value;
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="@Url.Action("LoadWeek", "Course", new { id = weekId })" class="text-decoration-none text-dark d-block h-100">
+                    <div class="modern-card modern-card-hover h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill border px-3 py-1 fw-semibold @mod.AccentBg">Week @weekId</span>
+                                <span id="badge-status-W@(weekId)" class="badge rounded-pill bg-success-subtle text-success border border-success-subtle d-none">Done</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-1">@mod.Title</h3>
+                            <p class="small text-muted mb-0">@mod.Subtitle</p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <div class="progress rounded-pill mb-2" style="height: 6px; background-color: var(--bg-subtle);">
+                                <div id="tileProgressBar-W@(weekId)" class="progress-bar @mod.BarClass rounded-pill" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-muted fw-medium" id="progress-text-W@(weekId)">0% ready</span>
+                                <span class="@mod.AccentText fw-semibold small">Explore &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.trueWeekItemTotals = @Html.Raw(ViewBag.TotalCounts ?? "{}");
+    </script>
+}

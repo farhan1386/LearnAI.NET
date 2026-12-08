@@ -1,0 +1,179 @@
+﻿@model LearnAI.Web.Models.WeekData
+@{
+    ViewData["Title"] = Model.Title;
+    int weekNum = ViewBag.WeekNumber is int w ? w : 1;
+
+    var project = weekNum switch
+    {
+        1 => (Title: "Capstone Project: AI Chat Workspace", Description: "Test your streaming chat completions, system prompts, and session memory live.", Ctrl: "Chat", Act: "Index", ButtonText: "Open AI Chat", IconClass: "fa-solid fa-comments"),
+        2 => (Title: "Capstone Project: Multi-Model AI Gateway", Description: "Benchmark latency and route prompts across local and cloud LLM providers.", Ctrl: "Gateway", Act: "Index", ButtonText: "Open AI Gateway", IconClass: "fa-solid fa-network-wired"),
+        3 => (Title: "Capstone Project: Knowledge Base RAG", Description: "Upload a PDF, generate vector embeddings, and run semantic Q&A searches.", Ctrl: "Rag", Act: "Index", ButtonText: "Open RAG Assistant", IconClass: "fa-solid fa-file-pdf"),
+        4 => (Title: "Capstone Project: Function Calling & Tools", Description: "Invoke native C# methods and inspect JSON schema reflection pipelines.", Ctrl: "Tools", Act: "Index", ButtonText: "Open AI Tools", IconClass: "fa-solid fa-wrench"),
+        5 => (Title: "Capstone Project: Semantic Kernel Plugins", Description: "Orchestrate kernel plugins, multi-step planners, and semantic vector memory.", Ctrl: "Kernel", Act: "Index", ButtonText: "Open Semantic Kernel", IconClass: "fa-solid fa-microchip"),
+        6 => (Title: "Capstone Project: Autonomous AI Agents", Description: "Decompose complex goals into multi-step plans and inspect reasoning traces.", Ctrl: "Agents", Act: "Index", ButtonText: "Open AI Agents", IconClass: "fa-solid fa-robot"),
+        7 => (Title: "Capstone Project: MCP Tool Server Runner", Description: "Dispatch structured JSON-RPC payloads to your Model Context Protocol server.", Ctrl: "MCP", Act: "Index", ButtonText: "Open MCP Panel", IconClass: "fa-solid fa-plug"),
+        8 => (Title: "Capstone Project: Full-Stack Curriculum Hub", Description: "Review your completed end-to-end LearnAI modules and deployment readiness.", Ctrl: "Home", Act: "Index", ButtonText: "Go to Home Hub", IconClass: "fa-solid fa-cloud"),
+        _ => (Title: "Module Project", Description: "Apply what you learned in this module.", Ctrl: "Chat", Act: "Index", ButtonText: "Open Workspace", IconClass: "fa-solid fa-rocket")
+    };
+
+    string projectStorageKey = $"W{weekNum}-CapstoneProject";
+}
+
+<div class="container-xl py-4">
+    <div class="modern-page-header">
+        <a href="@Url.Action("Index", "Course")" class="btn btn-sm btn-light border rounded-pill px-3 py-1 mb-3 d-inline-flex align-items-center gap-2 text-secondary fw-medium">
+            <i class="fa-solid fa-arrow-left small"></i>
+            Back to Curriculum
+        </a>
+
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <span class="modern-eyebrow">Module @weekNum.ToString("D2")</span>
+                <h1 class="modern-title mb-0">@Model.Title Checklist</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <div class="accordion accordion-flush" id="checklistAccordion-W@weekNum" data-week-key="week@weekNum">
+                @{
+                    int dayCounter = 0;
+                }
+                @foreach (var day in Model.Days ?? Enumerable.Empty<LearnAI.Web.Models.DayData>())
+                {
+                    dayCounter++;
+                    string collapseId = $"collapse-W{weekNum}-day{dayCounter}";
+                    string showClass = dayCounter == 1 ? "show" : "";
+                    string buttonClass = dayCounter == 1 ? "" : "collapsed";
+
+                    <div class="modern-card mb-3 overflow-hidden day-accordion-group">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button bg-white text-dark fw-bold px-4 py-3 shadow-none @buttonClass" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                                <div class="d-flex align-items-center justify-content-between w-100 me-3 gap-2">
+                                    <div class="d-flex align-items-center gap-3 min-w-0">
+                                        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 fw-semibold flex-shrink-0">@day.DayNum</span>
+                                        <span class="text-dark fw-bold text-truncate design-title-sync">@day.DayTitle</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0" style="min-width: 130px;">
+                                        <div class="progress flex-grow-1 rounded-pill" style="height: 6px; background-color: var(--bg-subtle);">
+                                            <div class="progress-bar bg-success day-mini-progress rounded-pill" role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <span class="fw-bold text-secondary day-progress-text small" style="width: 36px; text-align: right;">0%</span>
+                                    </div>
+                                </div>
+                            </button>
+                        </h3>
+
+                        <div id="@collapseId" class="accordion-collapse collapse @showClass" data-bs-parent="#checklistAccordion-W@weekNum">
+                            <div class="accordion-body border-top bg-white px-4 py-4">
+                                @foreach (var sec in day.Sections ?? Enumerable.Empty<LearnAI.Web.Models.SectionData>())
+                                {
+                                    string headingClass = $"{sec.TextColor} fw-bold small text-uppercase tracking-wider d-flex align-items-center gap-2 mb-3";
+                                    <div class="mb-4 last-mb-0">
+                                        <div class="@headingClass">
+                                            <span>@sec.Icon</span>
+                                            <span>@sec.Title</span>
+                                        </div>
+
+                                        <div class="d-flex flex-column gap-2">
+                                            @foreach (var item in sec.Items ?? Enumerable.Empty<LearnAI.Web.Models.ItemData>())
+                                            {
+                                                string uniqueStorageKey = $"W{weekNum}-{day.DayNum}-{sec.Title}-{item.Label}"
+                                                    .Replace(" ", "").Replace("?", "").Replace("!", "").Replace(".", "").Replace(":", "").Replace("→", "");
+                                                string checkedAttr = item.IsCompleted ? "checked" : "";
+
+                                                <div class="form-check custom-checklist-row d-flex align-items-start p-3 rounded-3 border bg-light bg-opacity-50 m-0">
+                                                    @if (!string.IsNullOrEmpty(item.Answer))
+                                                    {
+                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey" data-item-uid="@item.Uid" @checkedAttr disabled>
+                                                        <a href="#" class="text-dark text-decoration-none fw-medium flex-grow-1 curriculum-popup-link d-flex align-items-center justify-content-between gap-2" data-title="@item.Label" data-answer="@item.Answer">
+                                                            <span>@item.Label</span>
+                                                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 flex-shrink-0">Read Answer</span>
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey" data-item-uid="@item.Uid" @checkedAttr>
+                                                        <label class="form-check-label text-dark fw-medium flex-grow-1" style="cursor: pointer;" for="@uniqueStorageKey">
+                                                            @item.Label
+                                                        </label>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modern-card mt-4 p-4 border-primary border-opacity-25" style="background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="brand-logo flex-shrink-0" style="width: 44px; height: 44px; border-radius: 12px; font-size: 1.05rem;">
+                            <i class="@project.IconClass"></i>
+                        </div>
+                        <div>
+                            <span class="modern-eyebrow mb-1">Hands-On Lab • Week @weekNum</span>
+                            <h4 class="h6 fw-bold text-dark mb-1">@project.Title</h4>
+                            <p class="small text-secondary mb-2">@project.Description</p>
+                            <div class="form-check custom-checklist-row d-inline-flex align-items-center gap-2 m-0 p-0 border-0 bg-transparent">
+                                <input class="form-check-input chk-box capstone-chk-box m-0" type="checkbox" id="@projectStorageKey" data-storage-key="@projectStorageKey">
+                                <label class="form-check-label small fw-semibold text-primary" style="cursor: pointer;" for="@projectStorageKey">
+                                    Mark Project Completed
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <a asp-controller="@project.Ctrl" asp-action="@project.Act" class="btn btn-modern-primary flex-shrink-0 d-inline-flex align-items-center gap-2">
+                        <span>@project.ButtonText</span>
+                        <i class="fa-solid fa-arrow-right small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="modern-card sticky-top p-4" style="top: 84px;">
+                <h3 class="small fw-bold text-uppercase tracking-wider text-secondary mb-3">Module Progress</h3>
+
+                <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <span id="moduleProgressPercentText" class="display-5 fw-bold text-dark">0%</span>
+                    <span class="text-muted fw-medium small">completed</span>
+                </div>
+
+                <div class="progress rounded-pill mb-4" style="height: 10px; background-color: var(--bg-subtle);">
+                    <div id="moduleProgressBar" class="progress-bar bg-success rounded-pill" role="progressbar" style="width: 0%"></div>
+                </div>
+
+                <div class="d-flex align-items-start gap-2 text-muted mb-4 p-3 rounded-3 bg-light border">
+                    <i class="fa-solid fa-circle-info text-primary mt-1 flex-shrink-0"></i>
+                    <p class="small m-0 lh-base">Your progress is synced continuously with SQL Server &amp; local browser storage.</p>
+                </div>
+
+                <button class="btn btn-outline-danger fw-semibold w-100 py-2 rounded-3" type="button" onclick="resetChecklist()">
+                    Reset Progress Records
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="curriculumModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow-lg rounded-4 border-0">
+            <div class="modal-header border-bottom px-4 py-3">
+                <h5 class="modal-title fw-bold text-dark" id="modalQuestionTitle">Question Title</h5>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 fs-6 lh-base text-dark" id="modalAnswerBody">
+                Answer content goes here.
+            </div>
+            <div class="modal-footer border-top px-4 py-3">
+                <button type="button" class="btn btn-modern-primary px-4 rounded-3 fw-semibold small" data-bs-dismiss="modal">Mark as Read</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -42,36 +42,46 @@ Build a complete AI platform that teaches and demonstrates:
 
 ---
 
+# 📸 Application Screenshots
+
+| AI Chat Workspace (Local Ollama) | Interactive Engineering Hub |
+| :---: | :---: |
+| <img src="./LearnAI.Web/wwwroot/images/01-chat-interface.png" alt="AI Chat Workspace" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/02-home-hub.png" alt="Interactive Engineering Hub" width="420" /> |
+
+| 8-Week Curriculum Breakdown | Module Progress & Daily Checklist |
+| :---: | :---: |
+| <img src="./LearnAI.Web/wwwroot/images/03-curriculum-roadmap.png" alt="8-Week Curriculum Breakdown" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/04-week1-checklist.png" alt="Module Progress Checklist" width="220" /> |
+
+---
+
+# 🏗️ Solution Architecture
+
+<table>
+<tr>
+<td width="55%">
+
 # 🏗️ Solution Architecture
 
 ```text
 LearnAI.NET
-
-├── Learning Modules
-│
-│   ├── LearnAI.Chat
-│   ├── LearnAI.Gateway
-│   ├── LearnAI.RAG
-│   ├── LearnAI.Tools
-│   ├── LearnAI.Kernel
-│   ├── LearnAI.Agents
-│   ├── LearnAI.MCP
-│   └── LearnAI.Azure
-│
-├── Presentation Layer
-│
-│   ├── LearnAI.Web
-│   ├── LearnAI.API
-│   └── LearnAI.React
-│
-├── Shared Infrastructure
-│
-│   └── LearnAI.WebClients
-│
-└── Testing
-    │
-    └── LearnAI.AITests
+├── LearnAI.Agents
+├── LearnAI.AITests
+├── LearnAI.API
+├── LearnAI.Azure
+├── LearnAI.Chat
+├── LearnAI.Gateway
+├── LearnAI.Kernel
+├── LearnAI.MCP
+├── LearnAI.RAG
+├── LearnAI.React
+├── LearnAI.Tools
+├── LearnAI.Web
+└── LearnAI.WebClients
 ```
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -237,7 +247,6 @@ Enable AI models to perform actions.
 ✅ Logging
 
 ✅ Sandboxing
-
 ---
 
 # ✅ Week 5 – LearnAI.Kernel
@@ -480,7 +489,7 @@ Evaluate and measure AI system quality.
 ## Clone Repository
 
 ```bash
-git clone https://github.com/farhan1386/LearnAI-MVC.git
+git clone https://github.com
 ```
 
 ## Navigate
@@ -500,6 +509,10 @@ dotnet restore
 ```bash
 dotnet build
 ```
+
+## Configure the internal API key
+
+The API requires an internal key on every `/api` request. Configure the same randomly generated secret (at least 32 bytes) as `InternalApi:Key` in both the API and Web process environments; do not commit it to appsettings files. For local development, set the `InternalApi__Key` environment variable before launching either application. The Web application adds it to server-to-server `DynamicClient` requests, so it is not exposed to browsers.
 
 ## Run API
 
