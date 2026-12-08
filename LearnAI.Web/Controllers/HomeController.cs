@@ -2,23 +2,29 @@ using LearnAI.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Text.Json;
-using System.IO;
-using System.Collections.Generic;
 
 namespace LearnAI.Web.Controllers
 {
     public class HomeController : Controller
     {
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-        public HomeController(IWebHostEnvironment env)
+        private static readonly JsonSerializerOptions _jsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        public HomeController(IWebHostEnvironment env, IConfiguration config)
         {
             _env = env;
+            _config = config;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            var filePath = Path.Combine(_env.WebRootPath, "data", "curriculum-data.json");
+            var relativePath = _config["AppSettings:CurriculumFilePath"] ?? "data/curriculum-data.json";
+            var filePath = Path.Combine(_env.WebRootPath, relativePath);
             var totalCounts = new Dictionary<int, int>();
 
             for (int i = 1; i <= 8; i++)
@@ -28,19 +34,18 @@ namespace LearnAI.Web.Controllers
 
             if (System.IO.File.Exists(filePath))
             {
-                var jsonString = System.IO.File.ReadAllText(filePath);
-                var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-                var rootData = JsonSerializer.Deserialize<Dictionary<string, WeekData>>(jsonString, options);
+                var jsonString = await System.IO.File.ReadAllTextAsync(filePath, cancellationToken);
+                var rootData = JsonSerializer.Deserialize<Dictionary<string, WeekData>>(jsonString, _jsonOptions);
 
                 if (rootData != null)
                 {
                     for (int i = 1; i <= 8; i++)
                     {
                         string key = $"week{i}";
-                        if (rootData.ContainsKey(key) && rootData[key]?.Days != null)
+                        if (rootData.TryGetValue(key, out var weekData) && weekData?.Days != null)
                         {
                             int itemCount = 0;
-                            foreach (var day in rootData[key].Days)
+                            foreach (var day in weekData.Days)
                             {
                                 if (day.Sections == null) continue;
                                 foreach (var sec in day.Sections)

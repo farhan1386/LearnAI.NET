@@ -9,6 +9,11 @@ namespace LearnAI.Web.Controllers
     {
         private readonly DynamicClient _dynamicClient;
 
+        private static readonly JsonSerializerOptions _jsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
         public GatewayController(DynamicClient dynamicClient)
         {
             _dynamicClient = dynamicClient;
@@ -20,7 +25,7 @@ namespace LearnAI.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Compare(string prompt, string? modelName = null)
+        public async Task<IActionResult> Compare(string prompt, string? modelName = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(prompt))
             {
@@ -36,9 +41,10 @@ namespace LearnAI.Web.Controllers
                     url += $"&modelName={Uri.EscapeDataString(modelName)}";
                 }
 
-                var report = await _dynamicClient.SendGetAsync<object>(url);
+                string rawJson = await _dynamicClient.SendGetReturnStringAsync(url, cancellationToken);
+                using var doc = JsonDocument.Parse(rawJson);
 
-                return Json(new { success = true, metrics = report });
+                return Json(new { success = true, metrics = doc.RootElement.Clone() });
             }
             catch (HttpRequestException ex)
             {
@@ -51,7 +57,7 @@ namespace LearnAI.Web.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Execute([FromBody] GatewayRequest request)
+        public async Task<IActionResult> Execute([FromBody] GatewayRequest request, CancellationToken cancellationToken = default)
         {
             if (request == null || string.IsNullOrWhiteSpace(request.Prompt))
             {
@@ -60,14 +66,8 @@ namespace LearnAI.Web.Controllers
 
             try
             {
-                string rawJson = await _dynamicClient.SendPostReturnStringAsync("gateway/switch", request);
-
-                var options = new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                };
-
-                var parsedResult = JsonSerializer.Deserialize<GatewayResponseDto>(rawJson, options);
+                string rawJson = await _dynamicClient.SendPostReturnStringAsync("gateway/switch", request, cancellationToken);
+                var parsedResult = JsonSerializer.Deserialize<GatewayResponseDto>(rawJson, _jsonOptions);
 
                 return Json(new { success = true, data = parsedResult?.Response ?? string.Empty });
             }

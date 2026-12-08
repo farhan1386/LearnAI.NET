@@ -29,4 +29,11 @@
     <ProjectReference Include="..\LearnAI.Tools\LearnAI.Tools.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\LearnAI.Kernel\Prompts\**\*"
+             Link="Prompts\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

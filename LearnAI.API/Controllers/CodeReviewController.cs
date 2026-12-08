@@ -15,8 +15,13 @@ namespace LearnAI.API.Controllers
         }
 
         [HttpPost("analyze")]
-        public async Task<IActionResult> AnalyzeCode([FromBody] CodeReviewRequest request)
+        public async Task<IActionResult> AnalyzeCode([FromBody] CodeReviewRequest? request, CancellationToken cancellationToken = default)
         {
+            if (request == null || string.IsNullOrWhiteSpace(request.CodeSnippet))
+            {
+                return BadRequest(new { Error = "CodeSnippet is required." });
+            }
+
             try
             {
                 string executionPath = AppContext.BaseDirectory;
@@ -24,7 +29,7 @@ namespace LearnAI.API.Controllers
 
                 if (!Directory.Exists(Path.Combine(promptsDirectory, "CodeReview")))
                 {
-                    return BadRequest("Prompt directory configuration 'Prompts/CodeReview' could not be found in output binary path.");
+                    return BadRequest(new { Error = "Prompt directory configuration 'Prompts/CodeReview' could not be found in output binary path." });
                 }
 
                 var codeReviewPlugin = _kernel.CreatePluginFromPromptDirectory(promptsDirectory, "CodeReview");
@@ -32,16 +37,16 @@ namespace LearnAI.API.Controllers
                 var arguments = new KernelArguments
                 {
                     { "input", request.CodeSnippet },
-                    { "language", request.Language }
+                    { "language", string.IsNullOrWhiteSpace(request.Language) ? "C#" : request.Language }
                 };
 
-                var result = await _kernel.InvokeAsync(codeReviewPlugin["Analyze"], arguments);
+                var result = await _kernel.InvokeAsync(codeReviewPlugin["Analyze"], arguments, cancellationToken);
 
                 return Ok(new { assessment = result.ToString() });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Internal kernel execution error: {ex.Message}");
+                return StatusCode(500, new { Error = $"Internal kernel execution error: {ex.Message}" });
             }
         }
     }

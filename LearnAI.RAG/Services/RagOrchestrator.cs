@@ -20,9 +20,11 @@ namespace LearnAI.RAG.Services
             _chatClient = chatClient;
         }
 
-        public async Task IngestDocumentAsync(string content, string documentName, CancellationToken cancellationToken = default)
+        public async Task IngestDocumentAsync(string content, string documentName, string userId, CancellationToken cancellationToken = default)
         {
-            var chunks = _chunker.SplitIntoChunks(content);
+            ArgumentException.ThrowIfNullOrWhiteSpace(userId);
+            cancellationToken.ThrowIfCancellationRequested();
+            var chunks = _chunker.SplitIntoChunks(content, cancellationToken: cancellationToken);
 
             foreach (var chunk in chunks)
             {
@@ -33,6 +35,7 @@ namespace LearnAI.RAG.Services
                     Content = chunk.Content,
                     Embedding = vector,
                     SourceDocumentName = documentName,
+                    UserId = userId,
                     ChunkIndex = chunk.ChunkIndex
                 };
 
@@ -40,10 +43,11 @@ namespace LearnAI.RAG.Services
             }
         }
 
-        public async Task<string> QueryAsync(string userPrompt, CancellationToken cancellationToken = default)
+        public async Task<string> QueryAsync(string userPrompt, string userId, CancellationToken cancellationToken = default)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(userId);
             var queryVector = await _embeddingService.GenerateEmbeddingAsync(userPrompt, cancellationToken);
-            var matches = await _vectorDb.SearchSimilarAsync(queryVector, limit: 3, cancellationToken);
+            var matches = await _vectorDb.SearchSimilarAsync(userId, queryVector, limit: 3, cancellationToken);
 
             var contextBuilder = new StringBuilder();
             foreach (var match in matches)

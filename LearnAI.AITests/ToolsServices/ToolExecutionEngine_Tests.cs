@@ -84,12 +84,10 @@ namespace LearnAI.AITests.ToolsServices
 
             engine.ApplySelectionPolicy(options, ToolSelectionMode.Required, "TestTool");
 
-            Assert.NotNull(options.ToolChoice);
-            var choiceType = options.ToolChoice.GetType();
-            var typeProp = choiceType.GetProperty("type");
-
-            Assert.NotNull(typeProp);
-            Assert.Equal("function", typeProp.GetValue(options.ToolChoice));
+            var choice = Assert.IsType<Dictionary<string, object>>(options.ToolChoice);
+            Assert.Equal("function", choice["type"]);
+            var function = Assert.IsType<Dictionary<string, string>>(choice["function"]);
+            Assert.Equal("TestTool", function["name"]);
         }
 
         [Fact]

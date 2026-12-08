@@ -1,6 +1,7 @@
 using LearnAI.WebClients;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,11 @@ builder.Services.AddAuthorization(options =>
 
 var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
     ?? throw new InvalidOperationException("ApiSettings:BaseUrl is missing in appsettings.json.");
+var internalApiKey = builder.Configuration["InternalApi:Key"];
+if (string.IsNullOrWhiteSpace(internalApiKey) || Encoding.UTF8.GetByteCount(internalApiKey) < 32)
+{
+    throw new InvalidOperationException("InternalApi:Key must be configured with a value of at least 32 bytes.");
+}
 
 if (!apiBaseUrl.EndsWith('/'))
 {
@@ -33,6 +39,7 @@ builder.Services.AddHttpClient<DynamicClient>(client =>
 {
     client.BaseAddress = new Uri(apiBaseUrl);
     client.Timeout = TimeSpan.FromMinutes(5);
+    client.DefaultRequestHeaders.Add("X-Internal-Api-Key", internalApiKey);
 });
 
 var app = builder.Build();

@@ -67,8 +67,16 @@ namespace LearnAI.API.Controllers
         }
 
         [HttpPost("memory")]
-        public async Task<IActionResult> SaveMemory([FromBody] KernelMemorySaveRequest? request)
+        public async Task<IActionResult> SaveMemory(
+            [FromBody] KernelMemorySaveRequest? request,
+            [FromQuery] string? ownerId,
+            CancellationToken cancellationToken)
         {
+            if (!TryNormalizeOwnerId(ownerId, out var validatedOwnerId))
+            {
+                return Unauthorized(new { Error = "A valid authenticated user identity is required." });
+            }
+
             if (request == null || string.IsNullOrWhiteSpace(request.Content))
             {
                 return BadRequest(new { Error = "Memory content is required." });
@@ -76,8 +84,12 @@ namespace LearnAI.API.Controllers
 
             try
             {
-                await _memoryService.SaveMemoryAsync(request.Content, request.Description ?? string.Empty);
+                await _memoryService.SaveMemoryAsync(request.Content, request.Description ?? string.Empty, validatedOwnerId, cancellationToken);
                 return Ok(new { Message = "Memory saved to semantic vector store." });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -86,22 +98,109 @@ namespace LearnAI.API.Controllers
         }
 
         [HttpGet("memory/search")]
-        public async Task<IActionResult> SearchMemory([FromQuery] string query, [FromQuery] int maxResults = 3)
+        public async Task<IActionResult> SearchMemory(
+            [FromQuery] string query,
+            [FromQuery] string? ownerId,
+            [FromQuery] int maxResults = 3,
+            CancellationToken cancellationToken = default)
         {
-            if (string.IsNullOrWhiteSpace(query))
+            if (!TryNormalizeOwnerId(ownerId, out var validatedOwnerId))
             {
-                return BadRequest(new { Error = "Query parameter is required." });
+                return Unauthorized(new { Error = "A valid authenticated user identity is required." });
+            }
+
+            if (string.IsNullOrWhiteSpace(query) || maxResults <= 0)
+            {
+                return BadRequest(new { Error = "A query and positive maxResults value are required." });
             }
 
             try
             {
-                var records = await _memoryService.SearchMemoryAsync(query, maxResults);
-                return Ok(records);
+                var records = await _memoryService.SearchMemoryAsync(query, validatedOwnerId, maxResults, cancellationToken);
+                return Ok(records.Select(record => new { record.Id, record.Content, record.Description }));
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
                 return StatusCode(500, new { Error = $"Semantic memory search failed: {ex.Message}" });
             }
+        }
+
+        [HttpPost("memory/update")]
+        public async Task<IActionResult> UpdateMemory(
+            [FromBody] KernelMemoryUpdateRequest? request,
+            [FromQuery] string? ownerId,
+            CancellationToken cancellationToken)
+        {
+            if (!TryNormalizeOwnerId(ownerId, out var validatedOwnerId))
+            {
+                return Unauthorized(new { Error = "A valid authenticated user identity is required." });
+            }
+
+            if (request == null || string.IsNullOrWhiteSpace(request.Id) || string.IsNullOrWhiteSpace(request.Content))
+            {
+                return BadRequest(new { Error = "Memory ID and content are required." });
+            }
+
+            try
+            {
+                bool updated = await _memoryService.UpdateMemoryAsync(request.Id, request.Content, request.Description ?? string.Empty, validatedOwnerId, cancellationToken);
+                return updated ? Ok(new { Message = "Memory updated." }) : NotFound(new { Error = "Memory not found." });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Error = $"Failed to update memory: {ex.Message}" });
+            }
+        }
+
+        [HttpPost("memory/delete")]
+        public async Task<IActionResult> DeleteMemory(
+            [FromBody] KernelMemoryDeleteRequest? request,
+            [FromQuery] string? ownerId,
+            CancellationToken cancellationToken)
+        {
+            if (!TryNormalizeOwnerId(ownerId, out var validatedOwnerId))
+            {
+                return Unauthorized(new { Error = "A valid authenticated user identity is required." });
+            }
+
+            if (request == null || string.IsNullOrWhiteSpace(request.Id))
+            {
+                return BadRequest(new { Error = "Memory ID is required." });
+            }
+
+            try
+            {
+                bool deleted = await _memoryService.DeleteMemoryAsync(request.Id, validatedOwnerId, cancellationToken);
+                return deleted ? Ok(new { Message = "Memory deleted." }) : NotFound(new { Error = "Memory not found." });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Error = $"Failed to delete memory: {ex.Message}" });
+            }
+        }
+
+        private static bool TryNormalizeOwnerId(string? ownerId, out string validatedOwnerId)
+        {
+            if (Guid.TryParse(ownerId, out var parsedOwnerId) && parsedOwnerId != Guid.Empty)
+            {
+                validatedOwnerId = parsedOwnerId.ToString("D");
+                return true;
+            }
+
+            validatedOwnerId = string.Empty;
+            return false;
         }
 
         [HttpGet("plugins")]
@@ -137,5 +236,17 @@ namespace LearnAI.API.Controllers
     {
         public string? Content { get; set; }
         public string? Description { get; set; }
+    }
+
+    public class KernelMemoryUpdateRequest
+    {
+        public string? Id { get; set; }
+        public string? Content { get; set; }
+        public string? Description { get; set; }
+    }
+
+    public class KernelMemoryDeleteRequest
+    {
+        public string? Id { get; set; }
     }
 }

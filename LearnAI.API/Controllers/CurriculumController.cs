@@ -76,6 +76,16 @@ namespace LearnAI.API.Controllers
 
             string userKey = string.IsNullOrWhiteSpace(request.UserId) ? "default-user" : request.UserId;
 
+            if (!request.IsCompleted)
+            {
+                await _dbContext.UserItemProgress
+                    .IgnoreQueryFilters()
+                    .Where(p => p.UserKey == userKey && p.ItemUid == request.ItemUid)
+                    .ExecuteDeleteAsync();
+
+                return Ok(new { success = true, deleted = true });
+            }
+
             var existing = await _dbContext.UserItemProgress
                 .IgnoreQueryFilters()
                 .FirstOrDefaultAsync(p => p.UserKey == userKey && p.ItemUid == request.ItemUid);
@@ -88,8 +98,8 @@ namespace LearnAI.API.Controllers
                     UserKey = userKey,
                     UserUid = request.UserUid,
                     ItemUid = request.ItemUid,
-                    IsCompleted = request.IsCompleted,
-                    CompletedAt = request.IsCompleted ? DateTime.UtcNow : null,
+                    IsCompleted = true,
+                    CompletedAt = DateTime.UtcNow,
                     IsActive = true
                 });
             }
@@ -98,8 +108,8 @@ namespace LearnAI.API.Controllers
                 existing.IsActive = true;
                 existing.DeleteDate = null;
                 existing.UserUid ??= request.UserUid;
-                existing.IsCompleted = request.IsCompleted;
-                existing.CompletedAt = request.IsCompleted ? DateTime.UtcNow : null;
+                existing.IsCompleted = true;
+                existing.CompletedAt = DateTime.UtcNow;
                 _dbContext.UserItemProgress.Update(existing);
             }
 
@@ -162,7 +172,8 @@ namespace LearnAI.API.Controllers
             string userKey = string.IsNullOrWhiteSpace(request?.UserId) ? "default-user" : request.UserId;
 
             IQueryable<UserItemProgress> query = _dbContext.UserItemProgress
-                .Where(p => p.UserKey == userKey && p.IsCompleted);
+                .IgnoreQueryFilters()
+                .Where(p => p.UserKey == userKey);
 
             if (!string.IsNullOrWhiteSpace(request?.WeekKey))
             {
@@ -179,15 +190,8 @@ namespace LearnAI.API.Controllers
                 }
             }
 
-            var records = await query.ToListAsync();
-            foreach (var record in records)
-            {
-                record.IsCompleted = false;
-                record.CompletedAt = null;
-            }
-
-            await _dbContext.SaveChangesAsync();
-            return Ok(new { success = true });
+            int deletedCount = await query.ExecuteDeleteAsync();
+            return Ok(new { success = true, deletedCount });
         }
     }
 

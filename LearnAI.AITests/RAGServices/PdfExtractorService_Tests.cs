@@ -22,7 +22,7 @@ namespace LearnAI.AITests.RAGServices
         public void ExtractTextFromStream_NullStream_ThrowsArgumentNullException()
         {
             // Act   // Assert
-            Assert.Throws<ArgumentNullException>(() => _extractorService.ExtractTextFromStream(null!));
+            Assert.Throws<ArgumentNullException>(() => _extractorService.ExtractTextFromStream(null!, maxPages: 1, maxCharacters: 100));
         }
 
         [Fact]
@@ -45,10 +45,61 @@ namespace LearnAI.AITests.RAGServices
             pdfStream.Position = 0;
 
             // Act
-            var result = _extractorService.ExtractTextFromStream(pdfStream);
+            var result = _extractorService.ExtractTextFromStream(pdfStream, maxPages: 1, maxCharacters: 1000);
 
             // Assert
             Assert.Contains(expectedText, result);
+        }
+
+        [Fact]
+        public void ExtractTextFromStream_ExcessPages_ThrowsLimitException()
+        {
+            using var pdfStream = CreatePdf("Page one", "Page two");
+
+            Assert.Throws<PdfExtractionLimitExceededException>(() =>
+                _extractorService.ExtractTextFromStream(pdfStream, maxPages: 1, maxCharacters: 1000));
+        }
+
+        [Fact]
+        public void ExtractTextFromStream_ExcessText_ThrowsLimitException()
+        {
+            using var pdfStream = CreatePdf("This page has more text than the configured maximum.");
+
+            Assert.Throws<PdfExtractionLimitExceededException>(() =>
+                _extractorService.ExtractTextFromStream(pdfStream, maxPages: 1, maxCharacters: 5));
+        }
+
+        [Fact]
+        public void ExtractTextFromStream_InvalidPdf_ThrowsInvalidDataException()
+        {
+            using var invalidPdf = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("not a pdf"));
+
+            Assert.Throws<InvalidDataException>(() =>
+                _extractorService.ExtractTextFromStream(invalidPdf, maxPages: 1, maxCharacters: 100));
+        }
+
+        [Fact]
+        public void ExtractTextFromStream_PreCancelled_ThrowsOperationCanceledException()
+        {
+            using var pdfStream = CreatePdf("Cancellation check");
+            using var cancellationSource = new System.Threading.CancellationTokenSource();
+            cancellationSource.Cancel();
+
+            Assert.Throws<OperationCanceledException>(() =>
+                _extractorService.ExtractTextFromStream(pdfStream, maxPages: 1, maxCharacters: 1000, cancellationSource.Token));
+        }
+
+        private static MemoryStream CreatePdf(params string[] pageTexts)
+        {
+            var builder = new PdfDocumentBuilder();
+            var font = builder.AddStandard14Font(Standard14Font.Helvetica);
+            foreach (var pageText in pageTexts)
+            {
+                var page = builder.AddPage(PageSize.A4);
+                page.AddText(pageText, 12, new PdfPoint(10, 500), font);
+            }
+
+            return new MemoryStream(builder.Build());
         }
     }
 }

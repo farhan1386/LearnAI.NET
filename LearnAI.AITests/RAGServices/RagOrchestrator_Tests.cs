@@ -41,6 +41,7 @@ namespace LearnAI.AITests.RAGServices
             // Arrange
             var content = "This is a single sample test document content.";
             var docName = "test.txt";
+            var userId = "user-a";
             var mockVector = new ReadOnlyMemory<float>(new float[] { 0.1f, 0.2f });
 
             _mockEmbeddingService
@@ -52,11 +53,11 @@ namespace LearnAI.AITests.RAGServices
                 .Returns(Task.CompletedTask);
 
             // Act
-            await _orchestrator.IngestDocumentAsync(content, docName);
+            await _orchestrator.IngestDocumentAsync(content, docName, userId);
 
             // Assert
             _mockEmbeddingService.Verify(s => s.GenerateEmbeddingAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.AtLeastOnce);
-            _mockVectorDb.Verify(db => db.SaveDocumentAsync(It.Is<VectorDocument>(d => d.SourceDocumentName == docName), It.IsAny<CancellationToken>()), Times.AtLeastOnce);
+            _mockVectorDb.Verify(db => db.SaveDocumentAsync(It.Is<VectorDocument>(d => d.SourceDocumentName == docName && d.UserId == userId), It.IsAny<CancellationToken>()), Times.AtLeastOnce);
         }
 
         [Fact]
@@ -64,6 +65,7 @@ namespace LearnAI.AITests.RAGServices
         {
             // Arrange
             var userPrompt = "What is the result?";
+            var userId = "user-a";
             var expectedResponseText = "The final result calculation.";
             var mockVector = new ReadOnlyMemory<float>(new float[] { 0.3f, 0.4f });
 
@@ -85,7 +87,7 @@ namespace LearnAI.AITests.RAGServices
                 .ReturnsAsync(mockVector);
 
             _mockVectorDb
-                .Setup(db => db.SearchSimilarAsync(mockVector, 3, It.IsAny<CancellationToken>()))
+                .Setup(db => db.SearchSimilarAsync(userId, mockVector, 3, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(mockSearchResult);
 
             _mockChatClient
@@ -96,12 +98,12 @@ namespace LearnAI.AITests.RAGServices
                 .ReturnsAsync(chatResponse);
 
             // Act
-            var result = await _orchestrator.QueryAsync(userPrompt);
+            var result = await _orchestrator.QueryAsync(userPrompt, userId);
 
             // Assert
             Assert.Equal(expectedResponseText, result);
             _mockEmbeddingService.Verify(s => s.GenerateEmbeddingAsync(userPrompt, It.IsAny<CancellationToken>()), Times.Once);
-            _mockVectorDb.Verify(db => db.SearchSimilarAsync(mockVector, 3, It.IsAny<CancellationToken>()), Times.Once);
+            _mockVectorDb.Verify(db => db.SearchSimilarAsync(userId, mockVector, 3, It.IsAny<CancellationToken>()), Times.Once);
         }
     }
 }

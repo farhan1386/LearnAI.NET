@@ -510,6 +510,10 @@ dotnet restore
 dotnet build
 ```
 
+## Configure the internal API key
+
+The API requires an internal key on every `/api` request. Configure the same randomly generated secret (at least 32 bytes) as `InternalApi:Key` in both the API and Web process environments; do not commit it to appsettings files. For local development, set the `InternalApi__Key` environment variable before launching either application. The Web application adds it to server-to-server `DynamicClient` requests, so it is not exposed to browsers.
+
 ## Run API
 
 ```bash

@@ -723,7 +723,6 @@
                 const summary = data.summary;
                 const rawWeeks = summary.weeks || summary.Weeks || summary.weekProgress || summary.WeekProgress || summary.modules || summary.Modules || {};
                 const weekPercentages = {};
-                let hasAnyWeekValue = false;
 
                 if (Array.isArray(rawWeeks)) {
                     rawWeeks.forEach((item, idx) => {
@@ -732,7 +731,6 @@
                         const wNum = numMatch ? parseInt(numMatch[1], 10) : (idx + 1);
                         const pct = Math.round(item.percentage ?? item.Percentage ?? item.progress ?? item.Progress ?? 0);
                         weekPercentages[wNum] = pct;
-                        if (pct > 0) hasAnyWeekValue = true;
                     });
                 } else {
                     for (let w = 1; w <= 8; w++) {
@@ -743,19 +741,11 @@
                                 ? Math.round(weekData.percentage ?? weekData.Percentage ?? weekData.progress ?? weekData.Progress ?? 0)
                                 : 0;
                         weekPercentages[w] = pct;
-                        if (pct > 0) hasAnyWeekValue = true;
                     }
                 }
 
                 const sqlOverallPct = Math.round(summary.percentage ?? summary.Percentage ?? summary.overallPercentage ?? summary.OverallPercentage ?? 0);
-
-                if (!hasAnyWeekValue && localFallback.grandCompleted > 0) {
-                    for (let w = 1; w <= 8; w++) {
-                        weekPercentages[w] = localFallback.weekPercentages[w] || 0;
-                    }
-                }
-
-                const finalOverallPct = sqlOverallPct > 0 ? sqlOverallPct : localFallback.overallPct;
+                const finalOverallPct = sqlOverallPct;
                 updateDashboardUI(finalOverallPct, weekPercentages);
                 return;
             }

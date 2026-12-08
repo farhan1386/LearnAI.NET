@@ -4,7 +4,7 @@ namespace LearnAI.RAG.Services
 {
     public class TextChunkerService
     {
-        public List<TextChunk> SplitIntoChunks(string text, int chunkSize = 500, int chunkOverlap = 50)
+        public List<TextChunk> SplitIntoChunks(string text, int chunkSize = 500, int chunkOverlap = 50, CancellationToken cancellationToken = default)
         {
             var chunks = new List<TextChunk>();
             if (string.IsNullOrWhiteSpace(text)) return chunks;
@@ -15,6 +15,7 @@ namespace LearnAI.RAG.Services
 
             while (start < textLength)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 int length = Math.Min(chunkSize, textLength - start);
                 string content = text.Substring(start, length);
 

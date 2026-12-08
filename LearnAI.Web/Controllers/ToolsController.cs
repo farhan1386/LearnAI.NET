@@ -21,7 +21,7 @@ namespace LearnAI.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Execute(ToolsViewModel model)
+        public async Task<IActionResult> Execute(ToolsViewModel model, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid || string.IsNullOrWhiteSpace(model.Prompt))
             {
@@ -38,7 +38,7 @@ namespace LearnAI.Web.Controllers
                     targetToolName = model.TargetToolName
                 };
 
-                var result = await _dynamicClient.SendPostAsync<object, ToolExecutionResult>("api/tools/execute", payload);
+                var result = await _dynamicClient.SendPostAsync<object, ToolExecutionResult>("tools/execute", payload, cancellationToken);
 
                 if (result != null && result.Success)
                 {

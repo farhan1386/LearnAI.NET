@@ -15,13 +15,18 @@ namespace LearnAI.RAG.Services
             return Task.CompletedTask;
         }
 
-        public Task<List<VectorQueryResult>> SearchSimilarAsync(ReadOnlyMemory<float> queryEmbedding, int limit = 5, CancellationToken cancellationToken = default)
+        public Task<List<VectorQueryResult>> SearchSimilarAsync(string userId, ReadOnlyMemory<float> queryEmbedding, int limit = 5, CancellationToken cancellationToken = default)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(userId);
+            cancellationToken.ThrowIfCancellationRequested();
+
             var results = new List<VectorQueryResult>();
             var querySpan = queryEmbedding.Span;
 
             foreach (var doc in _store)
             {
+                if (!string.Equals(doc.UserId, userId, StringComparison.Ordinal)) continue;
+
                 var docSpan = doc.Embedding.Span;
                 if (querySpan.Length != docSpan.Length) continue;
 

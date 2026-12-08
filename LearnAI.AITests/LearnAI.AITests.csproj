@@ -24,6 +24,7 @@
     <ProjectReference Include="..\LearnAI.Gateway\LearnAI.Gateway.csproj" />
     <ProjectReference Include="..\LearnAI.Kernel\LearnAI.Kernel.csproj" />
     <ProjectReference Include="..\LearnAI.MCP\LearnAI.MCP.csproj" />
+    <ProjectReference Include="..\LearnAI.API\LearnAI.API.csproj" />
     <ProjectReference Include="..\LearnAI.RAG\LearnAI.RAG.csproj" />
     <ProjectReference Include="..\LearnAI.Tools\LearnAI.Tools.csproj" />
   </ItemGroup>

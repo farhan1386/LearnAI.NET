@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Learning Modules\LearnAI.Agents\LearnAI.Agents.csproj" />
+    <ProjectReference Include="..\LearnAI.Agents\LearnAI.Agents.csproj" />
   </ItemGroup>
 
 </Project>

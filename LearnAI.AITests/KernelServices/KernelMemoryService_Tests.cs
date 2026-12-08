@@ -29,6 +29,7 @@ namespace LearnAI.AITests.KernelServices
         {
             var content = "Semantic Kernel orchestrates AI workflows.";
             var description = "Core concept definition.";
+            var ownerId = Guid.NewGuid().ToString("D");
             var mockVector = new float[] { 0.5f };
             var expectedEmbedding = new ReadOnlyMemory<float>(mockVector);
 
@@ -43,7 +44,7 @@ namespace LearnAI.AITests.KernelServices
             var collection = _vectorStore.GetCollection<string, MemoryRecord>("semantic_memory");
             await collection.EnsureCollectionExistsAsync();
 
-            await _memoryService.SaveMemoryAsync(content, description);
+            await _memoryService.SaveMemoryAsync(content, description, ownerId);
 
             var searchOptions = new VectorSearchOptions<MemoryRecord>();
             var results = collection.SearchAsync(expectedEmbedding, top: 1, searchOptions);
@@ -57,6 +58,7 @@ namespace LearnAI.AITests.KernelServices
             Assert.Single(items);
             Assert.Equal(content, items[0].Record.Content);
             Assert.Equal(description, items[0].Record.Description);
+            Assert.Equal(ownerId, items[0].Record.OwnerId);
         }
 
         [Fact]
@@ -65,6 +67,7 @@ namespace LearnAI.AITests.KernelServices
             var query = "workflows";
             var content = "Semantic Kernel orchestrates AI workflows.";
             var description = "Core concept definition.";
+            var ownerId = Guid.NewGuid().ToString("D");
             var mockVector = new float[] { 0.5f };
             var expectedEmbedding = new ReadOnlyMemory<float>(mockVector);
 
@@ -83,14 +86,52 @@ namespace LearnAI.AITests.KernelServices
             {
                 Content = content,
                 Description = description,
+                OwnerId = ownerId,
                 Vector = expectedEmbedding
             });
 
-            var searchResults = await _memoryService.SearchMemoryAsync(query, maxResults: 1);
+            var searchResults = await _memoryService.SearchMemoryAsync(query, ownerId, maxResults: 1);
 
             Assert.Single(searchResults);
             Assert.Equal(content, searchResults[0].Content);
             Assert.Equal(description, searchResults[0].Description);
+            Assert.Equal(ownerId, searchResults[0].OwnerId);
+        }
+
+        [Fact]
+        public async Task MemoryOperations_AreRestrictedToTheOwningUser()
+        {
+            var ownerId = Guid.NewGuid().ToString("D");
+            var otherOwnerId = Guid.NewGuid().ToString("D");
+            var embedding = new ReadOnlyMemory<float>(new float[] { 0.5f });
+            _mockEmbeddingService
+                .Setup(s => s.GenerateAsync(
+                    It.IsAny<IEnumerable<string>>(),
+                    It.IsAny<EmbeddingGenerationOptions?>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new GeneratedEmbeddings<Embedding<float>>(
+                    new List<Embedding<float>> { new Embedding<float>(embedding) }));
+
+            var ownedRecord = await _memoryService.SaveMemoryAsync("Private user memory", "private", ownerId);
+            await _memoryService.SaveMemoryAsync("Other user's memory", "private", otherOwnerId);
+
+            var ownerResults = await _memoryService.SearchMemoryAsync("private memory", ownerId);
+            var otherResults = await _memoryService.SearchMemoryAsync("private memory", otherOwnerId);
+
+            Assert.Single(ownerResults);
+            Assert.Equal(ownedRecord.Id, ownerResults[0].Id);
+            Assert.Single(otherResults);
+            Assert.NotEqual(ownedRecord.Id, otherResults[0].Id);
+            Assert.False(await _memoryService.UpdateMemoryAsync(ownedRecord.Id, "stolen", "", otherOwnerId));
+            Assert.False(await _memoryService.DeleteMemoryAsync(ownedRecord.Id, otherOwnerId));
+
+            var unchangedResults = await _memoryService.SearchMemoryAsync("private memory", ownerId);
+            Assert.Equal("Private user memory", Assert.Single(unchangedResults).Content);
+
+            Assert.True(await _memoryService.UpdateMemoryAsync(ownedRecord.Id, "Updated private memory", "updated", ownerId));
+            Assert.Equal("Updated private memory", Assert.Single(await _memoryService.SearchMemoryAsync("updated", ownerId)).Content);
+            Assert.True(await _memoryService.DeleteMemoryAsync(ownedRecord.Id, ownerId));
+            Assert.Empty(await _memoryService.SearchMemoryAsync("updated", ownerId));
         }
     }
 }
