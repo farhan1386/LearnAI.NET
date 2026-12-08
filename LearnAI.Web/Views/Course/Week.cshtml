@@ -36,11 +36,11 @@
 
     <div class="row g-4">
         <div class="col-12 col-lg-8">
-            <div class="accordion accordion-flush" id="checklistAccordion-W@weekNum">
+            <div class="accordion accordion-flush" id="checklistAccordion-W@weekNum" data-week-key="week@weekNum">
                 @{
                     int dayCounter = 0;
                 }
-                @foreach (var day in Model.Days)
+                @foreach (var day in Model.Days ?? Enumerable.Empty<LearnAI.Web.Models.DayData>())
                 {
                     dayCounter++;
                     string collapseId = $"collapse-W{weekNum}-day{dayCounter}";
@@ -67,7 +67,7 @@
 
                         <div id="@collapseId" class="accordion-collapse collapse @showClass" data-bs-parent="#checklistAccordion-W@weekNum">
                             <div class="accordion-body border-top bg-white px-4 py-4">
-                                @foreach (var sec in day.Sections)
+                                @foreach (var sec in day.Sections ?? Enumerable.Empty<LearnAI.Web.Models.SectionData>())
                                 {
                                     string headingClass = $"{sec.TextColor} fw-bold small text-uppercase tracking-wider d-flex align-items-center gap-2 mb-3";
                                     <div class="mb-4 last-mb-0">
@@ -77,15 +77,16 @@
                                         </div>
 
                                         <div class="d-flex flex-column gap-2">
-                                            @foreach (var item in sec.Items)
+                                            @foreach (var item in sec.Items ?? Enumerable.Empty<LearnAI.Web.Models.ItemData>())
                                             {
                                                 string uniqueStorageKey = $"W{weekNum}-{day.DayNum}-{sec.Title}-{item.Label}"
                                                     .Replace(" ", "").Replace("?", "").Replace("!", "").Replace(".", "").Replace(":", "").Replace("→", "");
+                                                string checkedAttr = item.IsCompleted ? "checked" : "";
 
                                                 <div class="form-check custom-checklist-row d-flex align-items-start p-3 rounded-3 border bg-light bg-opacity-50 m-0">
                                                     @if (!string.IsNullOrEmpty(item.Answer))
                                                     {
-                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey" disabled>
+                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey" data-item-uid="@item.Uid" @checkedAttr disabled>
                                                         <a href="#" class="text-dark text-decoration-none fw-medium flex-grow-1 curriculum-popup-link d-flex align-items-center justify-content-between gap-2" data-title="@item.Label" data-answer="@item.Answer">
                                                             <span>@item.Label</span>
                                                             <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 flex-shrink-0">Read Answer</span>
@@ -93,7 +94,7 @@
                                                     }
                                                     else
                                                     {
-                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey">
+                                                        <input class="form-check-input chk-box mt-1 me-3 flex-shrink-0" type="checkbox" id="@uniqueStorageKey" data-storage-key="@uniqueStorageKey" data-item-uid="@item.Uid" @checkedAttr>
                                                         <label class="form-check-label text-dark fw-medium flex-grow-1" style="cursor: pointer;" for="@uniqueStorageKey">
                                                             @item.Label
                                                         </label>
@@ -108,7 +109,7 @@
                     </div>
                 }
             </div>
-            <div class="modern-card mt-4 p-4 border-primary border-opacity-25 day-accordion-group" style="background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);">
+            <div class="modern-card mt-4 p-4 border-primary border-opacity-25" style="background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);">
                 <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                     <div class="d-flex align-items-start gap-3">
                         <div class="brand-logo flex-shrink-0" style="width: 44px; height: 44px; border-radius: 12px; font-size: 1.05rem;">
@@ -119,7 +120,7 @@
                             <h4 class="h6 fw-bold text-dark mb-1">@project.Title</h4>
                             <p class="small text-secondary mb-2">@project.Description</p>
                             <div class="form-check custom-checklist-row d-inline-flex align-items-center gap-2 m-0 p-0 border-0 bg-transparent">
-                                <input class="form-check-input chk-box m-0" type="checkbox" id="@projectStorageKey" data-storage-key="@projectStorageKey">
+                                <input class="form-check-input chk-box capstone-chk-box m-0" type="checkbox" id="@projectStorageKey" data-storage-key="@projectStorageKey">
                                 <label class="form-check-label small fw-semibold text-primary" style="cursor: pointer;" for="@projectStorageKey">
                                     Mark Project Completed
                                 </label>
@@ -149,7 +150,7 @@
 
                 <div class="d-flex align-items-start gap-2 text-muted mb-4 p-3 rounded-3 bg-light border">
                     <i class="fa-solid fa-circle-info text-primary mt-1 flex-shrink-0"></i>
-                    <p class="small m-0 lh-base">Your progress is synced continuously with your local browser storage.</p>
+                    <p class="small m-0 lh-base">Your progress is synced continuously with SQL Server &amp; local browser storage.</p>
                 </div>
 
                 <button class="btn btn-outline-danger fw-semibold w-100 py-2 rounded-3" type="button" onclick="resetChecklist()">

@@ -2,28 +2,33 @@
 {
     public class WeekData
     {
-        public string Title { get; set; } = string.Empty;
-        public List<DayData> Days { get; set; } = new();
+        public Guid Uid { get; set; }
+        public string? Title { get; set; }
+        public List<DayData>? Days { get; set; }
     }
 
     public class DayData
     {
-        public string DayNum { get; set; } = string.Empty;
-        public string DayTitle { get; set; } = string.Empty;
-        public List<SectionData> Sections { get; set; } = new();
+        public Guid Uid { get; set; }
+        public string? DayNum { get; set; }
+        public string? DayTitle { get; set; }
+        public List<SectionData>? Sections { get; set; }
     }
 
     public class SectionData
     {
-        public string Title { get; set; } = string.Empty;
-        public string Icon { get; set; } = string.Empty;
-        public string TextColor { get; set; } = string.Empty;
-        public List<ItemData> Items { get; set; } = new();
+        public Guid Uid { get; set; }
+        public string? Title { get; set; }
+        public string? Icon { get; set; }
+        public string? TextColor { get; set; }
+        public List<ItemData>? Items { get; set; }
     }
 
     public class ItemData
     {
-        public string Label { get; set; } = string.Empty;
-        public string Answer { get; set; } = string.Empty;
+        public Guid Uid { get; set; }
+        public string? Label { get; set; }
+        public string? Answer { get; set; }
+        public bool IsCompleted { get; set; }
     }
 }

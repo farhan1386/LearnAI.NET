@@ -1,10 +1,6 @@
-﻿/**
- * LearnAI.Web - Unified Chat, RAG & Curriculum Controller
- */
-(function () {
+﻿(function () {
     "use strict";
 
-    // --- Configuration & State ---
     const CONFIG = {
         apiEndpoint: "/Chat/Send",
         storageKey: "learnai_chat_sessions_v1",
@@ -31,11 +27,11 @@
         promptCards: document.querySelectorAll(".ai-prompt-card")
     };
 
-    // --- Initialization & Global Events ---
     document.addEventListener("DOMContentLoaded", () => {
         bindChatEvents();
         initRagWorkspace();
         initCurriculumChecklist();
+        initDashboardProgress();
         autoResizeInput();
         if (dom.input) dom.input.focus();
     });
@@ -114,23 +110,6 @@
         });
     }
 
-    // --- Global Chat View Hooks ---
-    window.useStarterPrompt = function (promptText) {
-        if (!dom.input || !promptText || isStreaming) return;
-        dom.input.value = promptText;
-        autoResizeInput();
-        handleSendMessage();
-    };
-
-    window.handleChatSubmit = function (event) {
-        if (event) event.preventDefault();
-        if (isStreaming) {
-            stopGeneration();
-        } else {
-            handleSendMessage();
-        }
-    };
-    // --- Core Chat Execution & Streaming ---
     async function handleSendMessage() {
         if (!dom.input || isStreaming) return;
 
@@ -247,7 +226,6 @@
             if (dom.input) dom.input.focus();
         }
     }
-
     function stopGeneration() {
         if (abortController) {
             abortController.abort();
@@ -275,7 +253,6 @@
         }
     }
 
-    // --- Chat UI Rendering Helpers ---
     function appendUserMessage(text) {
         if (!dom.feed) return;
         if (dom.emptyState) dom.emptyState.style.display = "none";
@@ -346,7 +323,7 @@
             dom.viewport.scrollTop = dom.viewport.scrollHeight;
         }
     }
-    // --- Markdown & Code Block Renderer ---
+
     function escapeHtml(str) {
         return String(str)
             .replace(/&/g, "&amp;")
@@ -404,7 +381,6 @@
         return processed;
     }
 
-    // --- LocalStorage Chat Session Management ---
     function loadSessions() {
         try {
             return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {};
@@ -449,8 +425,6 @@
     function getSessionHistory(sessionId) {
         return sessions[sessionId]?.messages || [];
     }
-
-    // --- RAG Knowledge Base Controller ---
     function initRagWorkspace() {
         const dropZone = document.getElementById("dropZone");
         const fileInput = document.getElementById("fileInput");
@@ -483,7 +457,7 @@
         });
 
         async function processFileUpload() {
-            const file = fileInput.files;
+            const file = fileInput.files[0];
             if (!file) return;
 
             const formData = new FormData();
@@ -592,7 +566,20 @@
         const history = document.getElementById("ragChatHistory");
         if (history) history.scrollTop = history.scrollHeight;
     }
-    // --- Curriculum Checklist & Q&A Modal Controller ---
+    function syncItemProgressToSql(checkbox) {
+        const itemUid = checkbox?.dataset?.itemUid;
+        if (!itemUid || itemUid === "00000000-0000-0000-0000-000000000000") return;
+
+        fetch("/Course/ToggleProgress", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                itemUid: itemUid,
+                isCompleted: checkbox.checked
+            })
+        }).catch(() => { });
+    }
+
     function initCurriculumChecklist() {
         const checkboxes = document.querySelectorAll(".chk-box");
         const popupLinks = document.querySelectorAll(".curriculum-popup-link");
@@ -602,7 +589,14 @@
 
         checkboxes.forEach((checkbox) => {
             const key = checkbox.dataset.storageKey;
-            if (key) {
+            const itemUid = checkbox.dataset.itemUid;
+            const hasValidSqlUid = itemUid && itemUid !== "00000000-0000-0000-0000-000000000000";
+
+            if (hasValidSqlUid) {
+                const isChecked = checkbox.checked;
+                if (key) localStorage.setItem(key, isChecked ? "true" : "false");
+                applyRowCompletedStyle(checkbox, isChecked);
+            } else if (key) {
                 const isChecked = localStorage.getItem(key) === "true";
                 checkbox.checked = isChecked;
                 applyRowCompletedStyle(checkbox, isChecked);
@@ -614,6 +608,7 @@
                 }
                 applyRowCompletedStyle(checkbox, checkbox.checked);
                 recalculateCurriculumProgress();
+                syncItemProgressToSql(checkbox);
             });
         });
 
@@ -640,19 +635,135 @@
             modalEl.addEventListener("hidden.bs.modal", () => {
                 if (!activePopupCheckbox) return;
 
-                activePopupCheckbox.checked = true;
-                const key = activePopupCheckbox.dataset.storageKey;
-                if (key) {
-                    localStorage.setItem(key, "true");
+                if (!activePopupCheckbox.checked) {
+                    activePopupCheckbox.checked = true;
+                    const key = activePopupCheckbox.dataset.storageKey;
+                    if (key) {
+                        localStorage.setItem(key, "true");
+                    }
+                    applyRowCompletedStyle(activePopupCheckbox, true);
+                    recalculateCurriculumProgress();
+                    syncItemProgressToSql(activePopupCheckbox);
                 }
 
-                applyRowCompletedStyle(activePopupCheckbox, true);
-                recalculateCurriculumProgress();
                 activePopupCheckbox = null;
             });
         }
 
         recalculateCurriculumProgress();
+    }
+
+    function updateDashboardUI(overallPct, weekPercentages) {
+        const totalBar = document.getElementById("totalCourseProgressBar");
+        if (totalBar) {
+            totalBar.style.width = `${overallPct}%`;
+            totalBar.textContent = `${overallPct}%`;
+        }
+
+        for (let w = 1; w <= 8; w++) {
+            const pct = weekPercentages[w] || 0;
+            const tileBar = document.getElementById(`tileProgressBar-W${w}`);
+            const tileText = document.getElementById(`progress-text-W${w}`);
+            const statusBadge = document.getElementById(`badge-status-W${w}`);
+
+            if (tileBar) tileBar.style.width = `${pct}%`;
+            if (tileText) tileText.textContent = `${pct}% ready`;
+            if (statusBadge) {
+                if (pct === 100) {
+                    statusBadge.classList.remove("d-none");
+                } else {
+                    statusBadge.classList.add("d-none");
+                }
+            }
+        }
+    }
+
+    function computeLocalFallbackProgress() {
+        const totals = window.trueWeekItemTotals || {};
+        const weekPercentages = {};
+        let grandTotal = 0;
+        let grandCompleted = 0;
+
+        for (let w = 1; w <= 8; w++) {
+            const weekTotal = Number(totals[w] || totals[String(w)] || 0);
+            let weekCompleted = 0;
+            const prefix = `W${w}-Day`;
+
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith(prefix) && localStorage.getItem(key) === "true") {
+                    weekCompleted++;
+                }
+            }
+
+            if (weekTotal > 0 && weekCompleted > weekTotal) {
+                weekCompleted = weekTotal;
+            }
+
+            weekPercentages[w] = weekTotal > 0 ? Math.round((weekCompleted / weekTotal) * 100) : 0;
+            grandTotal += weekTotal;
+            grandCompleted += weekCompleted;
+        }
+
+        const overallPct = grandTotal > 0 ? Math.round((grandCompleted / grandTotal) * 100) : 0;
+        return { overallPct, weekPercentages, grandCompleted };
+    }
+
+    async function initDashboardProgress() {
+        const totalBar = document.getElementById("totalCourseProgressBar");
+        if (!totalBar) return;
+
+        const localFallback = computeLocalFallbackProgress();
+
+        try {
+            const response = await fetch("/Course/ProgressSummary");
+            const data = await response.json();
+
+            if (data.success && data.summary) {
+                const summary = data.summary;
+                const rawWeeks = summary.weeks || summary.Weeks || summary.weekProgress || summary.WeekProgress || summary.modules || summary.Modules || {};
+                const weekPercentages = {};
+                let hasAnyWeekValue = false;
+
+                if (Array.isArray(rawWeeks)) {
+                    rawWeeks.forEach((item, idx) => {
+                        const keyStr = String(item.weekKey || item.WeekKey || item.key || item.Key || (idx + 1));
+                        const numMatch = keyStr.match(/(\d+)/);
+                        const wNum = numMatch ? parseInt(numMatch[1], 10) : (idx + 1);
+                        const pct = Math.round(item.percentage ?? item.Percentage ?? item.progress ?? item.Progress ?? 0);
+                        weekPercentages[wNum] = pct;
+                        if (pct > 0) hasAnyWeekValue = true;
+                    });
+                } else {
+                    for (let w = 1; w <= 8; w++) {
+                        const weekData = rawWeeks[`week${w}`] || rawWeeks[`Week${w}`] || rawWeeks[w] || rawWeeks[String(w)];
+                        const pct = typeof weekData === "number"
+                            ? Math.round(weekData)
+                            : weekData
+                                ? Math.round(weekData.percentage ?? weekData.Percentage ?? weekData.progress ?? weekData.Progress ?? 0)
+                                : 0;
+                        weekPercentages[w] = pct;
+                        if (pct > 0) hasAnyWeekValue = true;
+                    }
+                }
+
+                const sqlOverallPct = Math.round(summary.percentage ?? summary.Percentage ?? summary.overallPercentage ?? summary.OverallPercentage ?? 0);
+
+                if (!hasAnyWeekValue && localFallback.grandCompleted > 0) {
+                    for (let w = 1; w <= 8; w++) {
+                        weekPercentages[w] = localFallback.weekPercentages[w] || 0;
+                    }
+                }
+
+                const finalOverallPct = sqlOverallPct > 0 ? sqlOverallPct : localFallback.overallPct;
+                updateDashboardUI(finalOverallPct, weekPercentages);
+                return;
+            }
+        } catch (err) {
+            console.error("Failed to load SQL progress summary:", err);
+        }
+
+        updateDashboardUI(localFallback.overallPct, localFallback.weekPercentages);
     }
 
     function applyRowCompletedStyle(checkbox, isCompleted) {
@@ -706,5 +817,31 @@
             applyRowCompletedStyle(checkbox, false);
         });
         recalculateCurriculumProgress();
+
+        const accordion = document.querySelector("[id^='checklistAccordion-W']");
+        const weekMatch = accordion?.id?.match(/checklistAccordion-W(\d+)/);
+        const weekKey = weekMatch ? `week${weekMatch[1]}` : null;
+
+        fetch("/Course/ResetProgress", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ weekKey })
+        }).catch((err) => console.error("SQL reset failed:", err));
+    };
+
+    window.useStarterPrompt = function (promptText) {
+        if (!dom.input || !promptText || isStreaming) return;
+        dom.input.value = promptText;
+        autoResizeInput();
+        handleSendMessage();
+    };
+
+    window.handleChatSubmit = function (event) {
+        if (event) event.preventDefault();
+        if (isStreaming) {
+            stopGeneration();
+        } else {
+            handleSendMessage();
+        }
     };
 })();

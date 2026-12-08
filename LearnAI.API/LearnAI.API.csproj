@@ -9,6 +9,10 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.11.0" />
     <PackageReference Include="Microsoft.Extensions.AI.Ollama" Version="9.7.0-preview.1.25356.2" />
   </ItemGroup>
@@ -17,6 +21,7 @@
     <ProjectReference Include="..\LearnAI.Agents\LearnAI.Agents.csproj" />
     <ProjectReference Include="..\LearnAI.Azure\LearnAI.Azure.csproj" />
     <ProjectReference Include="..\LearnAI.Chat\LearnAI.Chat.csproj" />
+    <ProjectReference Include="..\LearnAI.Data\LearnAI.Data.csproj" />
     <ProjectReference Include="..\LearnAI.Gateway\LearnAI.Gateway.csproj" />
     <ProjectReference Include="..\LearnAI.Kernel\LearnAI.Kernel.csproj" />
     <ProjectReference Include="..\LearnAI.MCP\LearnAI.MCP.csproj" />

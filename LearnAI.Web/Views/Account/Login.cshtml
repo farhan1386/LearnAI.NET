@@ -1,0 +1,46 @@
+﻿@model LearnAI.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="container py-5" style="max-width: 460px;">
+    <div class="modern-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <div class="brand-logo mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 14px; font-size: 1.15rem;">AI</div>
+            <span class="modern-eyebrow">Welcome Back</span>
+            <h1 class="h4 fw-bold text-dark mb-1">Sign in to LearnAI</h1>
+            <p class="small text-secondary mb-0">Continue your 9-week AI engineering roadmap.</p>
+        </div>
+
+        <form asp-action="Login" asp-controller="Account" method="post" class="d-flex flex-column gap-3">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-0" role="alert"></div>
+
+            <div>
+                <label asp-for="Email" class="progress-meta-label d-block mb-1">Email Address</label>
+                <input asp-for="Email" class="modern-input w-100" placeholder="you@example.com" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password" class="progress-meta-label d-block mb-1">Password</label>
+                <input asp-for="Password" class="modern-input w-100" placeholder="••••••••" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-modern-primary w-100 py-2 mt-1 fw-semibold">
+                Sign In
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top">
+            <span class="small text-secondary">Don't have an account?</span>
+            <a asp-action="Register" asp-controller="Account" class="small fw-semibold text-primary text-decoration-none ms-1">Create Account</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

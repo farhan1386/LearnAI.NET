@@ -7,6 +7,7 @@
   <Project Path="LearnAI.API/LearnAI.API.csproj" />
   <Project Path="LearnAI.Azure/LearnAI.Azure.csproj" />
   <Project Path="LearnAI.Chat/LearnAI.Chat.csproj" />
+  <Project Path="LearnAI.Data/LearnAI.Data.csproj" Id="d7aada5c-0e4f-4f10-9e27-29276f3c6b81" />
   <Project Path="LearnAI.Gateway/LearnAI.Gateway.csproj" />
   <Project Path="LearnAI.Kernel/LearnAI.Kernel.csproj" />
   <Project Path="LearnAI.MCP/LearnAI.MCP.csproj" />

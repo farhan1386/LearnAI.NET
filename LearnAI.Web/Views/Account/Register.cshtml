@@ -1,0 +1,70 @@
+﻿@model LearnAI.Web.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container py-5" style="max-width: 520px;">
+    <div class="modern-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <div class="brand-logo mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 14px; font-size: 1.15rem;">AI</div>
+            <span class="modern-eyebrow">Get Started</span>
+            <h1 class="h4 fw-bold text-dark mb-1">Create your LearnAI account</h1>
+            <p class="small text-secondary mb-0">Track curriculum progress and save AI lab runs in SQL Server.</p>
+        </div>
+
+        <form asp-action="Register" asp-controller="Account" method="post" class="d-flex flex-column gap-3">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-0" role="alert"></div>
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label asp-for="FirstName" class="progress-meta-label d-block mb-1">First Name</label>
+                    <input asp-for="FirstName" class="modern-input w-100" placeholder="Farhan" autocomplete="given-name" />
+                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="LastName" class="progress-meta-label d-block mb-1">Last Name</label>
+                    <input asp-for="LastName" class="modern-input w-100" placeholder="Ahmed" autocomplete="family-name" />
+                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="Email" class="progress-meta-label d-block mb-1">Email Address</label>
+                <input asp-for="Email" class="modern-input w-100" placeholder="you@example.com" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div>
+                <label asp-for="Phone" class="progress-meta-label d-block mb-1">Phone Number</label>
+                <input asp-for="Phone" class="modern-input w-100" placeholder="+91 98765 43210" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label asp-for="Password" class="progress-meta-label d-block mb-1">Password</label>
+                    <input asp-for="Password" class="modern-input w-100" placeholder="Min 6 characters" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="ConfirmPassword" class="progress-meta-label d-block mb-1">Confirm Password</label>
+                    <input asp-for="ConfirmPassword" class="modern-input w-100" placeholder="Repeat password" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-modern-primary w-100 py-2 mt-1 fw-semibold">
+                Create Account
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top">
+            <span class="small text-secondary">Already have an account?</span>
+            <a asp-action="Login" asp-controller="Account" class="small fw-semibold text-primary text-decoration-none ms-1">Sign In</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

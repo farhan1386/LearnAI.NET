@@ -120,11 +120,24 @@
                         </li>
                     </ul>
 
-                    <div class="d-none d-lg-flex align-items-center gap-2">
-                        <a asp-controller="Gateway" asp-action="Index" class="env-badge text-decoration-none d-inline-flex align-items-center gap-2" title="Configure AI Providers">
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                        <a asp-controller="Gateway" asp-action="Index" class="env-badge text-decoration-none d-none d-xl-inline-flex align-items-center gap-2" title="Configure AI Providers">
                             <span class="ai-status-dot"></span>
                             <span>Local Engine</span>
                         </a>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="small fw-semibold text-dark px-2">@User.Identity.Name</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-light border rounded-pill px-3 fw-semibold">Sign In</a>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-sm btn-modern-primary rounded-pill px-3 fw-semibold">Register</a>
+                        }
                     </div>
                 </div>
             </div>

@@ -48,7 +48,7 @@
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="badge rounded-pill border px-3 py-1 fw-semibold @mod.AccentBg">Week @weekId</span>
-                                <span id="badge-status-W@weekId" class="badge rounded-pill bg-success-subtle text-success border border-success-subtle d-none">Completed</span>
+                                <span id="badge-status-W@(weekId)" class="badge rounded-pill bg-success-subtle text-success border border-success-subtle d-none">Completed</span>
                             </div>
 
                             <h3 class="h5 fw-bold text-dark mb-3">@mod.Title</h3>
@@ -66,10 +66,10 @@
 
                         <div class="mt-4 border-top pt-3">
                             <div class="progress rounded-pill mb-2" style="height: 6px; background-color: var(--bg-subtle);">
-                                <div id="tileProgressBar-W@weekId" class="progress-bar @mod.BarClass rounded-pill" role="progressbar" style="width: 0%"></div>
+                                <div id="tileProgressBar-W@(weekId)" class="progress-bar @mod.BarClass rounded-pill" role="progressbar" style="width: 0%"></div>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="small text-muted fw-medium" id="progress-text-W@weekId">0% ready</span>
+                                <span class="small text-muted fw-medium" id="progress-text-W@(weekId)">0% ready</span>
                                 <span class="@mod.AccentText fw-semibold small">Explore Module &rarr;</span>
                             </div>
                         </div>
