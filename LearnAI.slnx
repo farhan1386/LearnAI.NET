@@ -14,7 +14,7 @@
   <Project Path="LearnAI.RAG/LearnAI.RAG.csproj" />
   <Project Path="LearnAI.React/LearnAI.React.esproj">
     <Build />
-    <Deploy />
+    <Deploy Solution="Release|*" />
   </Project>
   <Project Path="LearnAI.Tools/LearnAI.Tools.csproj" />
   <Project Path="LearnAI.Web/LearnAI.Web.csproj" />
