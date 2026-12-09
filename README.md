@@ -52,6 +52,10 @@ Build a complete AI platform that teaches and demonstrates:
 | :---: | :---: |
 | <img src="./LearnAI.Web/wwwroot/images/03-curriculum-roadmap.png" alt="8-Week Curriculum Breakdown" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/04-week1-checklist.png" alt="Module Progress Checklist" width="220" /> |
 
+| Create Account | Sign In |
+| :---: | :---: |
+| <img src="./LearnAI.Web/wwwroot/images/05-Create-Account-LearnAI.png" alt="Create Account" width="420" /> | <img src="./LearnAI.Web/wwwroot/images/06-Sign-In-LearnAI.png" alt="Sign In" width="420" /> |
+
 ---
 
 # 🏗️ Solution Architecture

@@ -1,23 +1,22 @@
 <Solution>
-   <Folder Name="/Solution Items/">
+  <Folder Name="/Solution Items/">
     <File Path="README.md" />
   </Folder>
   <Project Path="LearnAI.WebClients/LearnAI.WebClients.csproj" />
-  <Project Path="Learning Modules/LearnAI.Agents/LearnAI.Agents.csproj" />
-  <Project Path="Learning Modules/LearnAI.Azure/LearnAI.Azure.csproj" />
-  <Project Path="Learning Modules/LearnAI.Chat/LearnAI.Chat.csproj" />
-  <Project Path="Learning Modules/LearnAI.Gateway/LearnAI.Gateway.csproj" />
-  <Project Path="Learning Modules/LearnAI.Kernel/LearnAI.Kernel.csproj" />
-  <Project Path="Learning Modules/LearnAI.MCP/LearnAI.MCP.csproj" />
-  <Project Path="Learning Modules/LearnAI.RAG/LearnAI.RAG.csproj" />
-  <Project Path="Learning Modules/LearnAI.Tools/LearnAI.Tools.csproj" />
-  <Project Path="Presentation Layer/LearnAI.API/LearnAI.API.csproj" />
-  <Project Path="Presentation Layer/LearnAI.React/LearnAI.React.esproj">
+  <Project Path="LearnAI.Agents/LearnAI.Agents.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.Azure/LearnAI.Azure.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.Chat/LearnAI.Chat.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.Data/LearnAI.Data.csproj" />
+  <Project Path="LearnAI.Gateway/LearnAI.Gateway.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.Kernel/LearnAI.Kernel.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.MCP/LearnAI.MCP.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.RAG/LearnAI.RAG.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.Tools/LearnAI.Tools.csproj" Solution="/Learning Modules/" />
+  <Project Path="LearnAI.API/LearnAI.API.csproj" Solution="/Presentation Layer/" />
+  <Project Path="LearnAI.React/LearnAI.React.esproj" Solution="/Presentation Layer/">
     <Build />
     <Deploy />
   </Project>
-  <Project Path="Presentation Layer/LearnAI.Web/LearnAI.Web.csproj" />
-  <Project Path="Testing/LearnAI.AITests/LearnAI.AITests.csproj" />
-  </Folder>
-  <Project Path="LearnAI.WebClients/LearnAI.WebClients.csproj" />
+  <Project Path="LearnAI.Web/LearnAI.Web.csproj" Solution="/Presentation Layer/" />
+  <Project Path="LearnAI.AITests/LearnAI.AITests.csproj" Solution="/Testing/" />
 </Solution>
