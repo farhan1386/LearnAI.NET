@@ -58,6 +58,7 @@ Build a complete AI platform that teaches and demonstrates:
 
 ---
 
+
 # 🏗️ Solution Architecture
 
 <table>
